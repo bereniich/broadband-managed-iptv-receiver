@@ -57,10 +57,9 @@ struct Expected {
     int pcr_pid;
 };
 
-// Section 5.2.1. The encrypted files (*.enc.ts) are not probed here: their payload, including
-// the PES headers and the H.264 parameter sets, is encrypted (D-04), so ffprobe cannot read
-// profile, size or timestamps of them. Their clear inputs svc-3.ts, svc-4.ts and
-// test/svc-4.altpid.ts are checked instead (open point reported to the team for version 1.2).
+// Section 5.2.1: the clear files, the streamed ones and the inputs of SRV-PKG. The encrypted files
+// are checked by the second test function: D-04 encrypts the PES headers and the H.264 parameter
+// sets, so ffprobe reads only their PAT and PMT (version 1.2, issue #5).
 const Expected kFiles[] = {
     {"svc-1.ts", 1, 4096, 256, 257, 256},
     {"svc-2.ts", 1, 4096, 256, 257, 256},
@@ -72,6 +71,22 @@ const Expected kFiles[] = {
 };
 
 int pid_of(const json& stream) { return std::stoi(stream.at("id").get<std::string>(), nullptr, 16); }
+
+// Section 5.2.1: the encrypted files with their clear inputs and the values of their rows.
+struct EncryptedExpected {
+    const char* file;   // relative to content/
+    const char* clear;  // the clear input of SRV-PKG
+    int program;
+    int pmt_pid;
+    int video_pid;
+    int audio_pid;
+};
+
+const EncryptedExpected kEncrypted[] = {
+    {"svc-3.enc.ts", "svc-3.ts", 1, 4096, 256, 257},
+    {"svc-4.enc.ts", "svc-4.ts", 1, 4096, 256, 257},
+    {"test/svc-4.altpid.enc.ts", "test/svc-4.altpid.ts", 2, 768, 1025, 1026},
+};
 
 }  // namespace
 
@@ -122,6 +137,57 @@ TEST(Tst301, FfprobePropertiesOfEveryContentFile) {
                     e.file, duration, bitrate);
         EXPECT_NEAR(duration, 600.0, 0.1);
         EXPECT_NEAR(bitrate, kMuxRate, kMuxRate * 0.01);
+    }
+}
+
+// TST-301 (REQ-62, REQ-63), encrypted files: exactly 1 program with the program number and PMT PID
+// of the row, the video PID with stream_type 0x1B and the audio PID with stream_type 0x0F (ffprobe
+// reports the stream_type of the PMT as codec_tag), and a size exactly equal to the clear input.
+TEST(Tst301, EncryptedFilesProgramPidsStreamTypesAndSize) {
+    for (const auto& e : kEncrypted) {
+        SCOPED_TRACE(e.file);
+        const fs::path file = kContentDir / e.file;
+        const fs::path clear = kContentDir / e.clear;
+        ASSERT_TRUE(content_present(file));
+        ASSERT_TRUE(content_present(clear));
+        bool ok = false;
+        const std::string out =
+            run("ffprobe -v error -show_programs -show_streams -show_format -of json " + quoted(file), ok);
+        ASSERT_TRUE(ok) << "ffprobe failed";
+        const json j = json::parse(out);
+
+        ASSERT_EQ(j.at("programs").size(), 1u);
+        const json& prog = j["programs"][0];
+        EXPECT_EQ(prog.at("program_num").get<int>(), e.program);
+        EXPECT_EQ(prog.at("pmt_pid").get<int>(), e.pmt_pid);
+        const json& streams = prog.at("streams");
+        EXPECT_EQ(streams.size(), 2u);
+        int video = 0, audio = 0;
+        std::string seen;  // measured "PID stream_type" of every stream, for the output
+        for (const json& s : streams) {
+            const int pid = pid_of(s);
+            const std::string tag = s.value("codec_tag", "");
+            seen += (seen.empty() ? "" : ", ") + std::to_string(pid) + " " + tag;
+            if (pid == e.video_pid) {
+                ++video;
+                EXPECT_EQ(tag, "0x001b") << "video stream_type";
+            } else if (pid == e.audio_pid) {
+                ++audio;
+                EXPECT_EQ(tag, "0x000f") << "audio stream_type";
+            } else {
+                ADD_FAILURE() << "unexpected PID " << pid;
+            }
+        }
+        EXPECT_EQ(video, 1);
+        EXPECT_EQ(audio, 1);
+
+        const auto size = fs::file_size(file);
+        const auto clear_size = fs::file_size(clear);
+        std::printf("TST-301 measured: %s program %d, PMT PID %d, streams (PID stream_type) %s, size %ju bytes "
+                    "(clear input %ju bytes)\n",
+                    e.file, prog.at("program_num").get<int>(), prog.at("pmt_pid").get<int>(), seen.c_str(),
+                    static_cast<std::uintmax_t>(size), static_cast<std::uintmax_t>(clear_size));
+        EXPECT_EQ(size, clear_size);
     }
 }
 
