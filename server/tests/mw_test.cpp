@@ -365,6 +365,8 @@ TEST(Tst320, ConfigReadersReadValuesDefaultsAndRejectInvalidFiles) {
     EXPECT_EQ(c.services_file, "content/services.json");
     EXPECT_EQ(c.content_dir, "content");
     EXPECT_EQ(c.log_dir, "logs");
+    EXPECT_EQ(c.session_expiry_s, 15);  // IF-EXT-04 contract values (Section 3.3.3, issue #7)
+    EXPECT_EQ(c.watchdog_period_s, 1);
     const srv::ServerConfig t = srv::load_server_config(kRepo + "/server/config.test.json");
     EXPECT_EQ(t.services_file, "content/test/services.test.json");
     EXPECT_EQ(t.mw_port, c.mw_port);
@@ -372,6 +374,8 @@ TEST(Tst320, ConfigReadersReadValuesDefaultsAndRejectInvalidFiles) {
     EXPECT_EQ(t.headend_url, c.headend_url);
     EXPECT_EQ(t.content_dir, c.content_dir);
     EXPECT_EQ(t.log_dir, c.log_dir);
+    EXPECT_EQ(t.session_expiry_s, c.session_expiry_s);
+    EXPECT_EQ(t.watchdog_period_s, c.watchdog_period_s);
     const srv::ServiceCatalog cat = srv::load_services(kRepo + "/content/services.json");
     EXPECT_EQ(cat.archive_window_s, 7200);
     ASSERT_EQ(cat.services.size(), 4u);
@@ -391,6 +395,12 @@ TEST(Tst320, ConfigReadersReadValuesDefaultsAndRejectInvalidFiles) {
     EXPECT_EQ(d.services_file, "content/services.json");
     EXPECT_EQ(d.content_dir, "content");
     EXPECT_EQ(d.log_dir, "logs");
+    EXPECT_EQ(d.session_expiry_s, 15);
+    EXPECT_EQ(d.watchdog_period_s, 1);
+    test::write_text(dir.file("timing.json"), R"({"session_expiry_s": 2, "watchdog_period_s": 3600})");
+    const srv::ServerConfig timing = srv::load_server_config(dir.file("timing.json"));
+    EXPECT_EQ(timing.session_expiry_s, 2);
+    EXPECT_EQ(timing.watchdog_period_s, 3600);
 
     // Invalid configuration files: the message names the file.
     const std::vector<std::pair<std::string, std::string>> bad_configs = {
@@ -400,6 +410,10 @@ TEST(Tst320, ConfigReadersReadValuesDefaultsAndRejectInvalidFiles) {
         {"port-range.json", R"({"headend_port": 70000})"},
         {"port-float.json", R"({"mw_port": 8080.5})"},
         {"empty-dir.json", R"({"log_dir": ""})"},
+        {"expiry-zero.json", R"({"session_expiry_s": 0})"},
+        {"expiry-string.json", R"({"session_expiry_s": "15"})"},
+        {"watchdog-float.json", R"({"watchdog_period_s": 0.5})"},
+        {"watchdog-range.json", R"({"watchdog_period_s": 3601})"},
     };
     for (const auto& [name, text] : bad_configs) {
         test::write_text(dir.file(name), text);

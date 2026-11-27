@@ -5,6 +5,7 @@
 // the configuration or services.json is missing or invalid (ER-37), and naming the service and the
 // file if a content file is missing or its duration differs from services.json (ER-38). Stops on
 // SIGINT / SIGTERM.
+#include <chrono>
 #include <csignal>
 #include <cstdio>
 #include <iostream>
@@ -91,10 +92,12 @@ int main(int argc, char** argv) {
         }
     }
 
+    srv::HeadEndOptions options;
+    options.session_expiry = std::chrono::seconds(config.session_expiry_s);
+    options.watchdog_period = std::chrono::seconds(config.watchdog_period_s);
     std::unique_ptr<srv::HeadEnd> head_end;
     try {
-        head_end = std::make_unique<srv::HeadEnd>(std::move(catalog), std::move(archives), srv::HeadEndOptions{},
-                                                  logger.get());
+        head_end = std::make_unique<srv::HeadEnd>(std::move(catalog), std::move(archives), options, logger.get());
     } catch (const std::exception& e) {
         logger->error(kModule, e.what());
         return 1;
@@ -109,7 +112,9 @@ int main(int argc, char** argv) {
         return 1;
     }
     logger->info(kModule, "listening on 127.0.0.1:" + std::to_string(server.port()) + " config=" + config_path +
-                              " services_file=" + config.services_file);
+                              " services_file=" + config.services_file +
+                              " session_expiry_s=" + std::to_string(config.session_expiry_s) +
+                              " watchdog_period_s=" + std::to_string(config.watchdog_period_s));
 
     int signal_number = 0;
     sigwait(&signals, &signal_number);

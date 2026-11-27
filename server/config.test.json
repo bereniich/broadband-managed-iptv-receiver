@@ -4,5 +4,7 @@
   "headend_url": "http://127.0.0.1:8081/api/v1/stream",
   "services_file": "content/test/services.test.json",
   "content_dir": "content",
-  "log_dir": "logs"
+  "log_dir": "logs",
+  "session_expiry_s": 15,
+  "watchdog_period_s": 1
 }

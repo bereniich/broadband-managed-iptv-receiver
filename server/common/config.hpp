@@ -32,10 +32,15 @@ struct ServerConfig {
     std::string services_file = "content/services.json";
     std::string content_dir = "content";
     std::string log_dir = "logs";
+    // Head-end session expiry (REQ-68, D-06) and watchdog period (Section 4.7.6). Part of the IF-EXT-04
+    // contract (Section 3.3.3): the file only lets them be read from one place (NFR-16, issue #7).
+    int session_expiry_s = 15;
+    int watchdog_period_s = 1;
 };
 
 // Reads server/config.json or server/config.test.json. A key with a wrong type or value (port
-// outside 1 – 65535, empty string) throws ConfigError naming the file and the key.
+// outside 1 – 65535, empty string, a duration that is not a positive integer number of seconds)
+// throws ConfigError naming the file and the key.
 ServerConfig load_server_config(const std::string& path);
 
 }  // namespace srv
