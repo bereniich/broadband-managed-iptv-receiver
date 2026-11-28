@@ -474,12 +474,29 @@ TEST(Tst314, SenderStreamsAcrossTheLoopBoundaryInRealTime) {
     }
     EXPECT_EQ(d[0].seq(), params.first_sequence);
 
-    // First datagram: PAT and PMT; then the content from the start entry.
-    ASSERT_EQ(d[0].packets(), 2u);
-    EXPECT_EQ(std::memcmp(d[0].packet(0), info.pat.data(), 188), 0);
-    EXPECT_EQ(std::memcmp(d[0].packet(1), info.pmt.data(), 188), 0);
-    EXPECT_EQ(d[1].data, [&] {
-        std::vector<uint8_t> expected(d[1].data.begin(), d[1].data.begin() + 12);
+    // Start of session (issue #36): the first three datagrams carry the cached PAT and PMT, 100 ms
+    // +/- 10 ms apart, each copy with the next continuity counter of its PID; then the content from
+    // the start entry.
+    const size_t n_psi = 3;  // issue #36: PAT and PMT at 0, 100 and 200 ms (not the constant of the code, rule 5)
+    for (size_t k = 0; k < n_psi; ++k) {
+        ASSERT_EQ(d[k].packets(), 2u) << k;
+        for (size_t j = 0; j < 2; ++j) {
+            const std::vector<uint8_t> cached = j == 0 ? std::vector<uint8_t>(info.pat.begin(), info.pat.end())
+                                                       : std::vector<uint8_t>(info.pmt.begin(), info.pmt.end());
+            std::vector<uint8_t> got(d[k].packet(j), d[k].packet(j) + 188);
+            EXPECT_EQ(got[3] & 0x0F, (cached[3] + k) & 0x0F) << "continuity counter of copy " << k << " packet " << j;
+            got[3] = cached[3];  // apart from the continuity counter, the copy equals the cached packet
+            EXPECT_EQ(got, cached) << k << " " << j;
+        }
+        if (k > 0) {
+            const double gap_ms = std::chrono::duration<double, std::milli>(d[k].at - d[k - 1].at).count();
+            std::printf("TST-314 measured: PAT / PMT copy %zu sent %.1f ms after copy %zu (100 +/- 10 ms)\n", k + 1,
+                        gap_ms, k);
+            EXPECT_NEAR(gap_ms, 100.0, 10.0) << k;
+        }
+    }
+    EXPECT_EQ(d[n_psi].data, [&] {
+        std::vector<uint8_t> expected(d[n_psi].data.begin(), d[n_psi].data.begin() + 12);
         const auto bytes = read_bytes(path, start.offset, 7 * 188);
         expected.insert(expected.end(), bytes.begin(), bytes.end());
         return expected;
@@ -494,8 +511,9 @@ TEST(Tst314, SenderStreamsAcrossTheLoopBoundaryInRealTime) {
             loop = i;
         }
     }
-    ASSERT_GT(loop, 1u) << "no datagram with file offset 0";
-    const double loop_at = std::chrono::duration<double>(d[loop].at - d[0].at).count();
+    ASSERT_GT(loop, n_psi) << "no datagram with file offset 0";
+    // 3 s of content from the first content block (the timeline starts there, after the PAT / PMT).
+    const double loop_at = std::chrono::duration<double>(d[loop].at - d[n_psi].at).count();
     std::printf("TST-314 measured: loop boundary after %.3f s (expected 3 s), gap at the boundary %.1f ms\n", loop_at,
                 std::chrono::duration<double, std::milli>(d[loop].at - d[loop - 1].at).count());
     EXPECT_GT(loop_at, 2.8);
@@ -507,7 +525,7 @@ TEST(Tst314, SenderStreamsAcrossTheLoopBoundaryInRealTime) {
     EXPECT_EQ(d[loop - 1].packets(), last_block);
     const auto file_tail = read_bytes(path, info.size - 188, 188);
     EXPECT_EQ(std::memcmp(d[loop - 1].packet(d[loop - 1].packets() - 1), file_tail.data(), 188), 0);
-    for (size_t i = 1; i < d.size(); ++i) {
+    for (size_t i = n_psi; i < d.size(); ++i) {
         if (i != loop - 1) {
             EXPECT_EQ(d[i].packets(), 7u) << i;
         }
@@ -586,11 +604,14 @@ TEST(Tst315, SenderSkipsForwardAfterAClockJumpOf2s) {
     ASSERT_GE(pcr_of(first), 0);
     EXPECT_EQ(pcr_of(first) - info.first_pcr, start.c + static_cast<int32_t>(d[skip].ts() - d[0].ts()));
 
-    // Before and after the skip every block is on the timeline c0 + (now - w0) within one PCR
-    // interval (receive jitter of the test allowed: 10 ms); no burst, no shifted timeline.
+    // Before and after the skip every content block is on the timeline c0 + (now - w0) within one PCR
+    // interval (receive jitter of the test allowed: 10 ms); no burst, no shifted timeline. w0 is the
+    // time of the first content block, which follows the last PAT / PMT copy (issue #36).
+    const size_t w0_index = 3;  // the first content block follows the three PAT / PMT copies (issue #36)
     double worst = 0;
-    for (size_t i = 1; i < d.size(); ++i) {
-        const double elapsed = std::chrono::duration<double>(d[i].at - d[0].at).count() + (i >= skip ? 2.0 : 0.0);
+    for (size_t i = w0_index + 1; i < d.size(); ++i) {
+        const double elapsed =
+            std::chrono::duration<double>(d[i].at - d[w0_index].at).count() + (i >= skip ? 2.0 : 0.0);
         worst = std::max(worst, std::fabs(content(i) - elapsed));
         EXPECT_NEAR(content(i), elapsed, kMaxPcrInterval + 0.010) << i;
     }
@@ -960,7 +981,7 @@ TEST(Tst320, HeadEndStartsWithValidConfigStreamsLogsAndStopsOnSigterm) {
     }
     ASSERT_TRUE(reply.answered) << test::read_text(dir.file("output.txt"));
     EXPECT_EQ(reply.status, 200) << reply.body;
-    const auto d = rx.receive_for(milliseconds(500));
+    const auto d = rx.receive_for(milliseconds(800));  // the content starts 200 ms after the first PAT / PMT
     EXPECT_GT(d.size(), 100u);
     p.signal(SIGTERM);
     EXPECT_EQ(p.wait(seconds(5)), 0);
