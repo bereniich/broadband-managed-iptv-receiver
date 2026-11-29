@@ -29,8 +29,8 @@ struct HeadEndOptions {
     MonoClock session_clock = system_mono_clock();  // last_seen and watchdog (REQ-68)
     MonoClock sender_clock = system_mono_clock();   // pacing of the senders (Section 4.7.5)
     SleepFn sender_sleep = real_sleep();
-    // Session expiry of D-06 / REQ-68 and the watchdog period of Section 4.7.6. Section 4.7.1 lists
-    // no configuration keys for them, so they are constants of the head-end (see the step report).
+    // Session expiry of D-06 / REQ-68 and the watchdog period of Section 4.7.6; the process takes
+    // them from server/config.json (session_expiry_s, watchdog_period_s, issue #7).
     std::chrono::seconds session_expiry{15};
     std::chrono::milliseconds watchdog_period{1000};
     bool start_watchdog = true;  // false in tests that call watchdog_tick() themselves

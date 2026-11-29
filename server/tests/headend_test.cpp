@@ -1001,3 +1001,50 @@ TEST(Tst320, HeadEndStartsWithValidConfigStreamsLogsAndStopsOnSigterm) {
     EXPECT_NE(log.find("INFO [SRV-HEC] stop session_id=hs-000001 reason=shutdown"), std::string::npos) << log;
     EXPECT_NE(log.find("INFO [SRV-HEC] stopped by SIGTERM"), std::string::npos) << log;
 }
+
+TEST(Tst320, HeadEndTakesSessionExpiryAndWatchdogPeriodFromTheConfig) {
+    // The process uses the keys of server/config.json (NFR-16, issue #7): with session_expiry_s = 2
+    // the keepalive answers expires_in_s 2 and a session without keepalive stops 2 - 3 s after its
+    // last keepalive (expiry plus at most one watchdog period of 1 s, as REQ-68 for 15 s + 1 s). The
+    // watchdog phase depends on the process start, so the upper limit allows 0.5 s of scheduling;
+    // the default of 15 s would fail it by far.
+    test::TempDir dir;
+    const int port = test::free_tcp_port();
+    json services = json::parse(test::read_text(kRepo + "/content/services.json"));
+    services["services"] = json::array({services["services"][0]});  // svc-1 only (clear content)
+    test::write_text(dir.file("services.json"), services.dump());
+    json c = json::parse(head_end_config(dir, dir.file("services.json"), port));
+    c["session_expiry_s"] = 2;
+    c["watchdog_period_s"] = 1;
+    test::write_text(dir.file("config.json"), c.dump());
+
+    test::Process p({kHeadEndBin, "--config", dir.file("config.json")}, dir.file("output.txt"));
+    ASSERT_TRUE(p.started());
+    UdpReceiver rx;
+    test::HttpReply reply;
+    for (int i = 0; i < 200 && !reply.answered; ++i) {
+        std::this_thread::sleep_for(milliseconds(50));
+        reply = test::http_exchange(port, post_request("/api/v1/stream/start",
+                                                       start_body("svc-1", "live", rx.port(), 78).dump()));
+    }
+    ASSERT_TRUE(reply.answered) << test::read_text(dir.file("output.txt"));
+    ASSERT_EQ(reply.status, 200) << reply.body;
+    reply = test::http_exchange(port, post_request("/api/v1/stream/keepalive", R"({"session_id": "hs-000001"})"));
+    const auto keepalive_at = steady_clock::now();
+    ASSERT_EQ(reply.status, 200) << reply.body;
+    EXPECT_EQ(json::parse(reply.body).at("expires_in_s"), 2) << reply.body;
+
+    const auto d = rx.receive_for(milliseconds(4500));
+    ASSERT_FALSE(d.empty());
+    const double last_s = std::chrono::duration<double>(d.back().at - keepalive_at).count();
+    std::printf("TST-320 measured: with session_expiry_s = 2 the last datagram came %.2f s after the last "
+                "keepalive (limit 1.9 - 3.5 s)\n", last_s);
+    EXPECT_GE(last_s, 1.9);  // the datagram in flight at the expiry may arrive a little before 2 s
+    EXPECT_LE(last_s, 3.5);
+    p.signal(SIGTERM);
+    EXPECT_EQ(p.wait(seconds(5)), 0);
+
+    const std::string log = test::read_text(dir.file("logs/headend.log"));
+    EXPECT_NE(log.find("session_expiry_s=2 watchdog_period_s=1"), std::string::npos) << log;
+    EXPECT_NE(log.find("WARN [SRV-HEC] session expired session_id=hs-000001"), std::string::npos) << log;
+}

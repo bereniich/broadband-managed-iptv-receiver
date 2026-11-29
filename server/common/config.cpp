@@ -50,6 +50,16 @@ void read_string(const nlohmann::json& root, const char* key, const std::string&
     out = it->get<std::string>();
 }
 
+void read_seconds(const nlohmann::json& root, const char* key, const std::string& path, int& out) {
+    const auto it = root.find(key);
+    if (it == root.end()) return;
+    const auto value = json_int64(*it);
+    if (!value || *value < 1 || *value > 3600) {
+        throw ConfigError(path + ": \"" + key + "\" must be an integer number of seconds 1 - 3600");
+    }
+    out = static_cast<int>(*value);
+}
+
 }  // namespace
 
 ServerConfig load_server_config(const std::string& path) {
@@ -62,6 +72,8 @@ ServerConfig load_server_config(const std::string& path) {
     read_string(root, "services_file", path, config.services_file);
     read_string(root, "content_dir", path, config.content_dir);
     read_string(root, "log_dir", path, config.log_dir);
+    read_seconds(root, "session_expiry_s", path, config.session_expiry_s);
+    read_seconds(root, "watchdog_period_s", path, config.watchdog_period_s);
     return config;
 }
 
