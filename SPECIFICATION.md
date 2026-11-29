@@ -9,7 +9,7 @@
 | Team | Lazar Zubović (RA 13/2023), Smilja Krulj (RA 145/2023), Ivan Berenić (RA 59/2023) |
 | Implementation variant | Linux + Web |
 | Defense | 2026-12-03 |
-| Document version | 1.1 — **frozen** (2026-11-22): merge of two review rounds of version 1.0 — (a) Lazar: operator side in C++17 (team decision), TST-711 with unmasked WebSocket frames, PAT/PMT period 0.09 s, listening addresses `127.0.0.1`, playback position from the first picture, test corrections (TST-215, TST-607, TST-619, TST-625, TST-706), HLR-17 and the CDN; (b) Ivan: data path before the `/start` response, `stream_info` without `scrambled`, `playing_since` for the UI reconnect, segment bound 8 (the oldest segment is removed before a new one is written), keepalive loss = 3 failed keepalives, head-end expiry ≤ 16 s, archive pacing keeps the D-08 timeline, layering rule R1, Node.js test command, start commands of the processes, error body of IF-EXT-04; (c) at the merge: SRV-PKG moved to WP-APP (two D-04 implementations by different members), operator side built with the CMake project of `middleware/` into `build/bin/`, third-party sources in `third_party/`. 1.0 (2026-11-22): Sections 1 – 5 complete and confirmed by the team |
+| Document version | 1.4 — **frozen** (2026-11-28): new integration test TST-534 for the AL part of REQ-57 (#21); a demux filter that cannot be created or started: `EV-FILTER-FAIL`, T-34, `RECEIVER_ERROR`, ER-26, TST-134 (#24); AL-SVC loads the service info of every listed service after `GET /services`, so that a zap works while the OTT MW server is down (REQ-12, Sections 4.2.3, 4.2.4, TST-155), TST-620 steps 2 and 3 (#34); state diagram 4.3.3: the T-33 edge from `starting` names its guard. 1.3 (2026-11-28): scrambling bits `'01'` / `'11'` in REQ-50 (#10); `set_key` restarts an attempt only before a key is accepted and not for a clear stream (REQ-49, Section 3.6.2, T-25, T-33) (#22); `mw_status` to a new client once the reachability is known (#25); `session_state` `stopped` before the response to `stop` (#27). 1.2 (2026-11-27): resolution of the `spec` issues of the implementation phase — TST-301: the encrypted content files are checked only for what `ffprobe` can read (program, PIDs and stream types of the PMT) and for their size (#5); `INVALID_REQUEST` also on IF-EXT-03 (#6); TST-213 with the largest possible section of 4 098 bytes (#8); output file of `pal_dump` for a capture of a running stream (#9). 1.1 (2026-11-22): merge of two review rounds of version 1.0 — (a) Lazar: operator side in C++17 (team decision), TST-711 with unmasked WebSocket frames, PAT/PMT period 0.09 s, listening addresses `127.0.0.1`, playback position from the first picture, test corrections (TST-215, TST-607, TST-619, TST-625, TST-706), HLR-17 and the CDN; (b) Ivan: data path before the `/start` response, `stream_info` without `scrambled`, `playing_since` for the UI reconnect, segment bound 8 (the oldest segment is removed before a new one is written), keepalive loss = 3 failed keepalives, head-end expiry ≤ 16 s, archive pacing keeps the D-08 timeline, layering rule R1, Node.js test command, start commands of the processes, error body of IF-EXT-04; (c) at the merge: SRV-PKG moved to WP-APP (two D-04 implementations by different members), operator side built with the CMake project of `middleware/` into `build/bin/`, third-party sources in `third_party/`. 1.0 (2026-11-22): Sections 1 – 5 complete and confirmed by the team |
 | Status | Frozen. Changes only on `main`, with the agreement of the owners concerned (rule 2 of Section 2.2.7), each with a new document version; only Section 5.9 (test results) is updated without a version change |
 
 ### Document conventions
@@ -753,7 +753,7 @@ All requirements in this section are **mandatory**. Each requirement names the l
 
 | ID | Requirement | Layer | Source | Verif. |
 |---|---|---|---|---|
-| REQ-12 | On `play`, the AL shall obtain the service info of the service (`GET /services/{id}`, cached after the first success), choose a new random SSRC for the session, tune the tuner (`ITuner::tune`) to the configured receiver UDP port and that SSRC, and then send `POST /start` with the port and the SSRC to the service's `stream_control_url`; the session shall be in state `starting` until the response arrives and in `waiting_stream` after a successful response (or in the state already reached by stream data that arrived before the response, Section 4.3.1, rule 3). | AL | US-05 AC1; HLR-15 | T |
+| REQ-12 | On `play`, the AL shall obtain the service info of the service (`GET /services/{id}`; after every successful `GET /services` (REQ-01) the AL requests the service info of every listed service and caches it, so that a `play` normally needs no request and a zap works while the OTT MW server is not reachable (US-19 AC2); a service whose info is not cached is requested at its `play`), choose a new random SSRC for the session, tune the tuner (`ITuner::tune`) to the configured receiver UDP port and that SSRC, and then send `POST /start` with the port and the SSRC to the service's `stream_control_url`; the session shall be in state `starting` until the response arrives and in `waiting_stream` after a successful response (or in the state already reached by stream data that arrived before the response, Section 4.3.1, rule 3). | AL | US-05 AC1; HLR-15 | T |
 | REQ-13 | The tuner shall receive RTP datagrams on the tuned UDP port and accept only datagrams with `V = 2`, `PT = 33`, the tuned SSRC and a payload of 1–7 whole TS packets; it shall count dropped datagrams and sequence-number gaps, pass the TS packets to the demux, report `Locked` at the first accepted datagram after tuning, `Unlocked` after 3 s without accepted datagrams, and `Locked` again when they return. | HAL | IF-EXT-05; HLR-13; HLR-25 | T |
 | REQ-14 | Before starting a new session, the AL shall close all demux filters of the previous session and re-tune the tuner with the new SSRC, so that no data of an older session can reach the AL (IF-INT-04, rule 4). | AL | HLR-10; US-18 | T |
 | REQ-15 | The demux shall check the sync byte `0x47` of every TS packet and discard packets without it; it shall check continuity counters per PID and count discontinuities without stopping. | HAL | HLR-12; HLR-25 | T |
@@ -820,8 +820,8 @@ All requirements in this section are **mandatory**. Each requirement names the l
 | REQ-46 | On `key_required` of its current session, the APP shall open the key dialog automatically, titled "Enter the decryption key" for `no_key` and "Incorrect decryption key" for `key_rejected`. | APP | US-14 AC1; US-16 AC1, AC2 | T |
 | REQ-47 | The key dialog shall accept only `0–9` and `A–F` (letters case-insensitive), at most 32 characters, display each typed character masked (`•`) with a counter `n/32`, delete with `BACKSPACE`, cancel with `ESC`, and accept `ENTER` only when 32 characters have been typed; on `ENTER` the APP sends `set_key`. While the dialog is open, no playback shortcut is active. | APP | US-14 AC3 | T |
 | REQ-48 | When the key dialog is cancelled while the state is `key_required`, the APP shall show "Protected service – press K to enter the key" until the state changes; `K` in full-screen playback shall open the key dialog for the current service in every session state. | APP | US-14 AC2, AC5 | T |
-| REQ-49 | On `set_key`, the AL shall validate the format and store the key for the service in memory only. Whenever a session of a service with a stored key reaches PMT parsing, the AL shall set that key on the descrambler for the video and audio PIDs (`IDemux::set_key`) before starting the TS filters. If the current session of that service is in `key_required`, or has already set the previous key on the descrambler and not yet accepted it (Section 4.3, T-33), the AL shall restart it from the kept start point with the same `start` (D-14), entering `validating_key` once the stream is protected. | AL | US-14 AC4; US-16 AC3; D-14 | T |
-| REQ-50 | The descrambler shall decrypt every packet of a PID with a key set and `transport_scrambling_control = '10'` as defined in D-04 (payload after the header and adaptation field; the largest multiple of 16 bytes decrypted with AES-128-CBC, IV = 16 zero bytes; the remaining bytes unchanged), set its scrambling bits to `'00'` and deliver it with `scrambled = true`. A packet with `transport_scrambling_control = '10'` of a PID without a key is delivered unchanged (bits `'10'`) with `scrambled = true`; a packet with `'00'` is delivered unchanged with `scrambled = false`. | HAL | D-04; HLR-13; HLR-25 | T |
+| REQ-49 | On `set_key`, the AL shall validate the format and store the key for the service in memory only. Whenever a session of a service with a stored key reaches PMT parsing, the AL shall set that key on the descrambler for the video and audio PIDs (`IDemux::set_key`) before starting the TS filters. If the current session of that service is in `key_required`, or has already parsed its PMT without a key or with the previous key, has not found the stream clear and has not yet accepted a key (Section 4.3, T-33), the AL shall restart it from the kept start point with the same `start` (D-14), entering `validating_key` once the stream is protected. | AL | US-14 AC4; US-16 AC3; D-14 | T |
+| REQ-50 | The descrambler shall decrypt every packet of a PID with a key set and `transport_scrambling_control = '10'` as defined in D-04 (payload after the header and adaptation field; the largest multiple of 16 bytes decrypted with AES-128-CBC, IV = 16 zero bytes; the remaining bytes unchanged), set its scrambling bits to `'00'` and deliver it with `scrambled = true`. A packet with `transport_scrambling_control = '10'` of a PID without a key is delivered unchanged (bits `'10'`) with `scrambled = true`; a packet with `'00'` is delivered unchanged with `scrambled = false`. A packet with `transport_scrambling_control` `'01'` or `'11'` (not used by D-04) is delivered unchanged with `scrambled = true`, also for a PID with a key. | HAL | D-04; HLR-13; HLR-25 | T |
 | REQ-51 | In `validating_key`, the AL shall check the first 3 packets of the video TS filter with `payload_unit_start_indicator = 1` and `scrambled = true` (packets whose payload was too short to be encrypted are skipped, Section 4.7.3): the decrypted payload must begin with `00 00 01`. If all 3 pass, the key is accepted and the state becomes `playing` when the first segment is listed (Section 4.3, T-16, T-18); if any fails, the key is rejected. The decision shall be made within 3 s after the tuner reported `Locked`. | AL | US-16 AC1; D-11 | T |
 | REQ-52 | During `validating_key`, the AL shall hold the decrypted output in memory and write the first HLS segment only after the key is accepted, so that the first segment begins at the requested start point. | AL | D-14; US-16 AC3 | T |
 | REQ-53 | On key rejection, the AL shall discard the key of the service, clear it from the descrambler (`IDemux::clear_keys`), discard the held output, stop the head-end session, keep the start point and set `key_required` with `reason: "key_rejected"`. | AL | US-16 AC2 | T |
@@ -951,7 +951,7 @@ The rest of the document: **Section 4** — design (module behavior, state machi
 
 ### 3.2 IF-EXT-03 — OTT MW REST API
 
-Provider: SRV-MW (WP-PAL). Consumer: AL-SVC through PAL-HTTP (WP-AL). Base URL: `http://127.0.0.1:8080/api/v1`. All responses are `Content-Type: application/json`. Successful responses have status `200`; errors have `400` or `404` and the body `{"error": {...}}`.
+Provider: SRV-MW (WP-PAL). Consumer: AL-SVC through PAL-HTTP (WP-AL). Base URL: `http://127.0.0.1:8080/api/v1`. All responses are `Content-Type: application/json`. Successful responses have status `200`; errors have `400` or `404` and the body `{"error": {...}}`. An unknown path is answered with `404 INVALID_REQUEST`, a method other than `GET` with `400 INVALID_REQUEST`.
 
 #### 3.2.1 `GET /services` — service list
 
@@ -1164,7 +1164,8 @@ Rules:
 Behavior that the UI may rely on:
 
 - **`play`** stops the current session (if any), creates a new session with a number higher than every previous one and returns it immediately. If `start` is a time `T`: `T` earlier than 5 s after the window start is moved to `now − 7195` (REQ-41); `T ≥ now` is played as `"live"` (US-12 AC2, AC3). The effective start point is reported in the `session_state` events.
-- **`set_key`** stores the key for `service_id` for the running session of the middleware process (D-03). If the current session is of that service and waits for a key (`key_required`), or has already parsed its PMT and not yet accepted a key (the previous key, or no key, is already applied to the descrambler), it is restarted from the kept start point (D-14), with the same session number. A correct format does not mean a correct key: correctness is reported by `session_state` (`playing` or `key_required` with `reason: "key_rejected"`).
+- **`set_key`** stores the key for `service_id` for the running session of the middleware process (D-03). If the current session is of that service and waits for a key (`key_required`), or has already parsed its PMT, has not been found clear and has not yet accepted a key (the previous key, or no key, is already applied to the descrambler), it is restarted from the kept start point (D-14), with the same session number. A correct format does not mean a correct key: correctness is reported by `session_state` (`playing` or `key_required` with `reason: "key_rejected"`).
+- **`stop`** ends the current session (T-02). If a session exists in an active state, `key_required` or `error`, its `session_state` `stopped` is sent before the response, as for `play` (T-01); otherwise only the response is sent.
 - **Session numbers** let the UI ignore late events: the UI only reacts to events whose `session` equals the number returned by its last `play` (latest request wins).
 
 #### 3.6.3 Events
@@ -1230,7 +1231,7 @@ Behavior that the UI may rely on:
 }
 ```
 
-**`mw_status`** — sent when the reachability of the OTT MW server changes, and once to every newly connected UI client.
+**`mw_status`** — sent when the reachability of the OTT MW server changes, and once to every newly connected UI client once the reachability is known; a client that connects before the first result of `GET /services` receives the first broadcast instead.
 
 ```json
 { "type": "event", "name": "mw_status", "data": { "reachable": false } }
@@ -1478,7 +1479,7 @@ std::unique_ptr<Platform> create_platform(const PlatformConfig& config);
 
 | Code | Interface | Meaning | Shown to the viewer as |
 |---|---|---|---|
-| `INVALID_REQUEST` | IF-EXT-04 | Malformed request to the head-end. | — (logged; programming error) |
+| `INVALID_REQUEST` | IF-EXT-03, IF-EXT-04 | Malformed request to the OTT MW server or the head-end (unknown path or method, malformed field). | — (logged; programming error) |
 | `INVALID_RANGE` | IF-EXT-03, IF-INT-01 | Invalid EPG time range. | — (logged) |
 | `SERVICE_NOT_FOUND` | IF-EXT-03, IF-EXT-04, IF-INT-01 | Unknown `service_id`. | "Invalid service number" |
 | `OUT_OF_ARCHIVE` | IF-EXT-04, IF-INT-01 (`error` state) | Requested time before the archive window. | "Content not available in archive" |
@@ -1489,7 +1490,7 @@ std::unique_ptr<Platform> create_platform(const PlatformConfig& config);
 | `INVALID_COMMAND` | IF-INT-01 | Malformed or unknown command. | — (logged; programming error) |
 | `INVALID_KEY_FORMAT` | IF-INT-01 | Key is not 32 hexadecimal characters. | Key dialog stays open (cannot happen with the dialog of US-14 AC3) |
 | `INVALID_STREAM` | IF-INT-01 (`error` state) | The received stream cannot be played: PMT without a video stream, or no protection / key decision within 3 s after the first RTP data (stream deadline, Section 4.3). | "No signal" |
-| `RECEIVER_ERROR` | IF-INT-01 (`error` state) | Local failure in the receiver: the tuner cannot open its UDP port, or an HLS file cannot be written. | "No signal" |
+| `RECEIVER_ERROR` | IF-INT-01 (`error` state) | Local failure in the receiver: the tuner cannot open its UDP port, a demux filter cannot be created or started, or an HLS file cannot be written. | "No signal" |
 
 ---
 
@@ -1781,7 +1782,7 @@ All structures live on the AL worker and are owned by the module named in the ta
 |---|---|---|
 | `ServiceEntry` | AL-SVC | `service_id`, `number`, `name`, `protected` — one validated entry of `GET /services` (REQ-02). |
 | `ServiceList` | AL-SVC | Vector of `ServiceEntry` sorted by `number`, map `service_id` → index, flag `loaded`. Replaced only by a complete, successfully validated response; kept when the server becomes unreachable (REQ-05). |
-| `ServiceInfo` cache | AL-SVC | Map `service_id` → (`stream_control_url`, `archive_window_s`), filled at the first successful `GET /services/{id}` (REQ-12). |
+| `ServiceInfo` cache | AL-SVC | Map `service_id` → (`stream_control_url`, `archive_window_s`), filled for every listed service after every successful `GET /services`, and at a `play` of a service whose info is not cached (REQ-12); kept when the server becomes unreachable. |
 | `StartPoint` | AL-SES | Either `live` or an archive time `T` (after clamping, REQ-41). The **kept start point** of D-14 is the `StartPoint` of the current session. |
 | `StreamDescription` | AL-PSI | `program_number`, `pmt_pid`, `pcr_pid`, `video_pid`, `video_stream_type`, `audio_pid`, `audio_stream_type`; `audio_pid` is optional (a stream without audio plays video only). |
 | `Session` | AL-SES | `number` (session number of IF-INT-01); `generation` (current stream attempt); `service_id`; `start` (`StartPoint`); `ssrc`; `headend_session_id` (empty when no head-end session exists); `start_time` (from `/start`, optional); `state`, `reason`, `error` (Section 3.6.3); `protected` (optional); `StreamDescription` (optional); ids of the open filters; ids of pending HTTP requests and running timers; data-path flags `locked`, `protection` (`unknown` / `clear` / `protected`), `key_result` (`pending` / `accepted` / `rejected`), `first_segment_listed` (Section 4.3.1); `locked_ms`; `playing_since` (UNIX time of the first `playing`, Section 3.6.3); `keepalive_failures` (consecutive failed keepalives, REQ-69); `stream_info_sent`. Exactly one `Session` object exists at a time; it is replaced on every `play`; a restart after `set_key` keeps the object, the number, the start point and `stream_info_sent` (REQ-18) and resets everything else. |
@@ -1789,7 +1790,7 @@ All structures live on the AL worker and are owned by the module named in the ta
 | `KeyValidation` | AL-DSC | Number of video PES starts checked (0 – 3) and the result (`pending`, `accepted`, `rejected`) of the current session (REQ-51). |
 | `HlsState` | AL-OUT | Last PAT packet and last PMT packet seen; bytes of the segment being built; PCR at its start; sequence number of the next segment; list of the listed segments (name, duration, discontinuity flag); `#EXT-X-DISCONTINUITY-SEQUENCE`; last PCR; flag `write_enabled`; complete segments held while `write_enabled` is false. |
 | Last `session_state` data | AL-API | Copy of the data of the last `session_state` event, returned by `get_status` (`{"state": "idle"}` before the first session). |
-| MW reachability | AL-SVC | `reachable` flag, sent as `mw_status` when it changes and to every new UI client. |
+| MW reachability | AL-SVC | `reachable` flag, unknown until the first result of `GET /services`; sent as `mw_status` when it changes and to every new UI client once it is known. |
 
 #### 4.2.4 Module collaboration
 
@@ -1878,8 +1879,8 @@ All classes receive the IF-INT-04 interfaces they use (`ITuner`, `IDemux`, `IHtt
 
 | Module | Behavior |
 |---|---|
-| AL-API | Parses the envelope of Section 3.6.1 with nlohmann/json; unknown `type` / `name` or invalid `params` → `INVALID_COMMAND` (REQ-58). `get_services` is answered from `ServiceList` (`MW_UNREACHABLE` while it is not loaded). `get_epg` is answered when AL-SVC completes. `play`, `set_key` and `stop` are answered immediately after AL-SES has accepted them. On a new UI connection it sends `mw_status` to that client. Events are sent with `IUiChannel::broadcast`. |
-| AL-SVC | `load_services` sends `GET /services`; on failure it starts a 5 s retry timer (REQ-01). Validation per REQ-02 and REQ-32. Requests made on behalf of a UI command (`get_epg`, `GET /services/{id}` during `play`) use a timeout of 800 ms, so that the response to `get_epg` stays within the 1 s of Section 3.6.1. |
+| AL-API | Parses the envelope of Section 3.6.1 with nlohmann/json; unknown `type` / `name` or invalid `params` → `INVALID_COMMAND` (REQ-58). `get_services` is answered from `ServiceList` (`MW_UNREACHABLE` while it is not loaded). `get_epg` is answered when AL-SVC completes. `play`, `set_key` and `stop` are answered immediately after AL-SES has accepted them. On a new UI connection it sends `mw_status` to that client once the reachability is known (Section 3.6.3). Events are sent with `IUiChannel::broadcast`. |
+| AL-SVC | `load_services` sends `GET /services`; on failure it starts a 5 s retry timer (REQ-01). After every successful `GET /services` it sends `GET /services/{id}` for every listed service and caches each successful answer (REQ-12); a failed one is logged and requested again at the `play` of that service. Validation per REQ-02 and REQ-32. Requests made on behalf of a UI command (`get_epg`, `GET /services/{id}` during `play`) use a timeout of 800 ms, so that the response to `get_epg` stays within the 1 s of Section 3.6.1. |
 | AL-HEC | Builds the JSON bodies of Section 3.3 and interprets the responses: `200` → result; `4xx` with an error object → that error code; transport failure, timeout or an invalid body → `HEADEND_UNREACHABLE`. `SESSION_NOT_FOUND` on `/stop` is reported as success (Section 3.3.2). Timeout 2000 ms for all head-end requests. |
 | AL-PSI | Parses only until the first valid PAT and PMT of the session; later sections (repetitions every 100 ms) are ignored. A change of `version_number` during a session is logged as a warning and ignored (the content of D-09 never changes its PSI). |
 | AL-DSC | Converts the 32 hexadecimal characters into 16 bytes. The PES start check takes the payload after the TS header and the adaptation field (`adaptation_field_control` `'11'`: skip `1 + adaptation_field_length` bytes). |
@@ -1935,6 +1936,7 @@ The playback session is the main state-dependent operation of the system [GUIDEL
 | `EV-SETKEY` | AL-API (`set_key`) | A key in the correct format for `service_id`; already stored by AL-DSC when the event reaches AL-SES. |
 | `EV-INFO-OK` / `EV-INFO-ERR` | AL-SVC | Service info available / not available (`MW_UNREACHABLE` or `SERVICE_NOT_FOUND`). |
 | `EV-TUNE-FAIL` | `ITuner::tune` returned `false` | The UDP port cannot be opened. |
+| `EV-FILTER-FAIL` | `IDemux::open_filter` returned 0 or `start_filter` returned `false` (T-03, T-11, T-12) | A demux filter cannot be created or started. |
 | `EV-START-OK` | AL-HEC | `/start` answered `200` (`session_id`, `start_time`). |
 | `EV-START-ERR` | AL-HEC | `/start` answered with an error code, or failed (`HEADEND_UNREACHABLE`). |
 | `EV-LOCKED` / `EV-UNLOCKED` | Tuner status (REQ-13) | First accepted RTP data / 3 s without accepted RTP data. |
@@ -1959,12 +1961,12 @@ stateDiagram-v2
     [*] --> idle
     idle --> starting : EV-PLAY
     starting --> starting : FUTURE_TIME, retry as live (T-07)
-    starting --> starting : EV-SETKEY for this service after PMT (T-33)
+    starting --> starting : EV-SETKEY for this service after PMT, key not yet accepted (T-33)
     starting --> waiting_stream : EV-START-OK (T-06)
     starting --> validating_key : EV-START-OK, recorded protected with key (T-06)
     starting --> key_required : EV-START-OK, recorded no key or rejected key (T-06)
     starting --> playing : EV-START-OK, first segment already listed (T-06)
-    starting --> error : EV-INFO-ERR, EV-TUNE-FAIL, EV-START-ERR, EV-PMT-NOVIDEO, EV-OUT-ERR
+    starting --> error : EV-INFO-ERR, EV-TUNE-FAIL, EV-FILTER-FAIL, EV-START-ERR, EV-PMT-NOVIDEO, EV-OUT-ERR
     waiting_stream --> no_signal : EV-T-NODATA (no_data_at_start)
     no_signal --> waiting_stream : EV-LOCKED (no_data_at_start)
     waiting_stream --> playing : EV-SEG1 (clear)
@@ -1973,11 +1975,11 @@ stateDiagram-v2
     validating_key --> key_required : EV-KEY-BAD (key_rejected)
     validating_key --> playing : EV-SEG1 after EV-KEY-OK
     key_required --> starting : EV-SETKEY for this service (restart from kept start point)
-    validating_key --> starting : EV-SETKEY for this service (T-33, restart with the new key)
+    validating_key --> starting : EV-SETKEY for this service, key not yet accepted (T-33)
     waiting_stream --> starting : EV-SETKEY for this service after PMT (T-33)
     playing --> no_signal : EV-UNLOCKED (data_lost)
     no_signal --> playing : EV-LOCKED (data_lost)
-    waiting_stream --> error : EV-PMT-NOVIDEO, EV-T-DEADLINE
+    waiting_stream --> error : EV-PMT-NOVIDEO, EV-FILTER-FAIL, EV-T-DEADLINE
     validating_key --> error : EV-T-DEADLINE
     starting --> error : EV-T-DEADLINE
     waiting_stream --> error : keepalive lost, EV-OUT-ERR
@@ -1996,7 +1998,7 @@ stateDiagram-v2
 | ID | State | Event [guard] | Actions | Next state | Emit |
 |---|---|---|---|---|---|
 | T-01 | any | `EV-PLAY` | If a session exists in an active state, `key_required` or `error`: RELEASE it and send its `session_state` `stopped` (REQ-56). Clamp the start point (REQ-41). New session: `n + 1`, `g + 1`, random SSRC, flags reset. Respond `{"session": n}`. Request the service info (S2). | `starting` | — |
-| T-02 | active, `key_required`, `error` | `EV-STOP` | RELEASE (nothing left to release in `key_required` and `error`). | `stopped` | — |
+| T-02 | active, `key_required`, `error` | `EV-STOP` | RELEASE (nothing left to release in `key_required` and `error`); then respond `{}` (Section 3.6.2). | `stopped` | — |
 | T-03 | `starting` | `EV-INFO-OK` | S3: `untune()`, `tuned_generation = g`, `tune()`; AL-OUT `open(n)`; open and start the PAT filter. S4: `POST /start`. | `starting` | — |
 | T-04 | `starting` | `EV-TUNE-FAIL` | RELEASE. | `error` (`RECEIVER_ERROR`) | — |
 | T-05 | `starting` | `EV-INFO-ERR` | RELEASE. | `error` (`MW_UNREACHABLE` / `SERVICE_NOT_FOUND`) | — |
@@ -2019,7 +2021,7 @@ stateDiagram-v2
 | T-22 | `playing` | `EV-UNLOCKED` | — (player and HLS files of the session are kept). | `no_signal` (`data_lost`) | — |
 | T-23 | `no_signal` [`data_lost`] | `EV-LOCKED` | — (AL-OUT continues with the next key-frame start). | `playing` | — |
 | T-24 | `key_required` | `EV-SETKEY` [same `service_id`] | Restart (REQ-49, D-14): same `n`, same start point, `g + 1`, new random SSRC, flags reset; request the service info (S2). | `starting` | — |
-| T-25 | any | `EV-SETKEY` [other service; or same service in `starting` / `waiting_stream` before `EV-PMT`; or same service with `protection = clear`; or state `playing`, `no_signal`, `error`, `stopped`] | None besides the storing by AL-DSC; the key is used at the next PMT of that service (T-12). | unchanged | — |
+| T-25 | any | `EV-SETKEY` [other service; or same service in `starting` / `waiting_stream` before `EV-PMT`; or same service with `protection = clear`; or same service with `key_result = accepted`; or state `playing`, `no_signal`, `error`, `stopped`] | None besides the storing by AL-DSC; the key is used at the next PMT of that service (T-12). | unchanged | — |
 | T-26 | `waiting_stream`, `validating_key`, `playing`, `no_signal` | `EV-T-KA` | `POST /keepalive`; restart the keepalive timer. | unchanged | — |
 | T-27 | same as T-26 | `EV-KA-OK` | `keepalive_failures = 0`. | unchanged | — |
 | T-28 | same as T-26 | `EV-KA-NOTFOUND` | Forget the head-end session id (no `/stop`); RELEASE (REQ-69). | `error` (`HEADEND_UNREACHABLE`) | — |
@@ -2027,7 +2029,8 @@ stateDiagram-v2
 | T-30 | `starting`, `waiting_stream`, `validating_key`, `playing` | `EV-OUT-ERR` | RELEASE. | `error` (`RECEIVER_ERROR`) | — |
 | T-31 | active | `EV-SHUTDOWN` | RELEASE; AL-MAIN waits for the `/stop` response or its timeout (Section 4.2.5). | `stopped` | — |
 | T-32 | `starting`, `waiting_stream`, `validating_key`, `no_signal` [`no_data_at_start`] | `EV-UNLOCKED` | Ignored: the stream deadline or the no-data timer decides (T-20, T-21). | unchanged | — |
-| T-33 | `starting`, `waiting_stream`, `validating_key` | `EV-SETKEY` [same `service_id`, after `EV-PMT` of the attempt, `protection ≠ clear`] | The TS filters of the attempt were started at T-12 with the previous key or without a key, and the new key is only applied at a PMT, so the attempt is restarted with the new one (latest request wins): RELEASE (the stored key — now the new one — is kept), then as T-24. Without this restart, a rejection of the previous key (T-17) would discard the newer key, and an attempt without a key would end in `key_required` although a key is stored. | `starting` | — |
+| T-33 | `starting`, `waiting_stream`, `validating_key` | `EV-SETKEY` [same `service_id`, after `EV-PMT` of the attempt, `protection ≠ clear`, `key_result ≠ accepted`] | The TS filters of the attempt were started at T-12 with the previous key or without a key, and the new key is only applied at a PMT, so the attempt is restarted with the new one (latest request wins): RELEASE (the stored key — now the new one — is kept), then as T-24. Without this restart, a rejection of the previous key (T-17) would discard the newer key, and an attempt without a key would end in `key_required` although a key is stored. | `starting` | — |
+| T-34 | `starting`, `waiting_stream` | `EV-FILTER-FAIL` | RELEASE. | `error` (`RECEIVER_ERROR`) | — |
 
 #### 4.3.5 Requirement coverage
 
@@ -2046,7 +2049,7 @@ stateDiagram-v2
 | REQ-70 (orderly stop) | T-31 |
 | US-18 (latest request wins) | T-01, rule 2 |
 
-The concurrency cases required by the guidelines are handled as follows: a new `play` during any step → T-01 with the generation check of rule 2; `set_key` during an ongoing start (before PMT) → T-25, and the key is applied at T-12 of the same attempt; `set_key` after PMT parsing while the previous key is still being validated or not yet decided → T-33 (the attempt is restarted with the new key); a late `/start` response or filter data of a released attempt → discarded by rule 2.
+The concurrency cases required by the guidelines are handled as follows: a new `play` during any step → T-01 with the generation check of rule 2; `set_key` during an ongoing start (before PMT) → T-25, and the key is applied at T-12 of the same attempt; `set_key` after PMT parsing while the previous key is still being validated or not yet decided → T-33 (the attempt is restarted with the new key); `set_key` after the key of the attempt was accepted → T-25 (the new key is stored and used at the next PMT of the service); a late `/start` response or filter data of a released attempt → discarded by rule 2.
 
 ### 4.4 Application design
 
@@ -2860,7 +2863,7 @@ Because the session keeps sending in real time from `T` and step 4 never shifts 
 | ER-23 | TS packet without sync byte; continuity counter discontinuity | HAL-DMX (HAL) | Packet dropped / passed on; `sync_errors` / `cc_errors` counted | — | — | REQ-15 |
 | ER-24 | PSI section with invalid CRC-32, wrong `table_id` or length; section longer than 4 096 bytes | AL-PSI (AL), HAL-DMX (HAL) | Section discarded and logged; the next repetition (≤ 100 ms) is used | — | Automatic; if no valid PAT / PMT arrives, ER-25 | REQ-16, REQ-17 |
 | ER-25 | PMT without a video stream, or no protection / key decision within 3 s after `Locked` | AL-PSI / AL-SES (AL) | T-13 / T-21 → `error` (`INVALID_STREAM`); a stored key is kept | "No signal" | New `play` | REQ-17; REQ-51 |
-| ER-26 | Tuner cannot open the UDP port; HLS file cannot be written | PAL-SDK / PAL-FS (PAL) → AL-SES | T-04 / T-30 → `error` (`RECEIVER_ERROR`) | "No signal" | New `play` | Section 3.10 |
+| ER-26 | Tuner cannot open the UDP port; a demux filter cannot be created or started; HLS file cannot be written | PAL-SDK / PAL-FS (PAL) → AL-SES | T-04 / T-34 / T-30 → `error` (`RECEIVER_ERROR`) | "No signal" | New `play` | Section 3.10 |
 | ER-27 | AL task queue full (data tasks) | AL callback (AL) | New data tasks dropped and counted, warning at most once per second; no state change | Possibly a short picture disturbance | Automatic when the worker catches up | Section 4.5, B4 |
 | ER-28 | No key-frame start within 2 s of content | AL-OUT (AL) | Segment discarded with a warning; next key-frame start used | Possibly a short freeze | Automatic | Section 4.5, B5 |
 | **Protection and keys** | | | | | | |
@@ -3029,7 +3032,7 @@ All files are generated by `content/generate.sh` (Section 4.7.2) and packaged by
 
 The test set is served by the head-end and the OTT MW server started with `server/config.test.json`, which differs from `server/config.json` (Section 4.7.1) only in `services_file` = `content/test/services.test.json`. That file is `content/services.json` with the `file` entries `test/novideo.ts` (`svc-1`), `test/svc-2.altpid.ts` (`svc-2`), `svc-3.enc.ts` (`svc-3`) and `test/svc-4.altpid.enc.ts` (`svc-4`); services, numbers, names and programs are unchanged, so the EPG of 5.2.4 applies to both sets. The middleware is not changed for the test set.
 
-**Expected properties** of every streamed file, checked independently with `ffprobe -show_programs -show_streams -show_format` (TST of Section 5.3, SRV-GEN), with the PID values of the tables above:
+**Expected properties** of every clear file (streamed files and inputs of SRV-PKG), checked independently with `ffprobe -show_programs -show_streams -show_format` (TST-301, SRV-GEN), with the PID values of the tables above:
 
 | Property | Expected value |
 |---|---|
@@ -3039,6 +3042,8 @@ The test set is served by the head-end and the OTT MW server started with `serve
 | Duration | 600.0 s ± 0.1 s |
 | Overall bitrate | 3 500 000 bit/s ± 1 % (CBR multiplex) |
 | Burned-in text (all files except `novideo.ts`) | Service name, program title of 5.2.3, time code `MM:SS` equal to the content time (frame at 123 s shows `02:03`) |
+
+D-04 encrypts the whole payload of the video and audio packets, PES headers and SPS included, so `ffprobe` reads only PAT and PMT of the encrypted files (`svc-3.enc.ts`, `svc-4.enc.ts`, `test/svc-4.altpid.enc.ts`); it reports no profile, resolution, duration or bitrate for them. Their checks are those of TST-301; their decoded properties are verified after decryption (TST-304, TST-216).
 
 **Checksums.** After the reference and test sets have been generated and packaged, `sha256sum content/*.ts content/test/*.ts > content/SHA256SUMS` is run and `content/SHA256SUMS` is committed. Before every acceptance run, `sha256sum -c content/SHA256SUMS` must report `OK` for every file; otherwise the run is not started. If the content is generated again, the new `SHA256SUMS` is committed and the reason is noted in the commit message. FFmpeg output is not guaranteed to be identical across machines, so the checksums identify the files of one generation; they are not an expected value of SRV-GEN tests.
 
@@ -3175,7 +3180,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-131 | REQ-12, REQ-14 | T-01, T-03, T-06, T-09, T-11, T-12, T-19, T-18; 4.6.3 | Clear content `svc-1.ts` in the fake demux; fake head-end answers the example of 3.3.1 | 1. `play svc-1 live`; 2. run the queue | Response `{"session": 1}` before the first event of session 1; calls in the order `untune`, `tune({5004, ssrc})`, `open_session(1)`, PAT filter, `POST /start` with the same `ssrc`; events `starting`, `waiting_stream`, `playing` | TESTOUT |
 | TST-132 | REQ-12 | Rule 3; T-06, T-19, T-17 | (a) As TST-131, but the fake HTTP client delivers the `/start` response only after all data events up to `EV-SEG1`; (b) content `svc-3.enc.ts` with KX stored, `/start` response delivered only after `EV-KEY-BAD` | 1. `play`; 2. run the queue; for (a) advance the clock 5 s after `Locked` | (a) Events `starting`, then directly `playing` with `protected: false` (no `session_state` before the `/start` response, no intermediate state sent); the stream deadline does not expire; (b) events `starting`, then directly `key_required` `key_rejected` with `protected: true`; KX removed only at the response; RELEASE including `POST /stop` for the session id of the response | TESTOUT |
 | TST-133 | REQ-21, REQ-41 | T-07, T-08; ER-10 – ER-13 | Fake head-end answers: (a) `FUTURE_TIME`, then `200`; (b) `OUT_OF_ARCHIVE`; (c) `INVALID_REQUEST`; (d) transport failure | 1. `play svc-1` with `T = now − 10` for each case | (a) second `/start` with `"live"`, `session_state.start` = `"live"`; (b) `error` `OUT_OF_ARCHIVE`; (c) `error` `INVALID_REQUEST`; (d) `error` `HEADEND_UNREACHABLE` | TESTOUT |
-| TST-134 | — (error paths) | T-04, T-05; ER-08, ER-26 | (a) fake tuner `tune` returns `false`; (b) `GET /services/svc-1` answers `404`; (c) it fails | 1. `play svc-1 live` | (a) `error` `RECEIVER_ERROR`; (b) `error` `SERVICE_NOT_FOUND`; (c) `error` `MW_UNREACHABLE`; no `POST /start` in any case | TESTOUT |
+| TST-134 | — (error paths) | T-04, T-05, T-34; ER-08, ER-26 | (a) fake tuner `tune` returns `false`; (b) `GET /services/svc-1` answers `404`; (c) it fails; (d) fake demux `open_filter` returns 0 for the PAT filter; (e) for the PMT filter, after the `/start` response; (f) for the first TS filter, after the `/start` response | 1. `play svc-1 live` | (a) `error` `RECEIVER_ERROR`; (b) `error` `SERVICE_NOT_FOUND`; (c) `error` `MW_UNREACHABLE`; no `POST /start` in (a) – (d); (d) – (f) `error` `RECEIVER_ERROR` with RELEASE, in (e) and (f) with `POST /stop` | TESTOUT |
 | TST-135 | REQ-41 | T-01 | Clock at `t = 1795000000` | 1. `play` with `T` = `t − 8000`, `t − 7195`, `t − 60`, `t`, `t + 100` | `session_state.start` and `/start` body: `t − 7195`, `t − 7195`, `t − 60`, `"live"`, `"live"` | TESTOUT |
 | TST-136 | REQ-20 | T-20, T-10, T-32; ER-19 | `/start` answers `200`, no tuner status | 1. Advance the clock 4 999 ms; 2. advance 1 ms; 3. `Unlocked`; 4. `Locked` | 1: still `waiting_stream`; 2: `no_signal` `no_data_at_start`; 3: no change; 4: `waiting_stream` | TESTOUT |
 | TST-137 | REQ-20 | T-22, T-23; ER-20 | Session `playing` | 1. `Unlocked`; 2. check the HLS store; 3. `Locked` | 1: `no_signal` `data_lost`; 2: directory and files kept, no `close_session`; 3: `playing`, no new session number | TESTOUT |
@@ -3199,9 +3204,9 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-152 | REQ-02 | ER-03 | IN-05 | 1. Load the list | Only the valid entry in `get_services`; one log line per discarded entry | TESTOUT |
 | TST-153 | REQ-05 | ER-02 | List loaded; then every MW request fails | 1. `get_services`; 2. `get_epg` | 1: the last valid list; 2: `MW_UNREACHABLE` | TESTOUT |
 | TST-154 | REQ-32 | ER-04 | IN-06; a response delayed by 900 ms | 1. `get_epg` for each; 2. `get_epg` twice with a valid response | Invalid events removed and logged; non-JSON → `MW_UNREACHABLE`; delayed response → `MW_UNREACHABLE` at 800 ms; 2: two `GET /epg` requests (no cache) | TESTOUT |
-| TST-155 | REQ-12 | — | Two `play svc-1` | 1. Play twice | One `GET /services/svc-1` only | TESTOUT |
+| TST-155 | REQ-12 | — | Fake HTTP: the examples of Sections 3.2.1, 3.2.2; `GET /services/svc-2` fails at the first time | 1. Load the service list; 2. `play svc-1` twice; 3. `play svc-2` | 1: one `GET /services/{id}` for each of the 4 listed services; 2: no further `GET /services/svc-1`, two `POST /start`; 3: one more `GET /services/svc-2`, then `POST /start` | TESTOUT |
 | TST-156 | REQ-12, REQ-67, REQ-70 | ER-12 – ER-16 | Fake HTTP for the head-end URL | 1. `start`, `keepalive`, `stop` with the values of 3.3; 2. answers `200`, `400` with an error object, `404 SESSION_NOT_FOUND` on `stop`, transport failure, invalid body, no answer | 1: bodies equal the JSON of Section 3.3 (field names and types; `ssrc` an unsigned 32-bit integer); 2: result; error code; success; `HEADEND_UNREACHABLE` (three last cases, the last one at 2 000 ms) | TESTOUT |
-| TST-157 | REQ-58; Section 3.6 | ER-33 | IN-07; every command of 3.6.2 with valid `params` | 1. Send through the fake UI channel | One response per command with the same `id`; IN-07 → `INVALID_COMMAND` where the `id` is readable, otherwise ignored; `get_status` → `{"state": "idle"}` before the first `play`; a new client receives `mw_status` | TESTOUT |
+| TST-157 | REQ-58; Section 3.6 | ER-33 | IN-07; every command of 3.6.2 with valid `params` | 1. Send through the fake UI channel | One response per command with the same `id`; IN-07 → `INVALID_COMMAND` where the `id` is readable, otherwise ignored; `get_status` → `{"state": "idle"}` before the first `play`; a new client receives `mw_status` (once the reachability is known, Section 3.6.3) | TESTOUT |
 | TST-158 | NFR-16; ER-37 | — | `middleware.json` with all keys; with no keys; IN-11 | 1. Read each with the configuration reader of AL-MAIN | Values read; defaults of Section 4.2.5 when keys are missing; IN-11 → error naming the file, exit code 1 | TESTOUT |
 | TST-159 | NFR-09 | R3 | Source tree | 1. Build target `dtvcore_tests` in an empty build directory; 2. list its link libraries and include directories (CMake file API); 3. search `middleware/core/` for `openssl`, `mongoose`, `sys/socket.h`, `hal/` | 1: builds and its tests pass; 2: links only `dtvcore` and GoogleTest, includes only `middleware/include/pal/`, the C++ standard library and nlohmann/json; 3: no match | TESTOUT |
 
@@ -3217,7 +3222,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-206 | — (error path) | ER-26; B1 | Port occupied by another socket of the test | 1. `tune` on it; 2. `tune` on a free port | 1: returns `false`; 2: `SO_RCVBUF` requested 1 MiB, the effective value logged | TESTOUT, LOG |
 | TST-211 | REQ-15 | ER-23 | `hal::Demux` with a TS filter on PID 256; IN-10 sync and CC cases | 1. Feed | Packets with sync `0x46` not delivered, `sync_errors` counted; CC discontinuities counted in `cc_errors`, packets still delivered | TESTOUT |
 | TST-212 | REQ-19 | — | Filters: TS on 256 (two filters), TS on 257, section on 0 | 1. Feed a mix of PIDs 0, 256, 257, 4096, 8191 | Each TS filter receives only its PID, one 188-byte packet per callback; both filters on 256 receive every packet; no delivery of 4096 and 8191 | TESTOUT |
-| TST-213 | REQ-16, REQ-17 | B3; ER-24 | Sections built by the helper: one in one packet with `pointer_field`; one over 3 packets; two sections in one packet; a section of 5 000 bytes; `table_id` filter `0x02` with a `0x00` section | 1. Feed | Complete sections delivered byte for byte; the 5 000-byte section discarded and counted, assembly restarts at the next `payload_unit_start_indicator = 1`; `table_id` mismatch not delivered | TESTOUT |
+| TST-213 | REQ-16, REQ-17 | B3; ER-24 | Sections built by the helper: one in one packet with `pointer_field`; one over 3 packets; two sections in one packet; a section of 4 098 bytes (the largest possible with the 12-bit `section_length`, larger than B3); `table_id` filter `0x02` with a `0x00` section | 1. Feed | Complete sections delivered byte for byte; the 4 098-byte section discarded and counted, assembly restarts at the next `payload_unit_start_indicator = 1`; `table_id` mismatch not delivered | TESTOUT |
 | TST-214 | Section 3.9.1 rule 4 | — | Feeding thread at full speed on PID 256 | 1. `close_filter` 1 000 times on freshly opened filters | No callback for a filter after its `close_filter` returned (callback checks a flag set after the return) | TESTOUT |
 | TST-215 | REQ-50 | — | `hal::Descrambler` | 1. AES-128 decryption of the FIPS-197 C.1 vector; 2. CBC decryption of NIST SP 800-38A F.2.2 through the internal AES-128-CBC function of `hal::Descrambler`, which takes the IV as a parameter (Section 4.1.4; the descrambler itself always passes 16 zero bytes, D-04) | Plaintext `00112233445566778899aabbccddeeff`; the four plaintext blocks of F.2.2 | TESTOUT |
 | TST-216 | REQ-50; R5 | — | Content: `svc-3.ts`, `svc-3.enc.ts` (packaged by SRV-PKG, the independent implementation); K3 set for PIDs 256, 257 | 1. Feed `svc-3.enc.ts` through demux and descrambler; 2. compare with `svc-3.ts` | Every delivered packet equals the packet of `svc-3.ts` at the same position byte for byte (scrambling bits `'00'`); `scrambled = true` exactly for the packets that had `'10'` | TESTOUT |
@@ -3233,7 +3238,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 
 | ID | Verifies | Anchors | Preconditions and input | Steps | Expected result | Evidence |
 |---|---|---|---|---|---|---|
-| TST-301 | REQ-62 | — | Content: all streamed files of Section 5.2.1 | 1. `ffprobe -show_programs -show_streams -show_format` on each | Every property of the "Expected properties" table of Section 5.2.1 with the PIDs of its row | TESTOUT, FFPROBE |
+| TST-301 | REQ-62 | — | Content: all clear files of Section 5.2.1 (streamed files and inputs of SRV-PKG) and the three encrypted files | 1. `ffprobe -show_programs -show_streams -show_format` on each; 2. compare the size of each encrypted file with its clear input | Clear files: every property of the "Expected properties" table of Section 5.2.1 with the PIDs of its row. Encrypted files (`svc-3.enc.ts`, `svc-4.enc.ts`, `test/svc-4.altpid.enc.ts`): exactly 1 program with the program number and PMT PID of its row, the video PID with `stream_type 0x1B` and the audio PID with `stream_type 0x0F` of its row, and a size exactly equal to the clear input (REQ-63); their decoded properties are verified by TST-304 and TST-216 | TESTOUT, FFPROBE |
 | TST-302 | REQ-62; Section 2.2.1 | — | Content: `svc-1.ts` … `svc-4.ts` | 1. Scan with the test's own TS reader; 2. `ffprobe -show_frames` on the video | 1: distance between consecutive PAT packets and between consecutive PMT packets ≤ 0.1 s (byte distance × 8 / 3 500 000); `random_access_indicator` on every IDR start; 2: an I frame every 25 frames and every GOP closed | TESTOUT, FFPROBE |
 | TST-303 | REQ-62; NFR-04 | — | Content: `svc-1.ts` … `svc-4.ts` | 1. Extract frames at 0, 123, 299, 300 and 599 s with `ffmpeg -ss` to PNG | Each frame shows the service name, the program title of Section 5.2.3 (Program 1 up to 299 s, Program 2 from 300 s) and the time code `00:00`, `02:03`, `04:59`, `05:00`, `09:59` (checked by inspection of the PNG files) | PHOTO |
 | TST-304 | REQ-63 | R5 | Content: `svc-3.ts`; K3 | 1. `package_ts` → temporary output; 2. decrypt it with the test's own calls of OpenSSL (not with functions of `package_ts`) | Same size; packets of PIDs other than 256, 257 unchanged; a packet has scrambling bits `'10'` exactly when its payload has ≥ 16 bytes; decrypted output equals the input byte for byte after resetting the scrambling bits | TESTOUT |
@@ -3294,7 +3299,7 @@ Every process is started with the same command and configuration as in `scripts/
 
 | Tool | Location | Function |
 |---|---|---|
-| `pal_dump` | `middleware/pal/tools/` (C++, built with the PAL) | `pal_dump --port 5004 --ssrc <n> --seconds <s> [--pids <list>] [--key-stdin] --out <file>`: creates the platform, tunes, opens section filters on PID 0 and on the PMT PID and prints every PAT and PMT section in hexadecimal, opens TS filters on the given PIDs (default: the PIDs of the PMT) and writes their packets to `<file>`; with `--key-stdin` it reads a key from standard input and sets it for the A/V PIDs. At the end it prints the tuner and demux statistics and the number of video PES starts whose payload begins with `00 00 01`. |
+| `pal_dump` | `middleware/pal/tools/` (C++, built with the PAL) | `pal_dump --port 5004 --ssrc <n> --seconds <s> [--pids <list>] [--key-stdin] --out <file>`: creates the platform, tunes, opens section filters on PID 0 and on the PMT PID and prints every PAT and PMT section in hexadecimal, opens TS filters on the given PIDs (default: the PIDs of the PMT) and writes their packets to `<file>`; with `--key-stdin` it reads a key from standard input and sets it for the A/V PIDs. For a capture of a running stream the output file starts with the last PAT and PMT received before the first video key-frame start (`payload_unit_start_indicator = 1` with `random_access_indicator = 1`), followed by that packet, and ends before the last, incomplete video PES; the numbers of the packets left out at the start and at the end are printed (the segment rule of REQ-23 applied to the capture), so that the decode check of TST-511 and TST-512 sees complete pictures only. At the end it prints the tuner and demux statistics and the number of video PES starts whose payload begins with `00 00 01`. |
 | RTP receiver | `tests/tools/rtp_capture.py` | Receives on a UDP port for a given time; checks every RTP header against Section 3.4 (version, payload type, SSRC, sequence numbers, payload size); writes the TS payload to a file; prints the datagram count, sequence gaps, the time of the last datagram and the average bitrate over the last 10 s. |
 | WebSocket test client | `tests/tools/ws_client.py` | Minimal RFC 6455 client over a TCP socket. Runs a script of commands with delays, records every received message with its arrival time in milliseconds, and checks the expected sequence of events given by the test. |
 | HLS checker | `tests/tools/hls_check.py` | Loads `index.m3u8` of a session every 500 ms, checks its syntax against Section 3.7, downloads every newly listed segment, runs `ffprobe -show_programs -show_streams` and a decode check `ffmpeg -v error -i <seg> -f null -` on it, and extracts the first video frame of a segment as PNG on request. |
@@ -3325,6 +3330,7 @@ Every process is started with the same command and configuration as in `scripts/
 | TST-531 | REQ-24, REQ-66 | — | CFG-MW; HLS checker | 1. `play svc-1 "live"` when `now mod 600` = 580; run 60 s; 2. `play svc-1` with `T` such that `T mod 600` = 590; run 30 s | In both runs: the playlist shows `#EXT-X-DISCONTINUITY` before the first segment after the loop boundary and later `#EXT-X-DISCONTINUITY-SEQUENCE:1`; all segments probe and decode; the tuner statistics logged by the middleware show `rtp_lost = 0` (no RTP gap at the boundary) | TESTOUT, LOG |
 | TST-532 | Section 3.6; Section 2.2.7 rule 4 | — | (a) mock middleware; (b) CFG-MW | 1. Run the same `ws_client` script against (a) and (b): every command of 3.6.2 with valid and IN-07 inputs, `play` of all 4 services, `set_key` K3 for `svc-3`; 2. contract checker on all recorded messages | 2: no error for (a) and (b); the same sequence of message types and `state` values for the same script (session numbers and times may differ) | TESTOUT |
 | TST-533 | Section 3.2, Section 3.3 | — | JSON examples of Section 3; response files of the fake HTTP client (`middleware/core/tests/fakes/`); recorded responses of TST-501 and TST-502 | 1. Contract checker on all of them | No error: the stand-ins of WP-AL return exactly what the real operator side returns | TESTOUT |
+| TST-534 | REQ-57 (AL part) | — | CFG-MW; WebSocket test client; HLS checker | 1. `play svc-1 "live"`, wait for `playing`; 2. close the WebSocket connection of the test client; wait 10 s; 3. connect again; `get_status` | 2: the head-end log shows the keepalives of the session (every 5 s) and no `/stop`; the HLS checker sees new segments of the same session during the 10 s; 3: `mw_status` on the new connection; `get_status` returns the same session number in `playing` with the same `playing_since` | TESTOUT, LOG |
 | TST-541 | IF-INT-01 – IF-INT-03 (WP-APP side); REQ-25 | — | CFG-MOCK; Chromium with `?diag=1` | 1. Load the page; 2. the mock sends `playing`; 3. the mock sends `key_required`, then `playing` of a new session | 1: page loaded from the mock, `get_services` sent; 2: `frame` mark, picture of the mock's HLS stream visible; 3: key dialog shown, then a new player created (`frame` mark again) | LOG, PHOTO |
 | TST-542 | REQ-25; NFR-04 (indicative); D-14 | — | CFG-ALL; `T` = start of the previous event of `svc-1` | 1. EPG, select that event, `ENTER`; 2. read the `DIAG` lines and take a screenshot at the `frame` mark | First `frag` mark has sequence number 0 (playback starts with the first segment, not at the live edge); screenshot shows `T mod 600` ± 1 s | LOG, PHOTO |
 | TST-543 | REQ-24; NFR-06 (indicative) | — | CFG-ALL; `svc-1` live started when `now mod 600` = 570 | 1. Watch 90 s across the loop boundary; 2. read the `DIAG` lines | No `wait` … `resume` interval longer than 1 000 ms; after the boundary the time code continues at `00:00` | LOG, PHOTO |
@@ -3366,7 +3372,7 @@ Acceptance tests verify the user stories of Section 1.9 in the target environmen
 | TST-617 | US-15 AC1 – AC3; REQ-51, REQ-54 | — | After TST-616 | 1. Watch 30 s; `I`; 2. `↓`, then `↑` back; 3. `←` | 1: picture and sound without visible corruption, time code running from the selected time, info "Protected – key OK"; 2 and 3: "Premium One" plays without the key dialog | PHOTO, NOTE |
 | TST-618 | US-16 AC1 – AC4; REQ-46, REQ-51, REQ-53, REQ-54; D-11, D-14 | 4.6.5; ER-30 | PRE-2 (no key stored); screen recorded during the test | 1. EPG: previous event of "Premium One", `ENTER`; enter KX; 2. wait 60 s; enter K3; 3. number `4`; enter K3; 4. enter K4 | 1: "Incorrect decryption key" dialog; middleware log: at most 3 000 ms from the first `Locked` of the attempt to `key_required` `key_rejected` (`t_reject`, NFR-03); no frame of "Premium One" in the recording; 2: playback with the time code of the event start ± 1 s (not 60 s later), no application restart; 3: K3 rejected for "Premium Two"; 4: "Premium Two" plays live | PHOTO, LOG |
 | TST-619 | US-18 AC1; REQ-07, REQ-39, REQ-56; HLR-10 | 4.6.6; ER-36 | PRE-2 | 1. EPG: previous event of "Demo One" `ENTER`, then immediately `B`; 2. `↑` `↑` `L` `ENTER` on "Demo One" within 1 s | 1: `LIVE` "Demo One"; 2: "Demo One" plays; in both cases the head-end has one session at the end and `/tmp/m15-hls` one session directory. A new selection while a key is being checked (about 0.1 – 0.3 s) cannot be timed by hand; it is tested with exact timing in TST-527 and TST-719 | PHOTO, LOG |
-| TST-620 | US-19 AC1 – AC3; REQ-05, REQ-20, REQ-69 | 4.6.8; ER-02, ER-14, ER-15, ER-20 | PRE-2, "Demo One" live | 1. Suspend P3 for 10 s (SIGSTOP / SIGCONT); 2. stop P4; zap `↑`, `E`; start P4; 3. stop P3, wait 25 s, start P3, `↑` | 1: "No signal" 3 s ± 0.5 s after the suspension, picture back within 3 s after the resume without a key press; 2: zap works, EPG "No information"; 3: "No signal", then the next service plays without restarting the receiver | PHOTO, LOG |
+| TST-620 | US-19 AC1 – AC3; REQ-05, REQ-20, REQ-69 | 4.6.8; ER-02, ER-14, ER-15, ER-20 | PRE-2, "Demo One" live | 1. Suspend P3 for 10 s (SIGSTOP / SIGCONT); 2. stop P4; zap `↑`, `E`; start P4; 3. stop P3, wait 25 s, start P3, `↓` | 1: "No signal" 3 s ± 0.5 s after the suspension, picture back within 3 s after the resume without a key press; 2: zap works ("Demo Two" plays, its service info was loaded with the service list, REQ-12), EPG "No information"; 3: "No signal", then "Demo One" plays without restarting the receiver | PHOTO, LOG |
 | TST-621 | US-20 AC1, AC2; REQ-64 | — | PRE-2 | 1. Compare `content/services.json` with `curl GET /services` and the EPG on screen; 2. at three moments at least 2 min apart, compare the title of the running event in the info dialog with the burned-in title | 1: names, numbers and titles equal; 2: equal at all three moments, for the service shown | PHOTO, LOG |
 | TST-622 | US-21 AC1 – AC4; REQ-42, REQ-65, REQ-68 | ER-10, ER-17 | PRE-2 | 1. `curl /start` with `client_port` 5005: `svc-1` with `T = now − 7300`, and `svc-9` live; RTP receiver on port 5005 for 3 s; 2. kill P2 (SIGKILL); RTP receiver on port 5004 for 20 s; 3. `curl /start` `svc-3` live with `client_port` 5005, capture 5 s, `ffprobe` and packet scan of the capture | 1: `400 OUT_OF_ARCHIVE`, `404 SERVICE_NOT_FOUND`, no datagram; 2: datagrams stop at most 16 s after the kill; 3: `ffprobe` reads PAT and PMT (PIDs 4096 / 256 / 257); every packet of PIDs 256 and 257 with ≥ 16 payload bytes has scrambling bits `'10'` | TESTOUT, LOG, FFPROBE |
 | TST-623 | US-22 AC1 – AC3; HLR-23; NFR-12, NFR-13, NFR-17 | — | PRE-1 | 1. Follow `README.md` from a fresh clone: generate and package the content, build, `scripts/start.sh`; 2. run the demo scenario of Section 5.8; 3. `scripts/stop.sh`; `pgrep -f "dtv-middleware|headend|mw_server|chromium"` | 1: the system starts with the documented commands only; 2: logs contain the evidence of REQ-59 (request, PAT/PMT with PIDs, protection, key accepted / rejected) in the format of NFR-13; 3: no process left | LOG |
@@ -3485,7 +3491,7 @@ A high-level requirement is verified when all detailed requirements refined from
 | **REQ-54** | T | TST-114, TST-115 | TST-525 | TST-617, TST-618 |
 | **REQ-55** | I, T | TST-116 | — | TST-711 |
 | **REQ-56** | T | TST-143, TST-144 | TST-526 | TST-619, TST-719 |
-| **REQ-57** | T | TST-408 | — | — |
+| **REQ-57** | T | TST-408 | TST-534 | — |
 | **REQ-58** | T | TST-157, TST-223, TST-318 | — | TST-708 |
 | **REQ-59** | I | TST-106, TST-147 | — | — |
 | **REQ-60** | T | TST-401, TST-402 | — | — |
@@ -3616,6 +3622,7 @@ Transitions of Section 4.3.4:
 | **T-31** | TST-146, TST-530 |
 | **T-32** | TST-136 |
 | **T-33** | TST-142, TST-527 |
+| **T-34** | TST-134 |
 
 Errors of Section 4.8.2:
 
@@ -3760,14 +3767,14 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
-| Unit | 100 | 40 | 1 | 59 | 0 |
-| Integration | 22 | 1 | 0 | 21 | 0 |
-| Acceptance | 46 | 0 | 0 | 46 | 0 |
-| **Total** | 168 | 41 | 1 | 126 | 0 |
+| Unit | 100 | 74 | 2 | 24 | 0 |
+| Integration | 23 | 6 | 0 | 17 | 0 |
+| Acceptance | 46 | 3 | 0 | 43 | 0 |
+| **Total** | 169 | 83 | 2 | 84 | 0 |
 
-Requirements verified: 3 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
+Requirements verified: 4 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
 
-Verified requirements: REQ-26, REQ-57, REQ-60.
+Verified requirements: REQ-26, REQ-32, REQ-60, REQ-63.
 
 #### 5.9.3 Results
 
@@ -3775,30 +3782,30 @@ The first column is printed in bold so that it is not taken for the definition o
 
 | Test | Level | Status | Date | Commit | Actual result | Evidence |
 |---|---|---|---|---|---|---|
-| **TST-101** | Unit | not executed | — | — | — | — |
-| **TST-102** | Unit | not executed | — | — | — | — |
-| **TST-103** | Unit | not executed | — | — | — | — |
-| **TST-104** | Unit | not executed | — | — | — | — |
-| **TST-105** | Unit | not executed | — | — | — | — |
-| **TST-106** | Unit | not executed | — | — | — | — |
-| **TST-111** | Unit | not executed | — | — | — | — |
-| **TST-112** | Unit | not executed | — | — | — | — |
-| **TST-113** | Unit | not executed | — | — | — | — |
+| **TST-101** | Unit | passed | 2026-11-27 | d49a08e6 | 7 test functions passed: helper CRC-32 of `123456789` = `0x0376E6E7`, helper sections equal the PAT / PMT of FFmpeg; (a) program 1 → PMT PID 4096; (b) program 0 (PID 16) skipped, program 2 → PMT PID 768; PAT of FFmpeg → program 1, PMT PID 4096 | `tests/evidence/TST-101/2026-11-27_d49a08e6_testout.txt` |
+| **TST-102** | Unit | failed | 2026-11-27 | d49a08e6 | Failed, issue #23: 5 test functions passed: through the PAT filter, changed CRC byte and `section_length` larger than the data → no `EV-PAT`, one warning each (2); the `table_id 0x02` section is not delivered by the PAT filter (`table_id 0x00`, Section 3.9.2), so it gives neither an event nor a warning (the expected "one warning per section" of TST-102 is not observed for it, issue #23); then the valid section → `EV-PAT` with PMT PID 4096; `parse_pat` rejects all three variants | `tests/evidence/TST-102/2026-11-27_d49a08e6_testout.txt` |
+| **TST-103** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed: (a) PCR 256, video 256 / `0x1B`, audio 257 / `0x0F`; (b) program 2, PCR 1025, video 1025, audio 1026; (c) video 301, audio 300, stream `0x06` with descriptor ignored; PMT of FFmpeg → 256 / 257 | `tests/evidence/TST-103/2026-11-27_d49a08e6_testout.txt` |
+| **TST-104** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: (d) only `0x0F` → `EV-PMT-NOVIDEO`; (e) only `0x1B` → video 256, no audio, stream accepted; (a) with one CRC byte changed → discarded, no event, one warning | `tests/evidence/TST-104/2026-11-27_d49a08e6_testout.txt` |
+| **TST-105** | Unit | passed | 2026-11-27 | d49a08e6 | 13 test functions passed: filter order section PID 0 `table_id 0x00`, section on the PMT PID `table_id 0x02`, TS filters on exactly PID 0, the PMT PID, video and audio: `svc-1.ts` 4096 / 256 / 257, `test/svc-2.altpid.ts` 768 / 1025 / 1026; PAT / PMT repetitions cause no further filter call | `tests/evidence/TST-105/2026-11-27_d49a08e6_testout.txt` |
+| **TST-106** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: one `stream_info` per session; for `svc-1.ts` and `test/svc-2.altpid.ts` one PAT and one PMT log line with program, PMT PID, PCR PID, video and audio PID and stream type: 1 / 4096 / 256 / 256 `0x1B` / 257 `0x0F` and 2 / 768 / 1025 / 1025 `0x1B` / 1026 `0x0F`, equal to `ffprobe` (program, `pmt_pid`, `pcr_pid`, stream ids `0x100` / `0x101` and `0x401` / `0x402`, h264 / aac); the content `stream_info` values are checked by Tst105.FullFilterOrderContent | `tests/evidence/TST-106/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-106/2026-11-27_d49a08e6_ffprobe.txt`, `tests/evidence/TST-105/2026-11-27_d49a08e6_testout.txt` (`stream_info` of the content files, `Tst105.FullFilterOrderContent`) |
+| **TST-111** | Unit | passed | 2026-11-27 | d49a08e6 | 3 test functions passed: (a) all video packets `scrambled = false` → `clear`; (b) adaptation-only packet and 10-byte payload not used for the decision, then 184 payload bytes with `scrambled = true` → `protected`; payload offset 4 / 5 + `adaptation_field_length`, 16-byte rule | `tests/evidence/TST-111/2026-11-27_d49a08e6_testout.txt` |
+| **TST-112** | Unit | passed | 2026-11-27 | d49a08e6 | 3 test functions passed: K3 and K3L stored as the same 16 bytes `3A 7F … 28`; KF1 (31 characters) and KF2 (`G`) rejected, nothing stored (response `INVALID_KEY_FORMAT` of AL-API in TST-157); log mask `3A7F…` / `C04E…` | `tests/evidence/TST-112/2026-11-27_d49a08e6_testout.txt` |
+| **TST-113** | Unit | passed | 2026-11-27 | d49a08e6 | 6 test functions passed: `svc-3.enc.ts` (packaged by `package_ts`, PR #17) with K3: `EV-KEY-OK` after exactly 3 checked video PES starts received with `scrambled = true`; synthetic stream: a PES start with a 10-byte payload is not counted (accepted at packet 6, PES starts 1, 4, 6); reference D-04 of the test code checked with FIPS-197 C.1 and SP 800-38A F.2.1 / F.2.2 | `tests/evidence/TST-113/2026-11-27_d49a08e6_testout.txt` |
 | **TST-114** | Unit | not executed | — | — | — | — |
-| **TST-115** | Unit | not executed | — | — | — | — |
+| **TST-115** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: no key for `svc-4`; rejecting the key of `svc-4` removes only that entry and overwrites its 16 bytes with zeros (test hook of the key store); K3 still stored for `svc-3` | `tests/evidence/TST-115/2026-11-27_d49a08e6_testout.txt` |
 | **TST-116** | Unit | not executed | — | — | — | — |
 | **TST-121** | Unit | not executed | — | — | — | — |
 | **TST-122** | Unit | not executed | — | — | — | — |
-| **TST-123** | Unit | not executed | — | — | — | — |
+| **TST-123** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed (20 s, 19 segments): `#EXT-X-VERSION:3`, `#EXT-X-TARGETDURATION:2`, `#EXT-X-MEDIA-SEQUENCE` = first listed, 1 – 6 listed, `#EXTINF` with 3 decimals, no `#EXT-X-ENDLIST`; every listed file exists with whole packets; `seg-(k−3).ts` removed when `seg-k` is first listed, `remove_file` right before each `write_file`; at most 8 segment files (8 at the end: `seg-11` … `seg-18`) | `tests/evidence/TST-123/2026-11-27_d49a08e6_testout.txt` |
 | **TST-124** | Unit | not executed | — | — | — | — |
-| **TST-125** | Unit | not executed | — | — | — | — |
+| **TST-125** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: 5 s with `write_enabled = false` → no segment and no playlist, 4 segments held; after `set_write_enabled(true)` written in order from `seg-0.ts`, which begins with the first key-frame start after `open`; a fifth held segment drops the oldest one with a warning | `tests/evidence/TST-125/2026-11-27_d49a08e6_testout.txt` |
 | **TST-126** | Unit | not executed | — | — | — | — |
 | **TST-127** | Unit | not executed | — | — | — | — |
-| **TST-131** | Unit | not executed | — | — | — | — |
+| **TST-131** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: response `{"session": 1}` before the first event; calls `untune`, `tune({5004, ssrc})`, `open_session(1)`, PAT filter, `POST /start` with the same `ssrc`; events `starting`, `waiting_stream`, `playing` (synthetic stream and `svc-1.ts`); keepalives at 5 and 10 s; a new `play` releases session 1 (`stopped`) and ignores its queued tasks | `tests/evidence/TST-131/2026-11-27_d49a08e6_testout.txt` |
 | **TST-132** | Unit | not executed | — | — | — | — |
 | **TST-133** | Unit | not executed | — | — | — | — |
 | **TST-134** | Unit | not executed | — | — | — | — |
-| **TST-135** | Unit | not executed | — | — | — | — |
+| **TST-135** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: clock at 1795000000; `T` = `t − 8000`, `t − 7195`, `t − 60`, `t`, `t + 100` → `session_state.start` and `/start` body `t − 7195`, `t − 7195`, `t − 60`, `"live"`, `"live"` | `tests/evidence/TST-135/2026-11-27_d49a08e6_testout.txt` |
 | **TST-136** | Unit | not executed | — | — | — | — |
 | **TST-137** | Unit | not executed | — | — | — | — |
 | **TST-138** | Unit | not executed | — | — | — | — |
@@ -3809,22 +3816,22 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-143** | Unit | not executed | — | — | — | — |
 | **TST-144** | Unit | not executed | — | — | — | — |
 | **TST-145** | Unit | not executed | — | — | — | — |
-| **TST-146** | Unit | not executed | — | — | — | — |
+| **TST-146** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed: `shutdown` sends `POST /stop` for `hs-000017`; completion reported (a) at the response after 100 ms, (b) at the timeout after 2 000 ms; without a session no `/stop`; key bytes zeroed at the end | `tests/evidence/TST-146/2026-11-27_d49a08e6_testout.txt` |
 | **TST-147** | Unit | not executed | — | — | — | — |
-| **TST-148** | Unit | not executed | — | — | — | — |
-| **TST-151** | Unit | not executed | — | — | — | — |
-| **TST-152** | Unit | not executed | — | — | — | — |
-| **TST-153** | Unit | not executed | — | — | — | — |
-| **TST-154** | Unit | not executed | — | — | — | — |
+| **TST-148** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed: 10 000 data and 5 control tasks → 8 192 data and all 5 control tasks queued, 1 808 dropped; 3 000 more while the clock advances 3 s → 3 drop warnings (at 1 000, 2 000 and 3 000 ms, tag `AL-MAIN`); running the queue executes the 8 197 tasks in post order, no dropped task, no state change | `tests/evidence/TST-148/2026-11-27_d49a08e6_testout.txt` |
+| **TST-151** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: `GET /services` at 0, 5, 10 and 15 s (none at 4 999 ms after each try), `mw_status` `false` once after the first failure and `true` once after the success; the list of Section 3.2.1 stored; timeout 800 ms | `tests/evidence/TST-151/2026-11-27_d49a08e6_testout.txt` |
+| **TST-152** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: IN-05 → only the valid entry `svc-1` in the list, 6 log lines `discarded service entry`; a response that is not JSON, has no `services` array or is an HTTP error → `mw_status` `false` and a new request after 5 s | `tests/evidence/TST-152/2026-11-27_d49a08e6_testout.txt` |
+| **TST-153** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: after the list was loaded every MW request fails: the last valid list (4 services) is kept; `get_epg` → `MW_UNREACHABLE`; `mw_status` `false` | `tests/evidence/TST-153/2026-11-27_d49a08e6_testout.txt` |
+| **TST-154** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: IN-06 → events without title, overlapping and unsorted discarded (3 log lines), 3 events kept; non-JSON → `MW_UNREACHABLE`; response delayed by 900 ms → `MW_UNREACHABLE` at 800 ms; two valid `get_epg` → two `GET /epg` (no cache) | `tests/evidence/TST-154/2026-11-27_d49a08e6_testout.txt` |
 | **TST-155** | Unit | not executed | — | — | — | — |
-| **TST-156** | Unit | not executed | — | — | — | — |
-| **TST-157** | Unit | not executed | — | — | — | — |
-| **TST-158** | Unit | not executed | — | — | — | — |
+| **TST-156** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: request bodies equal the JSON of Section 3.3 (`ssrc` 3054235519 / 1180331842 as unsigned 32-bit); `200` → result; `400` with an error object → its code; `404 SESSION_NOT_FOUND` on `stop` → success; transport failure, invalid body and no answer → `HEADEND_UNREACHABLE`, the last at 2 000 ms | `tests/evidence/TST-156/2026-11-27_d49a08e6_testout.txt` |
+| **TST-157** | Unit | passed | 2026-11-27 | d49a08e6 | 7 test functions passed: one response with the same `id` per command of 3.6.2; `get_status` → `{"state": "idle"}` before the first `play`; IN-07 → `INVALID_COMMAND` where the `id` is readable (`not json`, random bytes and unreadable id: no response); a new client receives `mw_status` (before the first MW result: the first broadcast, issue #25); no full key in frames or logs | `tests/evidence/TST-157/2026-11-27_d49a08e6_testout.txt` |
+| **TST-158** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed and `Tst158.MainExitCode`: `middleware.json` with all keys of Section 4.2.5 read; missing keys → defaults; IN-11 (missing file, invalid JSON, invalid value) → error naming the file, `dtv-middleware` exit code 1; configured values reach the modules (composition root) | `tests/evidence/TST-158/2026-11-27_d49a08e6_testout.txt` |
 | **TST-159** | Unit | not executed | — | — | — | — |
 | **TST-201** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed: 100 datagrams of 7 TS packets → `Locked` once, at the first datagram; 700 TS packets in order; `rtp_packets` = 100 | `tests/evidence/TST-201/2026-11-26_2fda787a_testout.txt` |
 | **TST-202** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed: IN-08 (V = 1, PT 96, other SSRC, payloads of 100 / 0 / 8 × 188 bytes, 1 000 random datagrams) plus P / X / CSRC set and wrong lengths: no TS packet delivered, no `Locked`, `rtp_invalid` = number sent; then one valid datagram → `Locked` | `tests/evidence/TST-202/2026-11-26_2fda787a_testout.txt` |
 | **TST-203** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed: IN-09 → `rtp_lost` = 10 for 10 omitted; wrap 65 530 → 5 → `rtp_lost` = 0; a late datagram is not counted; gaps right at the wrap are counted | `tests/evidence/TST-203/2026-11-26_2fda787a_testout.txt` |
-| **TST-204** | Unit | not executed | — | — | — | — |
+| **TST-204** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: `Unlocked` 3 003 ms after the last datagram (limit 3 000 ± 150 ms); `Locked` at the first new datagram | `tests/evidence/TST-204/2026-11-27_d49a08e6_testout.txt` |
 | **TST-205** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: no callback after `untune()` returned at 380 datagrams/s (also with a 2 ms callback, 5 rounds); after `tune` with S2 only S2 delivered, the 50 datagrams of S counted in `rtp_invalid`; `tune` / `untune` from a tuner callback refused | `tests/evidence/TST-205/2026-11-26_2fda787a_testout.txt` |
 | **TST-206** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed: port occupied → `tune` returns `false`, error logged; free port → `SO_RCVBUF` requested 1 048 576, effective value logged (2 097 152 on this machine) | `tests/evidence/TST-206/2026-11-26_2fda787a_testout.txt` |
 | **TST-211** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: sync byte `0x46` not delivered (`sync_errors` = 1); 2 CC discontinuities counted in `cc_errors` and the packets delivered; `scrambled` = bits ≠ `'00'` | `tests/evidence/TST-211/2026-11-26_2fda787a_testout.txt` |
@@ -3832,25 +3839,25 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-213** | Unit | passed | 2026-11-26 | 2fda787a | 3 test functions passed: helper CRC = `0x0376E6E7`; sections delivered byte for byte (pointer_field, over 3 packets, two in one packet, `table_id` filter); a 4 098-byte section (the largest possible; 5 000 bytes cannot exist, issue #8) discarded and counted, assembly restarted at the next unit start | `tests/evidence/TST-213/2026-11-26_2fda787a_testout.txt` |
 | **TST-214** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: 1 000 open / close cycles with a feeding thread at full speed → 0 callbacks after `close_filter` returned; demux calls from a filter callback refused instead of deadlocking | `tests/evidence/TST-214/2026-11-26_2fda787a_testout.txt` |
 | **TST-215** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: FIPS-197 C.1 → `00112233445566778899aabbccddeeff`; SP 800-38A F.2.2 → the four plaintext blocks (also decrypted in place) | `tests/evidence/TST-215/2026-11-26_2fda787a_testout.txt` |
-| **TST-216** | Unit | not executed | — | — | — | — |
-| **TST-217** | Unit | not executed | — | — | — | — |
+| **TST-216** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: all 1 396 249 packets of `svc-3.enc.ts` (packaged with `package_ts` of `main`) fed through demux and descrambler with K3 equal the packets of `svc-3.ts` at the same position byte for byte (scrambling bits `'00'`); `scrambled = true` exactly for the packets received with `'10'` | `tests/evidence/TST-216/2026-11-27_d49a08e6_testout.txt` |
+| **TST-217** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: 1 000 encrypted packets of `svc-3.enc.ts` without a key and 1 000 after `clear_keys` delivered unchanged, `scrambled = true`, scrambling bits `'10'`; packets built by the test are handled as REQ-50 requires | `tests/evidence/TST-217/2026-11-27_d49a08e6_testout.txt` |
 | **TST-221** | Unit | passed | 2026-11-26 | 2fda787a | 6 test functions passed: `open_filter` with PID 8192 → 0; no data before `start_filter`, none after `stop_filter` / `close_filter`; `set_key` → decrypted data (bits `'00'`, `scrambled` = true) on PIDs 256 and 257, `clear_keys` removes it; statistics equal the HAL counters | `tests/evidence/TST-221/2026-11-26_2fda787a_testout.txt` |
-| **TST-222** | Unit | not executed | — | — | — | — |
+| **TST-222** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: 1: `get`, `post_json` and a `404` answer each give one callback with status and body; 2: closed port and unsupported URLs give `transport_ok = false`; 3: timeout callback after 300.9 ms (limit 300 ± 50 ms), no second callback; 4: `cancel` before the answer gives no callback; 50 concurrent requests from 5 threads get one callback each | `tests/evidence/TST-222/2026-11-27_d49a08e6_testout.txt` |
 | **TST-223** | Unit | passed | 2026-11-26 | 2fda787a | 5 test functions passed: `/` → `index.html`; `/css/style.css`; playlist with `application/vnd.apple.mpegurl` and `Cache-Control: no-cache`; segment with `video/mp2t`; `/hls/9/x.ts` → 404; WebSocket: text frames both ways, `broadcast` to 2 clients, binary frame of random bytes ignored, abrupt disconnect reported, process kept running; listening on 127.0.0.1 only | `tests/evidence/TST-223/2026-11-26_2fda787a_testout.txt` |
 | **TST-224** | Unit | passed | 2026-11-26 | 2fda787a | 4 test functions passed: `hls_dir` empty after `Platform::start()`; the reader saw only a missing or the complete 1 000 000-byte file during 100 writes; `remove_file` of a missing file → `true`; directory removed by `close_session` | `tests/evidence/TST-224/2026-11-26_2fda787a_testout.txt` |
-| **TST-225** | Unit | not executed | — | — | — | — |
+| **TST-225** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: 1: timers of 50, 100 and 1 000 ms fired once, late by 0.97, 0.48 and 0.91 ms (limit 0 – 20 ms), the cancelled one never; 2: 4 threads × 1 000 lines give 4 000 complete lines in the format of NFR-13 | `tests/evidence/TST-225/2026-11-27_d49a08e6_testout.txt` |
 | **TST-226** | Unit | passed | 2026-11-26 | 2fda787a | 3 test functions passed: with tuner, TS filter, timers, a WebSocket client and a pending HTTP request active, 0 callbacks of any interface after `Platform::stop()` returned | `tests/evidence/TST-226/2026-11-26_2fda787a_testout.txt` |
 | **TST-301** | Unit | failed | 2026-11-26 | 2fda787a | Failed, issue #5: the 7 clear files have all properties of Section 5.2.1 (1 test function passed). For `svc-3.enc.ts` and `svc-4.enc.ts` the expected properties are not observed: D-04 encrypts PES headers and SPS, so `ffprobe` cannot read profile, resolution or duration (agreed change for 1.2); the test function checks their clear inputs instead | `tests/evidence/TST-301/2026-11-26_2fda787a_testout.txt` |
-| **TST-302** | Unit | not executed | — | — | — | — |
+| **TST-302** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: largest distance between PAT packets and between PMT packets 0.0907 s in each of the four files (limit 0.1 s); `random_access_indicator` on every IDR start; `ffprobe`: 15 000 frames per file with an I frame exactly every 25 frames, every GOP closed | `tests/evidence/TST-302/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-302/2026-11-27_d49a08e6_ffprobe.txt` |
 | **TST-303** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed (20 PNG frames written); inspection: all 20 frames (4 services × 0, 123, 299, 300, 599 s) show the service name, Program 1 up to 299 s and Program 2 from 300 s, and `00:00`, `02:03`, `04:59`, `05:00`, `09:59` | `tests/evidence/TST-303/2026-11-26_2fda787a_testout.txt`, `tests/evidence/TST-303/2026-11-26_2fda787a_photo.png` |
-| **TST-304** | Unit | not executed | — | — | — | — |
-| **TST-305** | Unit | not executed | — | — | — | — |
-| **TST-306** | Unit | not executed | — | — | — | — |
-| **TST-311** | Unit | not executed | — | — | — | — |
+| **TST-304** | Unit | passed | 2026-11-28 | a92fd0d0 | 3 test functions passed (Ubuntu 26.04.1 LTS, GCC 15.2.0, GoogleTest 1.17.0): helper CRC-32 of `123456789` = `0x0376E6E7`; round trip of synthetic packets; `content/svc-3.ts` with K3: output of the same size, packets of PIDs other than 256 / 257 unchanged, scrambling bits `'10'` exactly on the packets with a payload of ≥ 16 bytes, output decrypted with the test's own OpenSSL calls equal to the input byte for byte after resetting the scrambling bits | `tests/evidence/TST-304/2026-11-28_a92fd0d0_testout.txt` |
+| **TST-305** | Unit | passed | 2026-11-28 | a92fd0d0 | 1 test function passed (Ubuntu 26.04.1 LTS, GCC 15.2.0, GoogleTest 1.17.0): payload bytes 0 – 15 = `69c4e0d86a7b0430d8cdb78070b4c55a` (FIPS-197 C.1), the residual 8 bytes unchanged | `tests/evidence/TST-305/2026-11-28_a92fd0d0_testout.txt` |
+| **TST-306** | Unit | passed | 2026-11-28 | a92fd0d0 | 2 test functions passed (Ubuntu 26.04.1 LTS, GCC 15.2.0, GoogleTest 1.17.0): IN-12 (missing input, packet without sync byte, input without PAT, KF1, KF2) → exit code 1, a message, no output file; with K3 the key is not echoed and the log contains `3A7F…` and no full key | `tests/evidence/TST-306/2026-11-28_a92fd0d0_testout.txt` |
+| **TST-311** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: for `T mod 600` = 0, 1, 299, 300 and 599 s, p − c = 0.0000, 0.0005, 0.0009, 0.0010 and 0.0011 s (limit 0 ≤ p − c < 0.04 s), at offsets that are multiples of 188 on a PCR packet of the PCR PID; cached PAT and PMT are the first of the file | `tests/evidence/TST-311/2026-11-27_d49a08e6_testout.txt` |
 | **TST-312** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed: archive window boundaries of Section 4.7.4 as expected | `tests/evidence/TST-312/2026-11-26_2fda787a_testout.txt` |
 | **TST-313** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: missing or invalid content files refused with a message naming service and file; `headend` exits with code 1 naming them (ER-38) | `tests/evidence/TST-313/2026-11-26_2fda787a_testout.txt` |
-| **TST-314** | Unit | not executed | — | — | — | — |
-| **TST-315** | Unit | not executed | — | — | — | — |
+| **TST-314** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: first datagram PAT and PMT, then 7 TS packets per datagram; V = 2, PT = 33, M = 0, the given SSRC, sequence without gaps; loop boundary after 3.002 s (expected 3 s) with a gap of 14.4 ms (limit 100 ms); bitrate 3.497 Mbit/s (3.5 ± 5 %) | `tests/evidence/TST-314/2026-11-27_d49a08e6_testout.txt` |
+| **TST-315** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: warning `late by` logged; content skipped once by 1.9986 s at block 335 (2 s within one PCR interval), no block of it sent; largest deviation of the later blocks from `c0 + (now − w0)` 0.0016 s (limit 0.0311 s) | `tests/evidence/TST-315/2026-11-27_d49a08e6_testout.txt` |
 | **TST-316** | Unit | passed | 2026-11-26 | 2fda787a | 4 test functions passed: examples of Section 3.3; IN-02 → 400 `INVALID_REQUEST`, IN-03 → `OUT_OF_ARCHIVE`, `FUTURE_TIME`, 404 `SERVICE_NOT_FOUND`; a new `/start` for the same endpoint replaces the session; 10 concurrent starts for one endpoint leave exactly 1 session | `tests/evidence/TST-316/2026-11-26_2fda787a_testout.txt` |
 | **TST-317** | Unit | not executed | — | — | — | — |
 | **TST-318** | Unit | passed | 2026-11-26 | 2fda787a | 2 test functions passed: IN-01 to `mw_server` and `headend` → 400 / 404 with an error object; both kept answering | `tests/evidence/TST-318/2026-11-26_2fda787a_testout.txt` |
@@ -3869,18 +3876,18 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-411** | Unit | passed | 2026-11-26 | 3ca56b53 | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-411/2026-11-26_3ca56b53_testout.txt` |
 | **TST-412** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-412/2026-11-26_3ca56b53_testout.txt` |
 | **TST-413** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-413/2026-11-26_3ca56b53_testout.txt` |
-| **TST-414** | Unit | passed | 2026-11-26 | 3ca56b53 | 6 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-414/2026-11-26_3ca56b53_testout.txt` |
+| **TST-414** | Unit | passed | 2026-11-28 | a92fd0d0 | 8 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS); since PR #37 and #43 also the tick of the position update at `firstPictureAt` + k · 1 s and `startTime` until the first picture of the player of the current session | `tests/evidence/TST-414/2026-11-28_a92fd0d0_testout.txt` |
 | **TST-415** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-415/2026-11-26_3ca56b53_testout.txt` |
 | **TST-416** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-416/2026-11-26_3ca56b53_testout.txt` |
 | **TST-417** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-417/2026-11-26_3ca56b53_testout.txt` |
 | **TST-418** | Unit | passed | 2026-11-26 | 3ca56b53 | 4 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-418/2026-11-26_3ca56b53_testout.txt` |
 | **TST-419** | Unit | passed | 2026-11-26 | 3ca56b53 | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-419/2026-11-26_3ca56b53_testout.txt` |
 | **TST-501** | Integration | not executed | — | — | — | — |
-| **TST-502** | Integration | not executed | — | — | — | — |
-| **TST-503** | Integration | not executed | — | — | — | — |
-| **TST-504** | Integration | not executed | — | — | — | — |
-| **TST-511** | Integration | not executed | — | — | — | — |
-| **TST-512** | Integration | not executed | — | — | — | — |
+| **TST-502** | Integration | passed | 2026-11-27 | d49a08e6 | 1: response of 3.3.1, `start_time` = time of the request; 2: 0 invalid headers, 0 sequence gaps, first datagram with 2 TS packets (PAT, PMT), bitrate of the last 10 s 3.501 Mbit/s (3.5 ± 5 %); 4: last datagram 3 ms before the `/stop` response (limit 100 ms after it); 5: one program, PMT PID 4096, H.264 1280×720 on PID 256, AAC on PID 257 | `tests/evidence/TST-502/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-502/2026-11-27_d49a08e6_ffprobe.json` |
+| **TST-503** | Integration | passed | 2026-11-27 | d49a08e6 | 1: `/start` svc-1 with T = 1795800300 (`T mod 600` = 300), `start_time` = T; 2: inspection of the first decodable frame: "Demo One", "Weather Today", `05:00`; 3 (svc-3): PIDs 0 and 4096 62 of 62 packets `'00'`, PID 256 8 738 of 8 738 and PID 257 477 of 477 packets with ≥ 16 payload bytes `'10'`, `ffprobe` reads PAT and PMT | `tests/evidence/TST-503/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-503/2026-11-27_d49a08e6_photo.png`, `tests/evidence/TST-503/2026-11-27_d49a08e6_ffprobe.json` |
+| **TST-504** | Integration | passed | 2026-11-27 | d49a08e6 | 1: last datagram 15.51 s after the `/start` response (limit 14.9 – 16.1 s), head-end log `session expired`; 2: with a keepalive every 5 s datagrams for 60.7 s, 0 gaps | `tests/evidence/TST-504/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-504/2026-11-27_d49a08e6_log.txt` |
+| **TST-511** | Integration | passed | 2026-11-27 | d49a08e6 | 1: PAT section with program 1 → 4096 and the PMT section printed (CRC correct); `rtp_invalid` = 0, `rtp_lost` = 0, `sync_errors` = 0, `cc_errors` = 2 (limit ≤ 2); 3: one program, H.264 1280×720 on PID 256 and AAC on PID 257, decode check 0 error lines | `tests/evidence/TST-511/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-511/2026-11-27_d49a08e6_ffprobe.json` |
+| **TST-512** | Integration | passed | 2026-11-27 | d49a08e6 | 1 (K3): 237 of 237 video PES starts begin with `00 00 01`, decode check 0 error lines, inspection of the first key frame: "Premium One"; 2 (KX) and 3 (no key): 0 of 237 | `tests/evidence/TST-512/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-512/2026-11-27_d49a08e6_photo.png` |
 | **TST-521** | Integration | not executed | — | — | — | — |
 | **TST-522** | Integration | not executed | — | — | — | — |
 | **TST-523** | Integration | not executed | — | — | — | — |
@@ -3894,6 +3901,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-531** | Integration | not executed | — | — | — | — |
 | **TST-532** | Integration | not executed | — | — | — | — |
 | **TST-533** | Integration | not executed | — | — | — | — |
+| **TST-534** | Integration | not executed | — | — | — | — |
 | **TST-541** | Integration | passed | 2026-11-26 | 6d211daa | 1: page loaded from the mock, `get_services` sent (mock log id=2); 2: `playing` of session 1, `frame /hls/1/index.m3u8` 311 ms after the first `wait`, first `frag 0`, picture of "Demo One" visible; 3: `key_required` `no_key` of session 2 → dialog "Enter the decryption key" 0/32, then `playing` of session 3 → new player, `frame /hls/3/index.m3u8` (Chromium 158 snap, Ubuntu 26.04) | `tests/evidence/TST-541/2026-11-26_6d211daa_log.txt`, `…_photo1_playing_session1.png`, `…_photo2_key_dialog_session2.png`, `…_photo3_new_player_session3.png` |
 | **TST-542** | Integration | not executed | — | — | — | — |
 | **TST-543** | Integration | not executed | — | — | — | — |
@@ -3912,9 +3920,9 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-613** | Acceptance | not executed | — | — | — | — |
 | **TST-614** | Acceptance | not executed | — | — | — | — |
 | **TST-615** | Acceptance | not executed | — | — | — | — |
-| **TST-616** | Acceptance | not executed | — | — | — | — |
-| **TST-617** | Acceptance | not executed | — | — | — | — |
-| **TST-618** | Acceptance | not executed | — | — | — | — |
+| **TST-616** | Acceptance | passed | 2026-11-28 | e3a9a461 | I-3 on a development machine (Ubuntu 26.04.1, 3072×1920, not E3; `content/SHA256SUMS` not yet on `main`, so the check of PRE-1 could not be made), started with `scripts/start.sh --diag`, no key stored. 1: no picture of "Premium One"; the key dialog "Enter the decryption key" opened by itself (`key_required` `no_key`, `start` = T = 16:15:00). 2: `•` with `5/32`, then `4/32`; after `ESC` the message "Protected service – press K to enter the key". 3: `K` 41.9 s after `ESC`, K3: playback in ARCHIVE with the time code `05:01` (`T mod 600` = 300; + 1 s, issue #36, within ± 1 s), first picture 2.14 s after `ENTER`. After `K` the message stayed over the dialog (fixed in PR #43, not part of the expected result) | `tests/evidence/TST-616/2026-11-28_e3a9a461_log.txt`, `tests/evidence/TST-616/2026-11-28_e3a9a461_photo1_key_dialog.png` … `photo6_first_picture_0501.png` |
+| **TST-617** | Acceptance | passed | 2026-11-28 | e3a9a461 | I-3, same environment as TST-616, after TST-616 in the same session. 1: picture and sound without visible corruption for more than 4 min (across the loop boundary), time code running from the selected time; `I` → "Protected – key OK". 2: `↓`, `↑`: "Premium One" live without the key dialog. 3: `←`: ARCHIVE `16:02:52` (time code `02:53`) without the key dialog | `tests/evidence/TST-617/2026-11-28_e3a9a461_log.txt`, `tests/evidence/TST-617/2026-11-28_e3a9a461_note.txt`, `tests/evidence/TST-617/2026-11-28_e3a9a461_photo1_info_key_ok.png` … `photo3_rewind_no_dialog.png` |
+| **TST-618** | Acceptance | passed | 2026-11-28 | e3a9a461 | I-3, same environment as TST-616, fresh start, screen recorded. 1: KX → "Incorrect decryption key", `t_reject` = 88 ms from the first `Locked` of the attempt; no frame of "Premium One" (no segment and no DIAG `frame` of the session before K3; the recording shows only the dark dialog between the selection and K3). 2: K3 146 s later → time code `05:01` for T = 16:05:00 (+ 1 s, issue #36, within ± 1 s), no restart. 3: `4`, K3 → rejected for "Premium Two" (`t_reject` 87 ms). 4: K4 → "Premium Two" live. The recording (34 MB) is kept by the executing member, not committed | `tests/evidence/TST-618/2026-11-28_e3a9a461_log.txt`, `tests/evidence/TST-618/2026-11-28_e3a9a461_photo1_kx_incorrect.png` … `photo5_k4_svc4_live.png` |
 | **TST-619** | Acceptance | not executed | — | — | — | — |
 | **TST-620** | Acceptance | not executed | — | — | — | — |
 | **TST-621** | Acceptance | not executed | — | — | — | — |
