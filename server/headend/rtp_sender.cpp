@@ -93,19 +93,31 @@ void RtpSender::run() {
     const int64_t d_ticks = a.duration_ticks();
     const int64_t file_size = a.file_size();
 
-    // 1. First datagram: the cached PAT and PMT (Section 3.4, "Start of session").
-    uint8_t psi[2 * kTsPacketSize];
-    std::memcpy(psi, a.pat().data(), kTsPacketSize);
-    std::memcpy(psi + kTsPacketSize, a.pmt().data(), kTsPacketSize);
+    // 1. Start of session (Section 3.4; issue #36): the cached PAT and PMT three times, at 0, 100 and
+    // 200 ms. The receiver opens its PMT filter only after the PAT and its TS filters only after the
+    // PMT, so the repetitions let it have both before the first key frame. Each copy carries the next
+    // continuity counter of its PID (ISO/IEC 13818-1 allows only one duplicate packet).
     const int64_t c0 = start_.c;
-    const auto w0 = clock_();
-    send_datagram(psi, 2, c0);
     if (logger_) {
         logger_->info(kModule, "send session_id=" + params_.session_id + " to " + params_.client_host + ":" +
                                    std::to_string(params_.client_port) + " from offset=" +
                                    std::to_string(start_.offset) + " content time " +
                                    seconds_text(static_cast<double>(c0) / kTicksPerSecond));
     }
+    const auto first = clock_();
+    for (int k = 0; k < kPsiRepeats; ++k) {
+        if (k > 0) {
+            sleep_(first + k * kPsiInterval);
+            if (stop_) break;
+        }
+        uint8_t psi[2 * kTsPacketSize];
+        std::memcpy(psi, a.pat().data(), kTsPacketSize);
+        std::memcpy(psi + kTsPacketSize, a.pmt().data(), kTsPacketSize);
+        for (uint8_t* p : {psi, psi + kTsPacketSize}) p[3] = static_cast<uint8_t>((p[3] & 0xF0) | ((p[3] + k) & 0x0F));
+        send_datagram(psi, 2, c0);
+    }
+    // The content timeline of D-08 starts with the first content block, right after the last PAT / PMT.
+    const auto w0 = first + (kPsiRepeats - 1) * kPsiInterval;
 
     int64_t offset = start_.offset;
     int64_t loop = 0;  // L

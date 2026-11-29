@@ -27,6 +27,11 @@ constexpr int kRtpHeaderSize = 12;
 constexpr int kRtpPayloadType = 33;    // MP2T (RFC 3551)
 constexpr int kTsPacketsPerBlock = 7;  // 7 x 188 = 1316 bytes per datagram
 constexpr std::chrono::seconds kMaxLateness{1};  // Section 4.7.5 step 4
+// Start of session (Section 3.4, Section 4.7.5 step 1; issue #36): the cached PAT and PMT are sent
+// this many times, this far apart, before the first content block, so that the receiver has the PMT
+// before the first key frame.
+constexpr int kPsiRepeats = 3;
+constexpr std::chrono::milliseconds kPsiInterval{100};
 
 struct RtpSessionParams {
     std::string session_id;      // for the log lines
@@ -37,10 +42,12 @@ struct RtpSessionParams {
     uint32_t timestamp_base = 0;  // random per session (Section 4.7.5)
 };
 
-// One sender thread per session. The first datagram carries the cached PAT and PMT, then blocks of
-// 7 TS packets from the start position, sent at monotonic time w0 + (C - c0) where C = L * D + c is
-// the content time of the block (L = loop counter, c interpolated between PCR index entries). A
-// block never crosses the end of the file; after the last block the file starts again at offset 0.
+// One sender thread per session. The first three datagrams carry the cached PAT and PMT, at 0, 100
+// and 200 ms and with consecutive continuity counters per PID; then blocks of 7 TS packets from the
+// start position follow, sent at monotonic time w0 + (C - c0), where w0 is the time of the first
+// content block (right after the last PAT / PMT) and C = L * D + c is the content time of the block
+// (L = loop counter, c interpolated between PCR index entries). A block never crosses the end of
+// the file; after the last block the file starts again at offset 0.
 // More than 1 s late, the sender skips to the content of the current time and logs a warning.
 class RtpSender {
 public:
