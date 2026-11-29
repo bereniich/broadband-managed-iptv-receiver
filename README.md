@@ -61,9 +61,17 @@ node --test webui/tests/*.test.js
 
 The executables are built into `build/bin/`: `dtv-middleware`, `pal_dump`, `headend`, `mw_server`, `package_ts`. `ctest` runs the native unit tests of the receiver and of the operator side (`dtvcore_tests`, `hal_tests`, `pal_tests`, `server_tests`).
 
+On a fresh clone, generate and package the content (next section) before `ctest`. The tests that read the content files fail, never skip, while the files are missing (Section 5.3.1), and report "content missing".
+
 ## Content
 
 The content files are generated on every machine and are not committed (about 262 MB each). Generate the clear content with `content/generate.sh` (WP-PAL) and package the protected content with `build/bin/package_ts --in <clear.ts> --out <enc.ts>`, which reads the key from standard input (WP-APP): `svc-3.enc.ts`, `svc-4.enc.ts` and `test/svc-4.altpid.enc.ts` (Section 4.7.3). `content/SHA256SUMS` identifies the reference set of the defense laptop (Section 5.2.1).
+
+Generation of the reference set and the test set: 7 clear files, about 4 minutes on 12 cores. Together with the 3 encrypted files they need about 2.5 GB.
+
+```bash
+content/generate.sh
+```
 
 Packaging, after `content/generate.sh` and the build; each command asks for the key of the service (K3 for `svc-3`, K4 for both `svc-4` files, Section 5.2.2) without echo:
 
@@ -77,6 +85,18 @@ build/bin/package_ts --in content/svc-4.ts --out content/svc-4.enc.ts
 
 ```bash
 build/bin/package_ts --in content/test/svc-4.altpid.ts --out content/test/svc-4.altpid.enc.ts
+```
+
+**Checksums.** FFmpeg does not produce the same bytes on every run, so a new generation gives new checksums (Section 5.2.1). On the defense laptop, therefore, generate and package once, then write and commit the checksums:
+
+```bash
+sha256sum content/*.ts content/test/*.ts > content/SHA256SUMS
+```
+
+Before every acceptance run the files must match them (PRE-1, Section 5.5.1):
+
+```bash
+sha256sum -c content/SHA256SUMS
 ```
 
 **Test data** — content files, checksums, the keys of the protected services, the incorrect key and the expected services and EPG — is documented in Section 5.2 of the specification (NFR-17); this file does not repeat it.
@@ -113,7 +133,7 @@ The test set of Section 5.2.1 is served by `mw_server` and `headend` started wit
 
 ## Specification checks
 
-`SPECIFICATION.md` 1.1 is frozen: changes are made only on `main` with the agreement of the owners concerned and a new document version; only Section 5.9 (test results) changes without a new version. After a change of a test table or of Section 5.9.3:
+`SPECIFICATION.md` is frozen at the version given in its first table: changes are made only on `main` with the agreement of the owners concerned and a new document version; only Section 5.9 (test results) changes without a new version. After a change of a test table or of Section 5.9.3:
 
 ```bash
 python3 tests/tools/trace_check.py --check
