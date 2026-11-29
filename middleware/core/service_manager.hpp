@@ -70,7 +70,8 @@ public:
     std::optional<bool> reachable() const { return reachable_; }               // nullopt: not known yet
 
     // REQ-12: from the cache, or GET /services/{id}. `done` is called once on the worker, unless
-    // the token is cancelled.
+    // the token is cancelled. After every successful GET /services the info of every listed service
+    // is requested once (specification 1.4), so that the cache is filled before the first play.
     Token get_service_info(const std::string& service_id, InfoDone done);
     // REQ-32: GET /epg?from=&to=, validated, no cache.
     Token get_epg(std::int64_t from, std::int64_t to, EpgDone done);
