@@ -4,7 +4,7 @@
 // Step 7c implements the clear path (T-01, T-02, T-03, T-06, T-09, T-11, T-12, T-18, T-19, T-26,
 // T-27), RELEASE (rule 4) and the data path before the /start response (rule 3) for a clear stream;
 // step 9a the errors of a start (T-04, T-05, T-07, T-08, T-13, T-21, T-30 and a demux filter that
-// cannot be opened, issue #24); step 9b no signal and the loss of the head-end (T-10, T-20, T-22,
+// cannot be opened, T-34); step 9b no signal and the loss of the head-end (T-10, T-20, T-22,
 // T-23, T-28, T-29, T-32); step 9c the statistics line every 10 s (Section 4.8.1, principle 4); step 11a
 // the protected stream (T-14 – T-18, rule 3 for the protection and key decisions applied by T-06);
 // step 11b the restarts by set_key (T-24, T-33 with the guard of specification 1.3, T-25).

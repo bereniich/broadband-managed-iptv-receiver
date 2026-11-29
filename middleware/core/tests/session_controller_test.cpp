@@ -172,14 +172,26 @@ TEST(Tst135, Clamping) {
 
 // ---------------------------------------------------------------- TST-155
 
-TEST(Tst155, ServiceInfoOnceForTwoPlays) {
+TEST(Tst155, ServiceInfoLoadedWithTheList) {   // TST-155 of 1.4, steps 1 - 3
     Harness h;
-    h.ses.play("svc-1", {});
+    h.http.script("GET", kMw + "/services/svc-2", FakeHttpClient::Reply::transport_failure());   // first time
+    h.svc.load_services();   // 1.
+    h.settle();
+    ASSERT_TRUE(h.svc.loaded());
+    for (const char* id : {"svc-1", "svc-2", "svc-3", "svc-4"}) {
+        EXPECT_EQ(h.http.count("GET", kMw + "/services/" + id), 1u) << id;
+    }
+    h.ses.play("svc-1", {});   // 2.
     h.settle();
     h.ses.play("svc-1", {});
     h.settle();
-    EXPECT_EQ(h.http.count("GET", kMw + "/services/svc-1"), 1u);
+    EXPECT_EQ(h.http.count("GET", kMw + "/services/svc-1"), 1u);   // no further request
     EXPECT_EQ(h.http.count("POST", kHe + "/start"), 2u);
+    h.ses.play("svc-2", {});   // 3.
+    h.settle();
+    EXPECT_EQ(h.http.count("GET", kMw + "/services/svc-2"), 2u);   // one more, then /start
+    EXPECT_EQ(h.http.count("POST", kHe + "/start"), 3u);
+    EXPECT_EQ(h.state_names(3), (std::vector<std::string>{"starting", "waiting_stream"}));
 }
 
 // ---------------------------------------------------------------- TST-105, TST-106 (complete)
@@ -340,7 +352,7 @@ TEST(Tst134, ServiceInfoErrors) {   // (b), (c), T-05, ER-08
     }
 }
 
-TEST(Tst134, FilterCannotBeOpened) {   // issue #24 (proposed T-34): open_filter returns 0
+TEST(Tst134, FilterCannotBeOpened) {   // (d) T-34: open_filter returns 0 for the PAT filter
     Harness h;
     h.demux.fail_open_filters(true);
     h.ses.play("svc-1", {});
@@ -411,7 +423,7 @@ TEST(Tst127, WriteFailureAtSessionLevel) {   // T-30, ER-26
     EXPECT_EQ(h.http.count("POST", kHe + "/stop"), 1u);
 }
 
-TEST(Tst134, PmtAndTsFiltersCannotBeOpened) {   // issue #24 at T-11 and T-12
+TEST(Tst134, PmtAndTsFiltersCannotBeOpened) {   // (e), (f) T-34 at T-11 and T-12
     for (std::size_t failing : {2u, 3u}) {   // open_filter calls: 1 PAT, 2 PMT, 3 the first TS filter
         SCOPED_TRACE(failing == 2 ? "PMT filter" : "TS filter");
         Harness h;
