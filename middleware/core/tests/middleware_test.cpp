@@ -175,8 +175,16 @@ TEST(Tst158, CompositionWiring) {
     Harness h(c);
     h.mw->load_services();
     h.settle();
-    EXPECT_EQ(h.platform.fake_http().count("GET", "http://127.0.0.1:9080/api/v1/services"), 1u);
-    EXPECT_EQ(h.platform.fake_http().last("GET", "http://127.0.0.1:9080/api/v1/services")->timeout_ms, 800);
+    // Exactly one GET /services on the configured base URL (count() and last() match a prefix, which
+    // also covers the service info requests GET /services/{id} of REQ-12 sent after the list).
+    std::size_t lists = 0;
+    for (const auto& r : h.platform.fake_http().requests()) {
+        if (r.method != "GET" || r.url.rfind("http://127.0.0.1:9080/api/v1/services", 0) != 0) continue;
+        EXPECT_EQ(r.timeout_ms, 800) << r.url;
+        lists += r.url == "http://127.0.0.1:9080/api/v1/services";
+    }
+    EXPECT_EQ(lists, 1u);
+    EXPECT_EQ(h.platform.fake_http().count("GET", "http://127.0.0.1:9080/api/v1/services/"), 4u);   // REQ-12 (1.4)
 
     h.platform.fake_ui().connect(1);
     h.settle();

@@ -190,6 +190,12 @@ void ServiceManager::on_services(const pal::HttpResponse& r) {
     loaded_ = true;
     log(pal::LogLevel::Info, "services loaded count=" + std::to_string(services_.size()));
     set_reachable(true);
+    // REQ-12 (specification 1.4): the service info of every listed service, so that a play needs no
+    // request and a zap works while the server is not reachable (US-19 AC2). A failed request is logged
+    // by on_service_info() and made again at the play of that service (S2).
+    for (const ServiceEntry& e : services_) {
+        if (info_cache_.count(e.service_id) == 0) get_service_info(e.service_id, nullptr);
+    }
 }
 
 void ServiceManager::on_service_info(Token token, const pal::HttpResponse& r) {
@@ -207,6 +213,7 @@ void ServiceManager::on_service_info(Token token, const pal::HttpResponse& r) {
         info.stream_control_url = body["stream_control_url"].get<std::string>();
         info.archive_window_s = body["archive_window_s"].get<int>();
         const ServiceInfo& cached = info_cache_[id] = info;
+        log(pal::LogLevel::Info, "service info cached service=" + id);
         if (done) done(MwError::None, &cached);
         return;
     }

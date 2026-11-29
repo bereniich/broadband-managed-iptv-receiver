@@ -88,6 +88,11 @@ start_process() {
     fail "$name did not open TCP port $port within $LIMIT_S s" "$out"
 }
 
+# A Chromium of the kiosk profile left from an earlier run would only receive the URL of this start and
+# keep its own window, without --kiosk (issue #52), so the start stops before any component is started.
+pgrep -f -- "--user-data-dir=$CHROMIUM_PROFILE" > /dev/null \
+    && fail "Chromium: a Chromium with the kiosk profile $CHROMIUM_PROFILE is still running (run scripts/stop.sh)"
+
 mkdir -p logs || fail "cannot create logs/"
 
 MW_PORT=$(config_port "$SERVER_CONFIG" mw_port 8080)
