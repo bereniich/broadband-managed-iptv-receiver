@@ -1,0 +1,14 @@
+TESTOUT of TST-320 (Section 5.1.6)
+Command: build/bin/server_tests --gtest_filter='Tst320.*' --gtest_color=no
+Commit: da763cba (main)  Date: 2026-11-29  Environment: Ubuntu 24.04.5 LTS, GCC 13.3.0, GoogleTest 1.14.0
+
+Test functions of TST-320:
+[       OK ] Tst320.HeadEndExitsWithCode1NamingTheFile (55 ms)
+[       OK ] Tst320.HeadEndStartsWithValidConfigStreamsLogsAndStopsOnSigterm (966 ms)
+TST-320 measured: with session_expiry_s = 2 the last datagram came 2.97 s after the last keepalive (limit 1.9 - 3.5 s)
+[       OK ] Tst320.HeadEndTakesSessionExpiryAndWatchdogPeriodFromTheConfig (4681 ms)
+[       OK ] Tst320.ConfigReadersReadValuesDefaultsAndRejectInvalidFiles (2 ms)
+[       OK ] Tst320.MwServerExitsWithCode1NamingTheFile (73 ms)
+[       OK ] Tst320.MwServerStartsWithValidConfigLogsAndStopsOnSigterm (63 ms)
+[==========] 6 tests from 1 test suite ran. (5843 ms total)
+[  PASSED  ] 6 tests.
