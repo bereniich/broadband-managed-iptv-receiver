@@ -222,7 +222,7 @@ void SessionController::on_info(std::uint64_t g, MwError error, const ServiceInf
     psi.on_pmt = [this, g](const StreamDescription& d) { on_pmt(g, d); };
     psi.on_pmt_novideo = [this, g] { on_pmt_novideo(g); };
     if (!psi_.start_pat(s_->number, g, psi)) {
-        fail(kReceiverError, "the PAT section filter cannot be opened");   // issue #24
+        fail(kReceiverError, "the PAT section filter cannot be opened");   // T-34
         return;
     }
     send_start();
@@ -344,7 +344,7 @@ void SessionController::first_locked() {
 void SessionController::on_pat(std::uint64_t g, std::uint16_t pmt_pid) {
     if (!current(g) || !in({State::Starting, State::WaitingStream})) return;
     if (!psi_.start_pmt(pmt_pid)) {
-        fail(kReceiverError, "the PMT section filter cannot be opened");   // issue #24
+        fail(kReceiverError, "the PMT section filter cannot be opened");   // T-34
     }
 }
 
@@ -376,7 +376,7 @@ void SessionController::on_pmt(std::uint64_t g, const StreamDescription& stream)
     };
     // REQ-49: the stored key is set before the TS filters are started (inside KeyManager::start).
     if (!keys_.start(s_->number, g, s_->service_id, stream, dsc)) {
-        fail(kReceiverError, "the TS filters cannot be opened");   // issue #24
+        fail(kReceiverError, "the TS filters cannot be opened");   // T-34
     }
 }
 

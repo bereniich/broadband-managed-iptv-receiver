@@ -57,6 +57,14 @@ struct Harness {
     }
 };
 
+// Requests with exactly this method and URL (FakeHttpClient::count matches a prefix, and the service
+// info requests GET /services/{id} start with GET /services).
+std::size_t exact(const FakeHttpClient& http, const std::string& method, const std::string& url) {
+    std::size_t n = 0;
+    for (const auto& r : http.requests()) n += r.method == method && r.url == url;
+    return n;
+}
+
 // ---------------------------------------------------------------- TST-151
 
 TEST(Tst151, RetryUntilLoaded) {
@@ -64,15 +72,15 @@ TEST(Tst151, RetryUntilLoaded) {
     for (int i = 0; i < 3; ++i) h.http.script("GET", kMw + "/services", FakeHttpClient::Reply::transport_failure());
     h.svc.load_services();
     h.settle();
-    EXPECT_EQ(h.http.count("GET", kMw + "/services"), 1u);   // at 0 s
+    EXPECT_EQ(exact(h.http, "GET", kMw + "/services"), 1u);   // at 0 s
     EXPECT_FALSE(h.svc.loaded());
     EXPECT_EQ(h.statuses, std::vector<bool>{false});          // after the first failure
 
     for (std::size_t expected = 2; expected <= 4; ++expected) {
         h.advance(4999);
-        EXPECT_EQ(h.http.count("GET", kMw + "/services"), expected - 1) << "before " << 5 * (expected - 1) << " s";
+        EXPECT_EQ(exact(h.http, "GET", kMw + "/services"), expected - 1) << "before " << 5 * (expected - 1) << " s";
         h.advance(1);
-        EXPECT_EQ(h.http.count("GET", kMw + "/services"), expected) << "at " << 5 * (expected - 1) << " s";
+        EXPECT_EQ(exact(h.http, "GET", kMw + "/services"), expected) << "at " << 5 * (expected - 1) << " s";
     }
     // The 4th request (15 s) returns the example of Section 3.2.1.
     ASSERT_TRUE(h.svc.loaded());
@@ -88,7 +96,7 @@ TEST(Tst151, RetryUntilLoaded) {
         EXPECT_EQ(list[i].is_protected, i >= 2);
     }
     h.advance(60000);   // no further request after the success
-    EXPECT_EQ(h.http.count("GET", kMw + "/services"), 4u);
+    EXPECT_EQ(exact(h.http, "GET", kMw + "/services"), 4u);
     EXPECT_EQ(h.http.last("GET", kMw + "/services")->timeout_ms, 800);
 }
 
@@ -224,9 +232,12 @@ TEST(Tst154, EpgValidation) {
 
 // ---------------------------------------------------------------- TST-155 (module part)
 
-TEST(Tst155, ServiceInfoCached) {
+TEST(Tst155, ServiceInfoOfEveryListedService) {   // step 1 of 1.4 (REQ-12), then the cache
     Harness h;
     h.load_ok();
+    for (const char* id : {"svc-1", "svc-2", "svc-3", "svc-4"}) {   // the list of Section 3.2.1
+        EXPECT_EQ(exact(h.http, "GET", kMw + "/services/" + id), 1u) << id;
+    }
     std::vector<std::string> urls;
     for (int i = 0; i < 2; ++i) {
         h.svc.get_service_info("svc-1", [&](al::MwError e, const al::ServiceInfo* info) {
@@ -237,9 +248,9 @@ TEST(Tst155, ServiceInfoCached) {
         });
         h.settle();
     }
-    EXPECT_EQ(h.http.count("GET", kMw + "/services/svc-1"), 1u);   // REQ-12: cached after the first success
+    EXPECT_EQ(exact(h.http, "GET", kMw + "/services/svc-1"), 1u);   // no request at a play: cached
     EXPECT_EQ(urls, (std::vector<std::string>{"http://127.0.0.1:8081/api/v1/stream",
-                                              "http://127.0.0.1:8081/api/v1/stream"}));
+                                              "http://127.0.0.1:8081/api/v1/stream"}));   // Section 3.2.2
 
     std::optional<al::MwError> unknown;   // 404 SERVICE_NOT_FOUND (T-05): the server is reachable
     h.svc.get_service_info("svc-9", [&](al::MwError e, const al::ServiceInfo*) { unknown = e; });
@@ -247,21 +258,37 @@ TEST(Tst155, ServiceInfoCached) {
     EXPECT_EQ(unknown, std::optional<al::MwError>(al::MwError::ServiceNotFound));
     EXPECT_EQ(h.statuses, std::vector<bool>{true});
 
-    h.http.script("GET", kMw + "/services/svc-2", FakeHttpClient::Reply::transport_failure());
-    std::optional<al::MwError> failed;
-    h.svc.get_service_info("svc-2", [&](al::MwError e, const al::ServiceInfo*) { failed = e; });
-    h.settle();
-    EXPECT_EQ(failed, std::optional<al::MwError>(al::MwError::MwUnreachable));
-
     // cancel(): no callback, neither for a request nor for a cache hit.
     bool called = false;
-    const auto request = h.svc.get_service_info("svc-3", [&](al::MwError, const al::ServiceInfo*) { called = true; });
+    const auto request = h.svc.get_service_info("svc-9", [&](al::MwError, const al::ServiceInfo*) { called = true; });
     const auto cached = h.svc.get_service_info("svc-1", [&](al::MwError, const al::ServiceInfo*) { called = true; });
     h.svc.cancel(request);
     h.svc.cancel(cached);
     h.settle();
     EXPECT_FALSE(called);
     EXPECT_NE(h.calls.find("cancel "), fakes::CallLog::npos);
+}
+
+TEST(Tst155, FailedServiceInfoIsRequestedAtThePlay) {   // step 3 of 1.4: GET /services/svc-2 fails first
+    Harness h;
+    h.http.script("GET", kMw + "/services/svc-2", FakeHttpClient::Reply::transport_failure());
+    h.load_ok();
+    EXPECT_EQ(exact(h.http, "GET", kMw + "/services/svc-2"), 1u);
+    EXPECT_TRUE(h.logger.contains("GET /services/svc-2 failed"));
+    std::optional<al::MwError> result;
+    h.svc.get_service_info("svc-2", [&](al::MwError e, const al::ServiceInfo* info) {
+        result = e;
+        EXPECT_NE(info, nullptr);
+    });
+    h.settle();
+    EXPECT_EQ(exact(h.http, "GET", kMw + "/services/svc-2"), 2u);   // requested again at the play
+    EXPECT_EQ(result, std::optional<al::MwError>(al::MwError::None));
+
+    h.http.script("GET", kMw + "/services/svc-9", FakeHttpClient::Reply::transport_failure());
+    std::optional<al::MwError> failed;   // a failure at the play: MW_UNREACHABLE (T-05)
+    h.svc.get_service_info("svc-9", [&](al::MwError e, const al::ServiceInfo*) { failed = e; });
+    h.settle();
+    EXPECT_EQ(failed, std::optional<al::MwError>(al::MwError::MwUnreachable));
 }
 
 }  // namespace
