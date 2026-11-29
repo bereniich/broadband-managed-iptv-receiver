@@ -8,7 +8,7 @@ contract_check.py), checks the expected results of Section 5.4.3 and stops the p
 (only these PIDs).
 
 Usage (Python standard library only, NFR-11), from any directory:
-  tests/integration/run_mw.py [--tests 521,...,531,533] [--build build] [--evidence]
+  tests/integration/run_mw.py [--tests 521,...,531,533,534] [--build build] [--evidence]
 
   --evidence  writes the evidence of the column "Evidence" of Section 5.4.3 to tests/evidence/<TST-id>/,
               named with the date and the commit (Section 5.1.6): TESTOUT for every test, the LOG
@@ -41,6 +41,9 @@ Tests:
   TST-533  contract_check.py on the JSON examples of Section 3, the response files of the fake HTTP
            client of WP-AL and the responses of P3 / P4 recorded by this run (the requests of
            TST-501 and TST-502)
+  TST-534  svc-1 live; the WebSocket of the test client closed for 10 s: keepalives every 5 s and no /stop
+           in the logs, new segments of the session (hls_check.py); connected again: mw_status, get_status
+           returns the same session playing with the same playing_since (REQ-57, AL part)
 A test with a PHOTO check ends with "passed pending the PHOTO inspection", which is not a status of
 Section 5.1.5: the executing member checks the PNG, and only then the test is recorded as "passed".
 
@@ -1122,6 +1125,81 @@ def tst533(ctx):
     return res
 
 
+# ---------------------------------------------------------------- TST-534
+
+def tst534(ctx):
+    res = Result(534)
+    ctx.procs.ensure('P4', 'P3', 'P2')
+    ui = Ui(ctx.record(534, 'a'))
+    ui2 = None
+    ui_open = True
+    try:
+        # 1. svc-1 live until playing.
+        n, since = play(res, ui, 'svc-1', label='1')
+        t, m = ui.wait_state(n, 'playing', 10.0, since) if n else (None, None)
+        if not res.check(t is not None, '1: svc-1 playing (%s)' % (ui.states(n) if n else '-')):
+            return res
+        playing_since = m['data'].get('playing_since')
+        hs = headend_session_of(ctx, n)
+        res.note('session %d, head-end session %s, playing_since %s' % (n, hs, playing_since))
+        hls, _ = start_hls_check(ctx, n, 14)
+
+        # 2. close the connection of the test client; 10 s without a UI connection.
+        ui.close()
+        ui_open = False
+        t_close = now_ms()
+        time.sleep(10.0)
+
+        # 3. connect again; get_status.
+        ui2 = Ui(ctx.record(534, 'b'))
+        t_open = now_ms()
+        t, m = ui2.wait(lambda m: m.get('type') == 'event' and m.get('name') == 'mw_status', 2.0)
+        res.check(t is not None, '3: mw_status on the new connection (%s, %s ms after the connection)'
+                  % (m and m.get('data'), t - t_open if t else '-'))
+        r, _ = ui2.call('get_status')
+        status = (r or {}).get('result', {})
+        res.check(status.get('session') == n and status.get('state') == 'playing'
+                  and status.get('playing_since') == playing_since,
+                  '3: get_status: session %d playing with playing_since %s (%s)' % (n, playing_since, status))
+
+        code, out = finish_hls_check(hls)
+        res.files['hls_check session %d' % n] = out
+        for line in [l for l in out.splitlines() if l.startswith('ERROR')][:10]:
+            res.note('hls_check (not part of the expected result): ' + line)
+
+        # 2: keepalives every 5 s and no /stop while the UI was away (REQ-57, REQ-67).
+        disconnected = [l for t, l in log_lines_with(ctx.logs.lines('P2'), '[AL-API] client ')
+                        if l.endswith(' disconnected') and t is not None and t >= t_close - 1000]
+        res.note('middleware log: %s' % (disconnected[0] if disconnected else 'no "client … disconnected" line'))
+        p3 = ctx.logs.lines('P3')
+        kept = [t for t, _ in log_lines_with(p3, '[SRV-HEC] keepalive session_id=%s' % hs)
+                if t is not None and t_close <= t <= t_open]
+        intervals = keepalive_intervals(p3, hs)
+        if intervals:
+            res.measured('%d keepalives of %s while the UI was away; intervals of the session %d - %d ms '
+                         '(limit 4 500 - 5 500 ms)' % (len(kept), hs, min(intervals), max(intervals)))
+        res.check(len(kept) >= 2 and intervals and all(4500 <= i <= 5500 for i in intervals),
+                  '2: the head-end log shows the keepalives of %s every 5 s while the UI was away' % hs)
+        stop = re.compile(r'\bstop session_id=%s\b' % re.escape(hs or '-'))
+        stops = [l for l in p3 if stop.search(l)]
+        al_stops = [l for t, l in log_lines_with(ctx.logs.lines('P2'), '[AL-HEC] stop headend_session=%s' % hs)
+                    if t is not None and t >= t_close]
+        res.check(hs is not None and not stops and not al_stops,
+                  '2: no /stop for %s (head-end log %s, middleware log %s)' % (hs, stops, al_stops))
+        segments = [int(t) for t, _ in re.findall(r'^(\d{13}) (seg-\d+\.ts) duration', out, re.M)
+                    if t_close <= int(t) <= t_open]
+        res.measured('%d new segments of session %d seen by hls_check.py while the UI was away' % (len(segments), n))
+        res.check(len(segments) >= 1, '2: the HLS checker sees new segments of session %d during the 10 s' % n)
+    finally:
+        if ui_open:
+            ui.close()
+        if ui2 is not None:
+            ui2.close()
+    check_contract(res, '--kind ws (recording of the first connection)', ['--kind', 'ws', ctx.record(534, 'a')])
+    check_contract(res, '--kind ws (recording of the second connection)', ['--kind', 'ws', ctx.record(534, 'b')])
+    return res
+
+
 def http(url, body=None, timeout=5):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method='POST' if body is not None else 'GET',
@@ -1134,7 +1212,7 @@ def http(url, body=None, timeout=5):
 
 
 TESTS = {521: tst521, 522: tst522, 523: tst523, 524: tst524, 525: tst525, 526: tst526, 527: tst527, 528: tst528,
-         529: tst529, 530: tst530, 531: tst531, 533: tst533}
+         529: tst529, 530: tst530, 531: tst531, 533: tst533, 534: tst534}
 
 
 class Context:
