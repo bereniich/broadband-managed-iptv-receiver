@@ -69,11 +69,13 @@ void HlsPackager::feed(const std::uint8_t* packet) {
     if (is_pat && ts_pusi(packet)) std::copy(packet, packet + kTsPacketSize, last_pat_.emplace().begin());
     if (is_pmt && ts_pusi(packet)) std::copy(packet, packet + kTsPacketSize, last_pmt_.emplace().begin());
 
-    // PCR of the PCR PID: loop boundary (REQ-24) before the packet is used.
+    // PCR of the PCR PID: loop boundary and head-end skip (REQ-24) before the packet is used.
     std::optional<std::uint64_t> pcr;
     if (pid == stream_->pcr_pid) pcr = ts_pcr(packet);
     if (pcr) {
-        if (last_pcr_ && (*pcr < *last_pcr_ || *pcr - *last_pcr_ > kMaxPcrStepTicks)) {
+        if (last_pcr_ && *pcr < *last_pcr_) {
+            // Loop boundary (D-08): the content before it ends with a complete picture, so the
+            // segment being built is closed.
             if (building_) {
                 if (start_pcr_) {
                     finish_segment(*last_pcr_ - *start_pcr_);   // duration up to the last PCR before the jump
@@ -82,6 +84,11 @@ void HlsPackager::feed(const std::uint8_t* packet) {
                 }
                 if (failed_ || !opened_) return;
             }
+            next_discontinuity_ = true;
+        } else if (last_pcr_ && *pcr - *last_pcr_ > kMaxPcrStepTicks) {
+            // Forward jump (head-end skip, Section 4.7.5 step 4): the segment being built ends inside
+            // a picture, so it is discarded, not listed (specification 1.5, #42).
+            if (building_) discard_segment("forward PCR jump of " + format_duration(*pcr - *last_pcr_) + " s (head-end skip)");
             next_discontinuity_ = true;
         }
         last_pcr_ = pcr;
