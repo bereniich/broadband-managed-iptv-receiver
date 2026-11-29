@@ -164,6 +164,7 @@ class Processes:
         out = open(os.path.join(self.tmp, '%s-%d.out' % (exe, now_ms())), 'w')
         p = subprocess.Popen([os.path.join(self.build, 'bin', exe), '--config', config], cwd=REPO,
                              stdout=out, stderr=subprocess.STDOUT)
+        out.close()   # the child keeps its own descriptor
         self.procs[name] = p
         opened = wait_port(port)
         if opened is None or p.poll() is not None:
@@ -771,7 +772,9 @@ def tst526(ctx):
         res.check(dirs == [str(last)], '/tmp/m15-hls contains only the directory of the last session (%s)' % dirs)
         mw = ctx.logs.lines('P2')
         errors = [l for l in mw if ' ERROR ' in l]
-        drops = [l for l in mw if re.search(r'discard|dropped', l, re.I) and ' DEBUG ' not in l]
+        # Only the AL's own lines: HAL-DMX may legitimately warn about a discarded section (ER-24).
+        drops = [l for l in mw if re.search(r'\[AL-[A-Z]+\]', l) and re.search(r'discard|dropped', l, re.I)
+                 and ' DEBUG ' not in l]
         res.check(not errors, 'middleware log: no ERROR line (%d)' % len(errors))
         res.check(not drops, 'middleware log: discarded / dropped tasks of old generations only at DEBUG (%d other)'
                   % len(drops))
@@ -887,8 +890,8 @@ def tst528(ctx):
         res.measured('P3 restarted in %d ms (limit 5 000 ms)' % (opened - t0))
         t, m = ui.wait_state(n2, 'error', 12.0, since)
         code_err = (m['data'].get('error') or {}).get('code') if m else None
-        nf = log_lines_with(ctx.logs.lines('P2'), 'keepalive')
-        not_found = [l for _, l in nf if 'SESSION_NOT_FOUND' in l]
+        not_found = [l for t, l in log_lines_with(ctx.logs.lines('P2'), 'keepalive')
+                     if 'SESSION_NOT_FOUND' in l and t is not None and t >= t0]   # after the restart only
         res.check(code_err == 'HEADEND_UNREACHABLE' and not_found and opened - t0 <= 5000,
                   '4: error HEADEND_UNREACHABLE at the first keepalive after the restart (SESSION_NOT_FOUND) (%s)'
                   % ui.states(n2))
@@ -1103,13 +1106,17 @@ def tst533(ctx):
     now = int(time.time())
     keep('mw_epg', 'epg', *http(mw + '/epg?from=%d&to=%d' % (now - 7200, now + 7200)))
     he = 'http://127.0.0.1:%d/api/v1/stream' % HE_PORT
+    # A port of our own (not 5004): a session of P2 on 127.0.0.1:5004 would be replaced (D-06).
+    sink = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sink.bind(('127.0.0.1', 0))
     status, text = http(he + '/start', {'service_id': 'svc-1', 'start': 'live', 'client_host': '127.0.0.1',
-                                         'client_port': RTP_PORT, 'ssrc': 1180331842})
+                                         'client_port': sink.getsockname()[1], 'ssrc': 1180331842})
     keep('he_start', 'start', status, text)
     sid = json.loads(text).get('session_id') if status == 200 else None
     keep('he_keepalive', 'keepalive', *http(he + '/keepalive', {'session_id': sid}))
     keep('he_stop', 'stop', *http(he + '/stop', {'session_id': sid}))
     keep('he_error', 'stop-again', *http(he + '/stop', {'session_id': sid}))   # SESSION_NOT_FOUND
+    sink.close()
     for kind, files in sorted(recorded.items()):
         check_contract(res, '--kind %s on %d recorded response(s)' % (kind, len(files)), ['--kind', kind] + files)
     return res
@@ -1202,7 +1209,7 @@ def main():
             with open(base + '_log.txt', 'w', encoding='utf-8') as f:
                 f.write(res.log)
             if res.ffprobe:
-                with open(base + '_ffprobe.json', 'w', encoding='utf-8') as f:
+                with open(base + '_ffprobe.txt', 'w', encoding='utf-8') as f:   # several JSON documents
                     f.write(res.ffprobe)
             for k, photo in enumerate(res.photos, 1):
                 shutil.copyfile(photo, '%s_photo%d.png' % (base, k))
