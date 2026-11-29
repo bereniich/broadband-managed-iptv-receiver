@@ -3767,10 +3767,10 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
-| Unit | 100 | 72 | 2 | 26 | 0 |
+| Unit | 100 | 71 | 2 | 27 | 0 |
 | Integration | 23 | 6 | 0 | 17 | 0 |
 | Acceptance | 46 | 0 | 0 | 46 | 0 |
-| **Total** | 169 | 78 | 2 | 89 | 0 |
+| **Total** | 169 | 77 | 2 | 90 | 0 |
 
 Requirements verified: 3 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
 
@@ -3823,7 +3823,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-152** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: IN-05 → only the valid entry `svc-1` in the list, 6 log lines `discarded service entry`; a response that is not JSON, has no `services` array or is an HTTP error → `mw_status` `false` and a new request after 5 s | `tests/evidence/TST-152/2026-11-27_d49a08e6_testout.txt` |
 | **TST-153** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: after the list was loaded every MW request fails: the last valid list (4 services) is kept; `get_epg` → `MW_UNREACHABLE`; `mw_status` `false` | `tests/evidence/TST-153/2026-11-27_d49a08e6_testout.txt` |
 | **TST-154** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: IN-06 → events without title, overlapping and unsorted discarded (3 log lines), 3 events kept; non-JSON → `MW_UNREACHABLE`; response delayed by 900 ms → `MW_UNREACHABLE` at 800 ms; two valid `get_epg` → two `GET /epg` (no cache) | `tests/evidence/TST-154/2026-11-27_d49a08e6_testout.txt` |
-| **TST-155** | Unit | passed | 2026-11-27 | d49a08e6 | 2 test functions passed: two `play svc-1` → one `GET /services/svc-1` and two `POST /start`; service info cached after the first success | `tests/evidence/TST-155/2026-11-27_d49a08e6_testout.txt` |
+| **TST-155** | Unit | not executed | — | — | — | — |
 | **TST-156** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: request bodies equal the JSON of Section 3.3 (`ssrc` 3054235519 / 1180331842 as unsigned 32-bit); `200` → result; `400` with an error object → its code; `404 SESSION_NOT_FOUND` on `stop` → success; transport failure, invalid body and no answer → `HEADEND_UNREACHABLE`, the last at 2 000 ms | `tests/evidence/TST-156/2026-11-27_d49a08e6_testout.txt` |
 | **TST-157** | Unit | passed | 2026-11-27 | d49a08e6 | 7 test functions passed: one response with the same `id` per command of 3.6.2; `get_status` → `{"state": "idle"}` before the first `play`; IN-07 → `INVALID_COMMAND` where the `id` is readable (`not json`, random bytes and unreadable id: no response); a new client receives `mw_status` (before the first MW result: the first broadcast, issue #25); no full key in frames or logs | `tests/evidence/TST-157/2026-11-27_d49a08e6_testout.txt` |
 | **TST-158** | Unit | passed | 2026-11-27 | d49a08e6 | 4 test functions passed and `Tst158.MainExitCode`: `middleware.json` with all keys of Section 4.2.5 read; missing keys → defaults; IN-11 (missing file, invalid JSON, invalid value) → error naming the file, `dtv-middleware` exit code 1; configured values reach the modules (composition root) | `tests/evidence/TST-158/2026-11-27_d49a08e6_testout.txt` |
