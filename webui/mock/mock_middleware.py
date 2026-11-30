@@ -198,12 +198,12 @@ class Stream:
         log(f'stream session={session} start={start_point} content offset={offset}')
 
     def stop(self):
+        # SIGKILL, not SIGTERM: FFmpeg needs up to about 0.4 s to finish its output after SIGTERM, which
+        # delayed the events after RELEASE (stopped, and the starting of the next attempt) that AL-SES
+        # sends at once (T-01). The HLS files of an ended session are not needed any more (Section 3.7).
         if self.process.poll() is None:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
+            self.process.kill()
+            self.process.wait()
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
