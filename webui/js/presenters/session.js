@@ -82,6 +82,10 @@ export function createSessionPresenter(app) {
     }
     const session = sessionFromData(data);
     model.update({ session, currentServiceId: session.serviceId, lastPlayId: null });
+    // Seek base of an adopted session (REQ-39): playing_since, or now() when it has not played yet.
+    if (model.state.startingAt === null) {
+      model.update({ startingAt: session.playingSince !== null ? session.playingSince * 1000 : clock.now() });
+    }
     if (model.state.playerSession === session.number) return;   // keep the existing player
     if (session.playingSince !== null && (session.state === 'playing' || session.state === 'no_signal')) {
       const nowS = nowSeconds(clock.now());
@@ -102,7 +106,9 @@ export function createSessionPresenter(app) {
     model.update({
       lastPlayId: call.id,
       currentServiceId: serviceId,
-      seekTarget: null,
+      seekDistance: null,
+      startingAt: null,
+      playDistance: startPoint === 'live' ? 0 : nowSeconds(clock.now()) - startPoint,
       zapTarget: null,
       keyDialogCancelled: false,
       session: null,
@@ -141,7 +147,8 @@ export function createSessionPresenter(app) {
     const current = model.state.session;
     if (current === null || data.session !== current.number) return;   // REQ-26
     const session = sessionFromData(data);
-    model.update({ session });
+    // Every starting of the current session (T-01, and the restarts T-24, T-33) is the seek base of REQ-39.
+    model.update(session.state === 'starting' ? { session, startingAt: clock.now() } : { session });
     react(session);
   }
 

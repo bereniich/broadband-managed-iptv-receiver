@@ -20,8 +20,8 @@ const char* to_string(Protection protection) {
     return "unknown";
 }
 
-KeyManager::KeyManager(pal::IDemux& demux, pal::ILogger& logger, TaskQueue& queue)
-    : demux_(demux), logger_(logger), queue_(queue) {}
+KeyManager::KeyManager(pal::IDemux& demux, pal::ICaSystem& ca, pal::ILogger& logger, TaskQueue& queue)
+    : demux_(demux), ca_(ca), logger_(logger), queue_(queue) {}
 
 KeyManager::~KeyManager() {
     close();
@@ -53,11 +53,18 @@ bool KeyManager::start(std::uint64_t session, std::uint64_t generation, const st
     video_pid_ = stream.video_pid;
     events_ = std::move(events);
 
-    // REQ-49: the key is on the descrambler before the TS filters are started.
+    // REQ-49: the key is on the descrambler before the TS filters are started; the AL hands it to the
+    // CA SDK, which loads it into the key slot of the DTV SDK (rule R6, specification 1.7).
     if (std::optional<Key> key = keys_.lookup(service_id)) {
         std::vector<std::uint16_t> pids{stream.video_pid};
         if (stream.audio_pid) pids.push_back(*stream.audio_pid);
-        demux_.set_key(pids.data(), pids.size(), key->data());
+        const bool started = ca_.start_descrambling(pids.data(), pids.size(), key->data());
+        if (!started) {   // EV-FILTER-FAIL (T-34, ER-26)
+            zero_key(*key);
+            log(pal::LogLevel::Error, "the CA SDK refused the descrambling");
+            close();
+            return false;
+        }
         key_set_ = true;
         key_mask_ = mask_key(*key);
         zero_key(*key);
@@ -93,7 +100,7 @@ void KeyManager::close() {
     if (!active_) return;
     for (pal::IDemux::FilterId id : filters_) demux_.close_filter(id);
     filters_.clear();
-    demux_.clear_keys();
+    ca_.stop_descrambling();
     active_ = false;   // queued packets of the attempt are discarded in on_packet()
     events_ = Events{};
     service_id_.clear();

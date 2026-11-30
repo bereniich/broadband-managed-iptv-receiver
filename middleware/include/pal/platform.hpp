@@ -6,6 +6,8 @@
 #include <memory>
 #include <string>
 
+#include "pal/ca_sdk.hpp"   // CA SDK (since 1.7)
+
 namespace pal {
 
 constexpr std::size_t kTsPacketSize = 188;
@@ -79,7 +81,8 @@ public:
     virtual void stop_filter(FilterId id) = 0;
     // Destroys the filter; no callback for it after return.
     virtual void close_filter(FilterId id) = 0;
-    // Descrambler: AES-128 key (16 bytes) for the given PIDs, applied according to D-04.
+    // Descrambler key slot: AES-128 key (16 bytes) for the given PIDs, applied according to D-04.
+    // Since 1.7 only the CA SDK (PAL-CA) calls set_key and clear_keys; the AL uses ICaSystem (rule R6).
     virtual void set_key(const std::uint16_t* pids, std::size_t pid_count, const std::uint8_t key[16]) = 0;
     // Removes all descrambler keys.
     virtual void clear_keys() = 0;
@@ -179,6 +182,8 @@ public:
     // DTV SDK
     virtual ITuner& tuner() = 0;
     virtual IDemux& demux() = 0;
+    // CA SDK (ca_sdk.hpp)
+    virtual ICaSystem& ca() = 0;
     // Other platform services
     virtual IHttpClient& http() = 0;
     virtual IUiChannel& ui() = 0;

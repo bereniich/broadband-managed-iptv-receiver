@@ -12,6 +12,7 @@
 #include "content.hpp"
 #include "fakes/call_log.hpp"
 #include "fakes/fake_clock.hpp"
+#include "fakes/fake_ca.hpp"
 #include "fakes/fake_demux.hpp"
 #include "fakes/fake_logger.hpp"
 #include "fakes/reference_d04.hpp"
@@ -91,10 +92,11 @@ Bytes encrypted(Bytes p, const std::string& key_hex = kK3) {
 struct Harness {
     fakes::CallLog calls;
     fakes::FakeDemux demux{&calls};
+    fakes::FakeCa ca{demux, &calls};
     fakes::FakeClock clock;
     fakes::FakeLogger logger;
     al::TaskQueue queue{clock, logger};
-    al::KeyManager dsc{demux, logger, queue};
+    al::KeyManager dsc{demux, ca, logger, queue};
 
     std::vector<al::Protection> protections;
     std::optional<std::size_t> ok_at;    // number of packets forwarded before EV-KEY-OK
@@ -226,7 +228,7 @@ TEST(Tst114, KeyRejectedAtTheFirstPesStart) {
         EXPECT_EQ(*h.bad_at, 1u);   // the first checked PES start (packet 1)
         EXPECT_EQ(h.dsc.checked_pes_starts(), 0);   // reset by the release of the attempt
         EXPECT_FALSE(h.dsc.has_key("svc-3"));       // discarded (REQ-53)
-        EXPECT_NE(h.calls.find("clear_keys"), fakes::CallLog::npos);
+        EXPECT_NE(h.calls.find("stop_descrambling"), fakes::CallLog::npos);
         EXPECT_EQ(h.forwarded.size(), 1u);          // nothing after the release
         EXPECT_TRUE(h.logger.contains("key rejected service=svc-3 key=" + wrong.substr(0, 4) + "\xE2\x80\xA6"));
     }
@@ -266,7 +268,7 @@ TEST(Tst114, ContentSvc3WithKxAndK4) {
         EXPECT_EQ(h.bad_count, 1);
         EXPECT_EQ(h.ok_count, 0);
         EXPECT_FALSE(h.dsc.has_key("svc-3"));
-        EXPECT_NE(h.calls.find("clear_keys"), fakes::CallLog::npos);
+        EXPECT_NE(h.calls.find("stop_descrambling"), fakes::CallLog::npos);
         // EV-KEY-BAD at the first checked PES start: no video PES start with scrambled = true before it.
         ASSERT_TRUE(h.bad_at.has_value());
         for (std::size_t i = 0; i < *h.bad_at; ++i) {
@@ -343,7 +345,7 @@ TEST(Tst105, TsFiltersAfterKey) {
         ASSERT_TRUE(h.start());
         EXPECT_TRUE(h.dsc.key_set());
         const std::vector<std::string> expected = {
-            "set_key 256,257",
+            "start_descrambling 256,257",
             "open_filter ts pid=0 -> 1",    "start_filter 1",
             "open_filter ts pid=4096 -> 2", "start_filter 2",
             "open_filter ts pid=256 -> 3",  "start_filter 3",
@@ -353,17 +355,17 @@ TEST(Tst105, TsFiltersAfterKey) {
         EXPECT_TRUE(h.demux.has_key(257));
     }
     {
-        Harness h;   // no key stored: no set_key
+        Harness h;   // no key stored: no start_descrambling
         ASSERT_TRUE(h.start("svc-1"));
         EXPECT_FALSE(h.dsc.key_set());
-        EXPECT_EQ(h.calls.find("set_key"), fakes::CallLog::npos);
+        EXPECT_EQ(h.calls.find("start_descrambling"), fakes::CallLog::npos);
         EXPECT_EQ(h.calls.entries().size(), 8u);
     }
     {
         Harness h;   // a stream without audio: key only for the video PID, no filter on 257
         ASSERT_TRUE(h.dsc.store("svc-3", kK3));
         ASSERT_TRUE(h.start("svc-3", reference_stream(false)));
-        EXPECT_EQ(h.calls.entries().front(), "set_key 256");
+        EXPECT_EQ(h.calls.entries().front(), "start_descrambling 256");
         EXPECT_EQ(h.calls.find("open_filter ts pid=257"), fakes::CallLog::npos);
         EXPECT_EQ(h.demux.open_filters().size(), 3u);
     }
@@ -400,7 +402,7 @@ TEST(Tst105, DscGenerationCloseAndFailure) {
         EXPECT_TRUE(h.protections.empty());
     }
     {
-        Harness h;   // close(): 4 filters closed, clear_keys, nothing afterwards
+        Harness h;   // close(): 4 filters closed, stop_descrambling, nothing afterwards
         ASSERT_TRUE(h.start("svc-1"));
         h.demux.feed(pes_start());
         h.dsc.close();
@@ -410,7 +412,7 @@ TEST(Tst105, DscGenerationCloseAndFailure) {
         const std::vector<std::string> entries = h.calls.entries();
         EXPECT_EQ(std::vector<std::string>(entries.end() - 5, entries.end()),
                   (std::vector<std::string>{"close_filter 1", "close_filter 2", "close_filter 3", "close_filter 4",
-                                            "clear_keys"}));
+                                            "stop_descrambling"}));
     }
     {
         Harness h;   // open_filter fails: false, one error, nothing left open, keys cleared

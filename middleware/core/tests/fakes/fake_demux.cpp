@@ -62,19 +62,27 @@ void FakeDemux::close_filter(FilterId id) {
     filters_.erase(id);
 }
 
+// The key slot of IDemux. Since 1.7 only the CA SDK calls it (rule R6); the entries "demux set_key …" and
+// "demux clear_keys" therefore show a direct call by the AL in the call log.
 void FakeDemux::set_key(const std::uint16_t* pids, std::size_t pid_count, const std::uint8_t key[16]) {
-    std::string entry = "set_key";
-    std::array<std::uint8_t, 16> k{};
-    for (std::size_t i = 0; i < 16; ++i) k[i] = key[i];
-    for (std::size_t i = 0; i < pid_count; ++i) {
-        keys_[pids[i]] = k;
-        entry += (i == 0 ? " " : ",") + std::to_string(pids[i]);
-    }
+    std::string entry = "demux set_key";
+    for (std::size_t i = 0; i < pid_count; ++i) entry += (i == 0 ? " " : ",") + std::to_string(pids[i]);
+    load_key(pids, pid_count, key);
     record(log_, entry);   // the key bytes are never recorded (REQ-55)
 }
 
 void FakeDemux::clear_keys() {
-    record(log_, "clear_keys");
+    record(log_, "demux clear_keys");
+    unload_keys();
+}
+
+void FakeDemux::load_key(const std::uint16_t* pids, std::size_t pid_count, const std::uint8_t key[16]) {
+    std::array<std::uint8_t, 16> k{};
+    for (std::size_t i = 0; i < 16; ++i) k[i] = key[i];
+    for (std::size_t i = 0; i < pid_count; ++i) keys_[pids[i]] = k;
+}
+
+void FakeDemux::unload_keys() {
     for (auto& entry : keys_) entry.second.fill(0);
     keys_.clear();
 }

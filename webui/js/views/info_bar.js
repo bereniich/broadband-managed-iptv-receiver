@@ -26,10 +26,10 @@ export function createInfoBarView(infoElement, positionElement, model, clock) {
   }
 
   function renderPosition(state, now) {
-    const seeking = state.seekTarget !== null;
+    const seeking = state.seekDistance !== null;
     render(positionElement, seeking || mode(state) === 'ARCHIVE', (el) => {
-      const position = seeking ? state.seekTarget : playbackPosition(state, now);
-      const distance = seeking ? nowSeconds(now) - state.seekTarget : distanceFromLive(state, now);
+      const position = seeking ? nowSeconds(now) - state.seekDistance : playbackPosition(state, now);
+      const distance = seeking ? state.seekDistance : distanceFromLive(state, now);
       line(el, `${formatHHMMSS(position)}  ${formatDistance(distance)}`);
     });
   }

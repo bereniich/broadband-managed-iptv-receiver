@@ -33,7 +33,9 @@ export function createInitialState() {
     muted: false,
     context: Context.PLAYBACK,
     zapTarget: null,
-    seekTarget: null,
+    seekDistance: null,         // distance from live in whole seconds of a seek series (REQ-39)
+    startingAt: null,           // now() at the last session_state starting of the current session
+    playDistance: null,         // distance of the last play sent: 0 for "live", otherwise floor(now) − start
     numberBuffer: '',
     listIndex: 0,
     epgService: null,
@@ -104,6 +106,18 @@ export function playbackPosition(state, nowMs) {
 // Distance from live in seconds (0 in LIVE mode).
 export function distanceFromLive(state, nowMs) {
   return nowSeconds(nowMs) - playbackPosition(state, nowMs);
+}
+
+// Seek base (REQ-39, Section 4.4.2): the distance from live, in whole seconds, from which the first
+// `←` / `→` of a series starts. From the last `starting` of the session: 0 for a live session,
+// otherwise floor(startingAt − start) with the effective start point of session_state.start (REQ-41);
+// before that `starting` has arrived, the distance of the play just sent.
+export function seekBase(state) {
+  const s = state.session;
+  if (s !== null && state.startingAt !== null) {
+    return Number.isInteger(s.start) ? nowSeconds(state.startingAt) - s.start : 0;
+  }
+  return state.playDistance ?? 0;   // set by every play; a service is current only after a play or an adoption
 }
 
 // Protection line of the info dialog (REQ-27), or null when there is none.

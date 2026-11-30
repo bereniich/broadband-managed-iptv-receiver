@@ -65,14 +65,14 @@ TEST(Tst139, NoKeySynthetic) {   // T-14, REQ-45, RELEASE (rule 4)
     EXPECT_EQ(s.start.time, std::optional<std::int64_t>(kArchiveT));   // start point kept (D-14)
     EXPECT_EQ(s.is_protected, std::optional<bool>(true));
 
-    // RELEASE in the order of rule 4: filters closed, clear_keys, untune, close_session, POST /stop.
+    // RELEASE in the order of rule 4: filters closed, stop_descrambling, untune, close_session, POST /stop.
     const std::vector<std::string> e = h.calls.entries();
     const std::size_t i_close = index_of(e, "close_filter", from);
-    const std::size_t i_clear = index_of(e, "clear_keys", i_close);
+    const std::size_t i_clear = index_of(e, "stop_descrambling", i_close);
     const std::size_t i_untune = index_of(e, "untune", i_clear);
     const std::size_t i_session = index_of(e, "close_session 1", i_untune);
     const std::size_t i_stop = index_of(e, "POST " + kHe + "/stop", i_session);
-    EXPECT_LT(i_stop, e.size()) << "order: close_filter, clear_keys, untune, close_session, POST /stop";
+    EXPECT_LT(i_stop, e.size()) << "order: close_filter, stop_descrambling, untune, close_session, POST /stop";
     EXPECT_EQ(json::parse(h.http.last("POST", kHe + "/stop")->body)["session_id"], "hs-000017");
     EXPECT_EQ(index_of(e, "write_file"), e.size()) << "REQ-45: no write_file during the whole session";
     // Timers and keepalives cancelled by RELEASE (rule 4, step 1).
@@ -147,7 +147,7 @@ TEST(Tst114, ContentKxAndK4Session) {   // T-17, REQ-53, REQ-54, US-16 AC4
         EXPECT_EQ(last_of(h, 1).reason, std::optional<std::string>("key_rejected"));
         EXPECT_FALSE(h.dsc.has_key("svc-3"));   // removed from the key store
         const std::vector<std::string> e = h.calls.entries();
-        EXPECT_LT(index_of(e, "clear_keys", from), e.size());
+        EXPECT_LT(index_of(e, "stop_descrambling", from), e.size());
         EXPECT_EQ(index_of(e, "write_file"), e.size());   // nothing passed to the player (D-11)
         EXPECT_EQ(h.http.count("POST", kHe + "/stop"), 1u);
     }
@@ -397,7 +397,7 @@ TEST(Tst141, IncorrectKeyThenCorrectKey) {   // T-17, T-24; REQ-53; US-16 AC2, A
     EXPECT_EQ(since(h, from, 1), (std::vector<std::string>{"starting", "waiting_stream", "validating_key", "key_required"}));
     EXPECT_EQ(last_of(h, 1).reason, std::optional<std::string>("key_rejected"));
     EXPECT_FALSE(h.dsc.has_key("svc-3"));   // KX removed
-    EXPECT_LT(index_of(h.calls.entries(), "clear_keys", calls_from), h.calls.entries().size());
+    EXPECT_LT(index_of(h.calls.entries(), "stop_descrambling", calls_from), h.calls.entries().size());
     EXPECT_EQ(h.out.held_segments(), 0u);   // held data discarded
     EXPECT_FALSE(h.store.session_exists(1));
     EXPECT_EQ(h.http.count("POST", kHe + "/stop"), stops + 1);

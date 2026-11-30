@@ -6,6 +6,7 @@
 #include <mutex>
 
 #include "pal/platform.hpp"
+#include "ca/pal_ca.hpp"
 #include "pal_clock.hpp"
 #include "pal_event_loop.hpp"
 #include "pal_hls_store.hpp"
@@ -23,6 +24,7 @@ public:
 
     ITuner& tuner() override { return tuner_; }
     IDemux& demux() override { return demux_; }
+    ICaSystem& ca() override { return ca_; }
     IHttpClient& http() override { return http_; }
     IUiChannel& ui() override { return ui_; }
     IHlsStore& hls() override { return hls_; }
@@ -48,6 +50,7 @@ private:
     HttpClient http_;
     UiServer ui_;
     SdkDemux demux_;
+    CaSystem ca_;     // PAL-CA over the key slot of demux_
     SdkTuner tuner_;  // after the demux it feeds
 
     std::mutex control_mutex_;
