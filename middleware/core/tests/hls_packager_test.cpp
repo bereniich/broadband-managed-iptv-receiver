@@ -296,39 +296,75 @@ TEST(Tst123, PlaylistAndBound) {
 
 // ---------------------------------------------------------------- TST-124
 
-TEST(Tst124, LoopBoundaryAndGap) {
-    for (bool gap : {false, true}) {
-        SCOPED_TRACE(gap ? "gap of 2 s" : "loop boundary");
-        Harness h;
-        const std::vector<std::string>& playlists = h.playlists;
-        StreamGen gen;
-        gen.pcr = 590 * 27000000ull;
-        h.feed(gen.frames(125));   // 5 s: key frames 0 … 100
-        if (gap) {
-            gen.skip(50);          // 2 s of content removed: the PCR jumps forward by 2.04 s
-        } else {
-            gen.pcr = 0;           // loop boundary of D-08: the PCR goes back by 600 s
-        }
-        h.feed(gen.frames(225));   // 9 s after the boundary / the gap
+TEST(Tst124, LoopBoundary) {   // first input: the loop boundary of D-08
+    Harness h;
+    const std::vector<std::string>& playlists = h.playlists;
+    StreamGen gen;
+    gen.pcr = 590 * 27000000ull;
+    h.feed(gen.frames(125));   // 5 s: key frames 0 … 100
+    gen.pcr = 0;               // loop boundary of D-08: the PCR goes back by 600 s
+    h.feed(gen.frames(225));   // 9 s after the boundary
 
-        // seg-4 (frames 100 – 124) is closed at the boundary, 24 frames long.
-        EXPECT_EQ(check_segment_start(h.segment(4)), 100);
-        EXPECT_NE(playlists[4].find("#EXTINF:0.960,\nseg-4.ts\n"), std::string::npos);
-        // seg-5 starts at the first key frame after the boundary and is marked.
-        EXPECT_EQ(check_segment_start(h.segment(5)), gap ? 175 : 125);
-        EXPECT_NE(playlists[5].find("#EXT-X-DISCONTINUITY\n#EXTINF:1.000,\nseg-5.ts\n"), std::string::npos);
-        EXPECT_EQ(playlists[5].find("#EXT-X-DISCONTINUITY-SEQUENCE"), std::string::npos);
-        // While seg-5 is listed (seg-5 … seg-10 as the last window) the tag stays.
-        EXPECT_NE(playlists[10].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);
-        // When seg-5 leaves the playlist: #EXT-X-DISCONTINUITY-SEQUENCE:1 and no tag.
-        ASSERT_GE(playlists.size(), 12u);
-        EXPECT_NE(playlists[11].find("#EXT-X-MEDIA-SEQUENCE:6\n#EXT-X-DISCONTINUITY-SEQUENCE:1\n"), std::string::npos)
-            << playlists[11];
-        EXPECT_EQ(playlists[11].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);
-        // Timestamps are not rewritten: every segment consists of input packets in input order.
-        for (std::uint64_t k = 6; k < 12; ++k) check_subsequence(h.segment(k), h.fed);
-        EXPECT_TRUE(h.logger.contains("#EXT-X-DISCONTINUITY before seg-5.ts"));
+    // seg-4 (frames 100 – 124) is closed at the boundary, 24 frames long.
+    EXPECT_EQ(check_segment_start(h.segment(4)), 100);
+    EXPECT_NE(playlists[4].find("#EXTINF:0.960,\nseg-4.ts\n"), std::string::npos);
+    // seg-5 starts at the first key frame after the boundary and is marked.
+    EXPECT_EQ(check_segment_start(h.segment(5)), 125);
+    EXPECT_NE(playlists[5].find("#EXT-X-DISCONTINUITY\n#EXTINF:1.000,\nseg-5.ts\n"), std::string::npos);
+    EXPECT_EQ(playlists[5].find("#EXT-X-DISCONTINUITY-SEQUENCE"), std::string::npos);
+    // While seg-5 is listed (seg-5 … seg-10 as the last window) the tag stays.
+    EXPECT_NE(playlists[10].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);
+    // When seg-5 leaves the playlist: #EXT-X-DISCONTINUITY-SEQUENCE:1 and no tag.
+    ASSERT_GE(playlists.size(), 12u);
+    EXPECT_NE(playlists[11].find("#EXT-X-MEDIA-SEQUENCE:6\n#EXT-X-DISCONTINUITY-SEQUENCE:1\n"), std::string::npos)
+        << playlists[11];
+    EXPECT_EQ(playlists[11].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);
+    // Timestamps are not rewritten: every segment consists of input packets in input order.
+    for (std::uint64_t k = 6; k < 12; ++k) check_subsequence(h.segment(k), h.fed);
+    EXPECT_TRUE(h.logger.contains("#EXT-X-DISCONTINUITY before seg-5.ts"));
+    EXPECT_FALSE(h.logger.contains("segment discarded"));
+}
+
+// Frame numbers of the video PES starts of a segment.
+std::vector<int> frames_in(const std::vector<Bytes>& seg) {
+    std::vector<int> frames;
+    for (const Bytes& p : seg) {
+        if (al::ts_pid(p.data()) == 256 && al::ts_pusi(p.data())) frames.push_back(frame_of(p));
     }
+    return frames;
+}
+
+TEST(Tst124, ForwardJumpDiscardsTheSegmentBeingBuilt) {   // second input: a gap of 2 s (specification 1.5)
+    Harness h;
+    const std::vector<std::string>& playlists = h.playlists;
+    StreamGen gen;
+    gen.pcr = 590 * 27000000ull;
+    h.feed(gen.frames(125));   // 5 s: key frames 0 … 100; frames 100 – 124 are being built at the gap
+    gen.skip(50);              // 2 s of content removed: the PCR jumps forward by 2.04 s (head-end skip)
+    h.feed(gen.frames(225));   // frames 175 … 399
+
+    // seg-0 … seg-3 (frames 0 – 99) are listed as before the gap.
+    for (std::uint64_t k = 0; k < 4; ++k) EXPECT_EQ(check_segment_start(h.segment(k)), static_cast<int>(25 * k));
+    // The segment being built at the gap (frames 100 – 124) is discarded with a warning, not listed.
+    EXPECT_TRUE(h.logger.contains("segment discarded: forward PCR jump"));
+    for (const auto& [k, seg] : h.written) {
+        for (int f : frames_in(seg)) EXPECT_TRUE(f < 100 || f >= 175) << "seg-" << k << " has frame " << f;
+    }
+    // The next segment, seg-4, starts at the next key frame (175) and is marked.
+    EXPECT_EQ(check_segment_start(h.segment(4)), 175);
+    ASSERT_GE(playlists.size(), 11u);
+    EXPECT_NE(playlists[4].find("#EXT-X-DISCONTINUITY\n#EXTINF:1.000,\nseg-4.ts\n"), std::string::npos)
+        << playlists[4];
+    EXPECT_NE(playlists[9].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);   // seg-4 … seg-9 listed
+    // When seg-4 leaves the playlist: #EXT-X-DISCONTINUITY-SEQUENCE:1 and no tag.
+    EXPECT_NE(playlists[10].find("#EXT-X-MEDIA-SEQUENCE:5\n#EXT-X-DISCONTINUITY-SEQUENCE:1\n"), std::string::npos)
+        << playlists[10];
+    EXPECT_EQ(playlists[10].find("#EXT-X-DISCONTINUITY\n"), std::string::npos);
+    // Every listed segment is 1.000 s (IF-INT-02), none of 0.000 s.
+    for (const std::string& text : playlists) EXPECT_EQ(text.find("#EXTINF:0."), std::string::npos) << text;
+    // Timestamps are not rewritten.
+    for (const auto& [k, seg] : h.written) check_subsequence(seg, h.fed);
+    EXPECT_TRUE(h.logger.contains("#EXT-X-DISCONTINUITY before seg-4.ts"));
 }
 
 // ---------------------------------------------------------------- TST-125
@@ -532,6 +568,23 @@ TEST(Tst124, ContentGap) {   // second input: 5 s, a gap of 2 s of content remov
     const std::size_t boundary = h.fed.size();
     feed_file(h, path, testutil::packets_for_seconds(7), testutil::packets_for_seconds(5));
     check_boundary(h, boundary);
+    // Specification 1.5: the segment being built at the gap is discarded, so the segment before the
+    // marked one was closed at a key-frame start that lies before the gap (REQ-23), not at the gap.
+    EXPECT_TRUE(h.logger.contains("segment discarded: forward PCR jump"));
+    const long k = marked_segment(h);
+    if (k >= 1) {
+        const std::vector<Bytes> before = h.segment(static_cast<std::uint64_t>(k - 1));
+        ASSERT_GE(before.size(), 3u);
+        // The last video packet of the segment, searched from its key frame on (PAT and PMT packets
+        // repeat byte for byte, so they cannot be located in the input).
+        auto last_video = std::find_if(before.rbegin(), before.rend(),
+                                       [](const Bytes& p) { return al::ts_pid(p.data()) == 256; });
+        std::size_t next = fed_index(h, *last_video, fed_index(h, before[2])) + 1;
+        while (next < h.fed.size() && al::ts_pid(h.fed[next].data()) != 256) ++next;
+        ASSERT_LT(next, boundary) << "the segment before the marked one ends at the gap";
+        EXPECT_TRUE(al::ts_pusi(h.fed[next].data()) && al::ts_random_access(h.fed[next].data()))
+            << "the next video packet after seg-" << k - 1 << " is not a key-frame start";
+    }
     for (const std::string& name : h.store.files(1)) {
         if (name.rfind("seg-", 0) != 0) continue;
         SCOPED_TRACE(name);
