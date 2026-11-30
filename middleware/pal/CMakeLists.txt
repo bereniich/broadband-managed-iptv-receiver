@@ -1,3 +1,8 @@
+# WP-PAL: PAL-CA — the CA SDK of IF-INT-04 (ICaSystem, specification 1.7). A separate library that
+# depends only on the IF-INT-04 headers: it reaches the descrambler through the DTV SDK, not the HAL.
+add_library(pal_ca STATIC ca/pal_ca.cpp)
+target_link_libraries(pal_ca PUBLIC pal_api)
+
 # WP-PAL: PAL — DTV SDK (ITuner, IDemux) and platform services of IF-INT-04 over the HAL and Mongoose.
 add_library(pal STATIC
     pal_clock.cpp          # PAL-CLK (IClock)
@@ -11,9 +16,10 @@ add_library(pal STATIC
     pal_ui_server.cpp      # PAL-WS (IUiChannel, IF-INT-01 – IF-INT-03 serving)
 )
 target_include_directories(pal PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(pal PUBLIC pal_api hal mongoose Threads::Threads)
+target_link_libraries(pal PUBLIC pal_api pal_ca hal mongoose Threads::Threads)
 
 add_executable(pal_tests
+    tests/ca_test.cpp             # TST-227 (PAL-CA)
     tests/clock_logger_test.cpp   # TST-225, TST-226 (event loop)
     tests/hls_store_test.cpp      # TST-224
     tests/http_client_test.cpp    # TST-222

@@ -20,6 +20,7 @@ LinuxPlatform::LinuxPlatform(const PlatformConfig& config, std::unique_ptr<Logge
       http_(loop_, logger_.get()),
       ui_(loop_, logger_.get(), config.webui_dir, config.hls_dir),
       demux_(logger_.get()),
+      ca_(demux_, logger_.get()),
       tuner_(demux_, logger_.get()) {}
 
 LinuxPlatform::~LinuxPlatform() { stop(); }
