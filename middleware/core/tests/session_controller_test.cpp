@@ -72,10 +72,10 @@ TEST(Tst131, PlayReplacesSession) {
 
     const std::uint64_t n = h.ses.play("svc-2", {});
     EXPECT_EQ(n, 2u);
-    // RELEASE of session 1 (rule 4): filters closed, clear_keys, untune, close_session, POST /stop.
+    // RELEASE of session 1 (rule 4): filters closed, stop_descrambling, untune, close_session, POST /stop.
     const std::vector<std::string> e = h.calls.entries();
     const std::vector<std::string> expected = {"close_filter 1", "close_filter 2", "close_filter 3", "close_filter 4",
-                                               "close_filter 5", "close_filter 6", "clear_keys", "untune",
+                                               "close_filter 5", "close_filter 6", "stop_descrambling", "untune",
                                                "close_session 1", "POST " + kHe + "/stop"};
     ASSERT_GE(e.size(), expected.size());
     EXPECT_EQ(std::vector<std::string>(e.begin(), e.begin() + static_cast<std::ptrdiff_t>(expected.size())), expected);
@@ -102,7 +102,7 @@ TEST(Tst131, StopReleases) {
     h.calls.clear();
     h.ses.stop();   // T-02
     EXPECT_EQ(h.states.back().state, al::State::Stopped);
-    EXPECT_NE(index_of(h.calls.entries(), "clear_keys"), h.calls.entries().size());
+    EXPECT_NE(index_of(h.calls.entries(), "stop_descrambling"), h.calls.entries().size());
     EXPECT_NE(index_of(h.calls.entries(), "POST " + kHe + "/stop"), h.calls.entries().size());
     const std::size_t events = h.states.size();
     h.ses.stop();   // nothing left in stopped
@@ -391,14 +391,14 @@ TEST(Tst138, StreamDeadline) {   // (b), T-21, ER-25: PAT and PMT, but no video 
     }
     ASSERT_EQ(psi_only.size(), 2u);
     h.feed(psi_only);
-    EXPECT_NE(h.calls.find("set_key 256"), fakes::CallLog::npos);   // key set at T-12 (REQ-49)
+    EXPECT_NE(h.calls.find("start_descrambling 256"), fakes::CallLog::npos);   // key set at T-12 (REQ-49)
     h.advance(2999);
     EXPECT_EQ(h.state_names(1), (std::vector<std::string>{"starting", "waiting_stream"}));
     h.advance(1);   // 3 000 ms after Locked
     EXPECT_EQ(h.state_names(1), (std::vector<std::string>{"starting", "waiting_stream", "error"}));
     EXPECT_EQ(error_code(h, 1), "INVALID_STREAM");
     EXPECT_TRUE(h.dsc.has_key("svc-3"));   // the stored key is kept
-    EXPECT_NE(h.calls.find("clear_keys"), fakes::CallLog::npos);
+    EXPECT_NE(h.calls.find("stop_descrambling"), fakes::CallLog::npos);
 }
 
 TEST(Tst127, WriteFailureAtSessionLevel) {   // T-30, ER-26
@@ -409,11 +409,11 @@ TEST(Tst127, WriteFailureAtSessionLevel) {   // T-30, ER-26
     h.feed(h.gen.frames(26));
     EXPECT_EQ(h.state_names(1), (std::vector<std::string>{"starting", "waiting_stream", "playing", "error"}));
     EXPECT_EQ(error_code(h, 1), "RECEIVER_ERROR");
-    // RELEASE: filters closed, clear_keys, untune, close_session, POST /stop.
+    // RELEASE: filters closed, stop_descrambling, untune, close_session, POST /stop.
     const std::vector<std::string> e = h.calls.entries();
     const std::size_t failed = index_of(e, "write_file 1 seg-1.ts");
     ASSERT_LT(failed, e.size());
-    const std::size_t clear = index_of(e, "clear_keys", failed);
+    const std::size_t clear = index_of(e, "stop_descrambling", failed);
     const std::size_t untune = index_of(e, "untune", clear);
     const std::size_t closed = index_of(e, "close_session 1", untune);
     EXPECT_LT(clear, untune);
@@ -438,6 +438,48 @@ TEST(Tst134, PmtAndTsFiltersCannotBeOpened) {   // (e), (f) T-34 at T-11 and T-1
         EXPECT_TRUE(h.demux.open_filters().empty());
         EXPECT_EQ(h.http.count("POST", kHe + "/stop"), 1u);
     }
+}
+
+TEST(Tst134, CaSdkRefusesTheDescrambling) {   // (g) T-34, ER-26 (specification 1.7, #63)
+    Harness h;
+    ASSERT_TRUE(h.dsc.store("svc-3", "3A7F1C9E5B2D8046A1E3C5079B4D6F28"));   // K3 (Section 5.2.2)
+    h.ca.refuse(true);
+    h.ses.play("svc-3", {});
+    h.settle();   // T-03, /start answered 200
+    ASSERT_TRUE(h.tuner.emit(pal::TunerStatus::Locked));
+    h.settle();
+    if (!h.feed_content("svc-3.enc.ts", 0.5)) return;
+    EXPECT_EQ(h.state_names(1), (std::vector<std::string>{"starting", "waiting_stream", "error"}));
+    EXPECT_EQ(error_code(h, 1), "RECEIVER_ERROR");
+    // start_descrambling was refused at T-12, so no TS filter was started; RELEASE with POST /stop.
+    const std::vector<std::string> e = h.calls.entries();
+    const std::size_t refused = index_of(e, "start_descrambling 256,257 -> false");
+    ASSERT_LT(refused, e.size());
+    for (std::size_t i = refused; i < e.size(); ++i) EXPECT_EQ(e[i].find("open_filter ts"), std::string::npos) << e[i];
+    EXPECT_LT(index_of(e, "stop_descrambling", refused), e.size());
+    EXPECT_TRUE(h.demux.open_filters().empty());
+    EXPECT_FALSE(h.demux.has_key(256));
+    EXPECT_EQ(h.http.count("POST", kHe + "/stop"), 1u);
+    EXPECT_TRUE(h.dsc.has_key("svc-3"));   // the stored key is kept (T-34 discards nothing)
+}
+
+// REQ-49 with rule R6 (specification 1.7): the AL never uses the key slot of IDemux itself; the key of
+// T-12 goes through the CA SDK. A protected session with a key and its RELEASE leave no "demux set_key"
+// / "demux clear_keys" in the call log.
+TEST(Tst140, KeysOnlyThroughTheCaSdk) {
+    Harness h;
+    ASSERT_TRUE(h.dsc.store("svc-3", "3A7F1C9E5B2D8046A1E3C5079B4D6F28"));   // K3
+    h.ses.play("svc-3", {});
+    h.settle();
+    ASSERT_TRUE(h.tuner.emit(pal::TunerStatus::Locked));
+    h.settle();
+    if (!h.feed_content("svc-3.enc.ts", 1.5)) return;
+    h.ses.stop();
+    h.settle();
+    EXPECT_NE(h.calls.find("start_descrambling 256,257"), fakes::CallLog::npos);
+    EXPECT_NE(h.calls.find("stop_descrambling"), fakes::CallLog::npos);
+    EXPECT_EQ(h.calls.find("demux set_key"), fakes::CallLog::npos);
+    EXPECT_EQ(h.calls.find("demux clear_keys"), fakes::CallLog::npos);
 }
 
 // ---------------------------------------------------------------- step 9b: no signal, keepalive

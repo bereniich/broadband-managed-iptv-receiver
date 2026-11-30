@@ -43,7 +43,7 @@ public:
         std::function<void(const std::uint8_t* packet, bool scrambled)> on_packet;
     };
 
-    KeyManager(pal::IDemux& demux, pal::ILogger& logger, TaskQueue& queue);
+    KeyManager(pal::IDemux& demux, pal::ICaSystem& ca, pal::ILogger& logger, TaskQueue& queue);
     ~KeyManager();
 
     KeyManager(const KeyManager&) = delete;
@@ -59,15 +59,16 @@ public:
     KeyStore& key_store() { return keys_; }         // test hook of TST-115
 
     // ---- data path of one stream attempt
-    // S8 / T-12: IDemux::set_key for the video and audio PIDs if a key is stored for `service_id`,
-    // then open and start the TS filters on PID 0, the PMT PID, the video PID and the audio PID if
-    // present. A previous attempt is closed first. False if a filter cannot be opened or started
-    // (logged; nothing is left open and the descrambler keys are cleared).
+    // S8 / T-12: ICaSystem::start_descrambling for the video and audio PIDs if a key is stored for
+    // `service_id` (REQ-49, rule R6), then open and start the TS filters on PID 0, the PMT PID, the video
+    // PID and the audio PID if present. A previous attempt is closed first. False if the CA SDK refuses
+    // the descrambling or a filter cannot be opened or started (EV-FILTER-FAIL, T-34; logged; nothing is
+    // left open and the descrambling is stopped).
     bool start(std::uint64_t session, std::uint64_t generation, const std::string& service_id,
                const StreamDescription& stream, Events events);
 
-    // RELEASE: closes the TS filters of the attempt and clears the descrambler keys; queued packets
-    // of the attempt are discarded.
+    // RELEASE: closes the TS filters of the attempt and stops the descrambling (ICaSystem); queued
+    // packets of the attempt are discarded.
     void close();
 
     bool key_set() const { return key_set_; }
@@ -82,7 +83,8 @@ private:
     bool current(std::uint64_t generation) const { return active_ && generation == generation_; }
     void log(pal::LogLevel level, const std::string& message);
 
-    pal::IDemux& demux_;
+    pal::IDemux& demux_;   // TS filters only; keys go through ca_ (rule R6)
+    pal::ICaSystem& ca_;
     pal::ILogger& logger_;
     TaskQueue& queue_;
     KeyStore keys_;

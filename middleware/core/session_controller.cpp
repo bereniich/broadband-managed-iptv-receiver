@@ -376,7 +376,7 @@ void SessionController::on_pmt(std::uint64_t g, const StreamDescription& stream)
     };
     // REQ-49: the stored key is set before the TS filters are started (inside KeyManager::start).
     if (!keys_.start(s_->number, g, s_->service_id, stream, dsc)) {
-        fail(kReceiverError, "the TS filters cannot be opened");   // T-34
+        fail(kReceiverError, "the TS filters cannot be opened or the descrambling cannot be started");   // T-34
     }
 }
 
@@ -449,7 +449,7 @@ void SessionController::on_key_bad(std::uint64_t g) {
 }
 
 void SessionController::reject_key() {
-    // T-17 (REQ-53): the key of the service is discarded; RELEASE includes clear_keys, the held output
+    // T-17 (REQ-53): the key of the service is discarded; RELEASE includes stop_descrambling, the held output
     // is discarded and POST /stop is sent.
     s_->key_result = KeyResult::Rejected;
     keys_.discard(s_->service_id);
@@ -523,7 +523,7 @@ bool SessionController::release(HeadendClient::Done on_stopped) {
     info_token_.reset();
     start_token_.reset();
     keepalive_token_.reset();
-    // 2. Demux filters, then the descrambler keys (KeyManager::close ends with clear_keys).
+    // 2. Demux filters, then the descrambler keys (KeyManager::close ends with ICaSystem::stop_descrambling).
     psi_.close();
     keys_.close();
     // 3. Tuner. 4. AL-OUT (held data discarded, close_session).

@@ -51,6 +51,10 @@ public:
     // open_filter returns 0 from its k-th call after this call on (1 = the next one); 0 = never.
     void fail_open_filters_from(std::size_t k) { fail_open_from_ = k == 0 ? 0 : opens_ + k; }
     bool has_key(std::uint16_t pid) const { return keys_.count(pid) != 0; }
+    // The key slot as the fake CA SDK loads it (FakeCa, fake_ca.hpp): like set_key / clear_keys, but
+    // without a call-log entry, so that the log shows the calls of the AL on ICaSystem only.
+    void load_key(const std::uint16_t* pids, std::size_t pid_count, const std::uint8_t key[16]);
+    void unload_keys();
 
 private:
     struct Filter {
