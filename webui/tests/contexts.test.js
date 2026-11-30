@@ -55,8 +55,10 @@ const TABLE = {
   [Context.PLAYBACK]: [
     [['UP'], Context.PLAYBACK, (fx) => assert.equal(fx.state.zapTarget, 'svc-3')],
     [['DOWN'], Context.PLAYBACK, (fx) => assert.equal(fx.state.zapTarget, 'svc-1')],
-    [['LEFT'], Context.PLAYBACK, (fx) => assert.equal(fx.state.seekTarget, position() - 30)],
-    [['RIGHT'], Context.PLAYBACK, (fx) => assert.equal(fx.state.seekTarget, position() + 30)],
+    // Seek base (REQ-39, Section 4.4.2): no `starting` was received, so the distance of the play sent
+    // at T0 with the start T0 − 600 is the base: 600 s; `←` adds 30, `→` takes 30 off.
+    [['LEFT'], Context.PLAYBACK, (fx) => assert.equal(fx.state.seekDistance, 600 + 30)],
+    [['RIGHT'], Context.PLAYBACK, (fx) => assert.equal(fx.state.seekDistance, 600 - 30)],
     [['B'], Context.PLAYBACK, (fx) => assert.deepEqual(lastPlay(fx), { service_id: 'svc-2', start: 'live' })],
     [DIGITS, Context.NUMBER_ENTRY, (fx, key) => assert.equal(fx.state.numberBuffer, key)],
     [['ENTER', 'L'], Context.SERVICE_LIST, (fx) => assert.equal(fx.state.listIndex, 1)],

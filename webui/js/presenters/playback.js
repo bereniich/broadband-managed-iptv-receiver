@@ -1,7 +1,7 @@
 // APP-PRS playback presenter: keys of the context PLAYBACK (Section 4.4.3): zap with a 300 ms
 // debounce (REQ-06, REQ-07), seek with a 500 ms accumulation (REQ-39), return to live (REQ-40),
 // info dialog (REQ-28), volume and mute (REQ-29 – REQ-31).
-import { Context, Text, mode, nowSeconds, playbackPosition } from '../model.js';
+import { Context, Text, mode, nowSeconds, seekBase } from '../model.js';
 
 export const ZAP_MS = 300;
 export const SEEK_MS = 500;
@@ -22,7 +22,7 @@ export function createPlaybackPresenter(app) {
   function cancelSeek() {
     if (seekTimer !== null) clock.clearTimeout(seekTimer);
     seekTimer = null;
-    model.update({ seekTarget: null });
+    model.update({ seekDistance: null });
   }
 
   // Zap, number commit, a new play and key_required cancel the pending zap and seek.
@@ -56,20 +56,21 @@ export function createPlaybackPresenter(app) {
   }
 
   // ------------------------------------------------------------ seek
+  // REQ-39: a series changes the distance from live in whole seconds (`←` adds, `→` takes off), so
+  // that the start-up time of a session does not accumulate; the displayed position stays that of REQ-43.
   function seek(delta) {
     if (model.state.currentServiceId === null) return;
-    const { seekTarget } = model.state;
-    const base = seekTarget ?? playbackPosition(model.state, clock.now());
-    model.update({ seekTarget: base + delta });
+    const { seekDistance } = model.state;
+    model.update({ seekDistance: (seekDistance ?? seekBase(model.state)) + delta });
     if (seekTimer !== null) clock.clearTimeout(seekTimer);
     seekTimer = clock.setTimeout(onSeekTimer, SEEK_MS);
   }
 
   function onSeekTimer() {
     seekTimer = null;
-    const target = model.state.seekTarget;
-    model.update({ seekTarget: null });
-    const startPoint = target >= nowSeconds(clock.now()) ? 'live' : target;
+    const distance = model.state.seekDistance;
+    model.update({ seekDistance: null });
+    const startPoint = distance <= 0 ? 'live' : nowSeconds(clock.now()) - distance;
     app.session.play(model.state.currentServiceId, startPoint);
   }
 
@@ -95,9 +96,9 @@ export function createPlaybackPresenter(app) {
     switch (key) {
       case 'UP': zap(+1); break;
       case 'DOWN': zap(-1); break;
-      case 'LEFT': seek(-SEEK_STEP_S); break;
+      case 'LEFT': seek(+SEEK_STEP_S); break;
       case 'RIGHT':
-        if (mode(model.state) === 'ARCHIVE' || model.state.seekTarget !== null) seek(+SEEK_STEP_S);
+        if (mode(model.state) === 'ARCHIVE' || model.state.seekDistance !== null) seek(-SEEK_STEP_S);
         break;
       case 'B':
         if (mode(model.state) === 'ARCHIVE') app.session.play(model.state.currentServiceId, 'live');
