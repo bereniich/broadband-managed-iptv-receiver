@@ -30,6 +30,9 @@ export function createSessionPresenter(app) {
   let epgStarted = false;
   // Set when get_status reported `idle`: service number 1 is started once the list is known.
   let startFirstService = false;
+  // session_state starting events of the current session; from the second on they are restarts
+  // after set_key (T-24, T-33), which set startingAt (Section 4.4.4).
+  let startings = 0;
 
   function start() {
     mwc.onConnection(onConnection);
@@ -81,7 +84,8 @@ export function createSessionPresenter(app) {
       return;
     }
     const session = sessionFromData(data);
-    model.update({ session, currentServiceId: session.serviceId, lastPlayId: null });
+    model.update({ session, currentServiceId: session.serviceId, lastPlayId: null, playAt: null });
+    startings = 1;                     // its first starting is over; a later one is a restart
     // Seek base of an adopted session (REQ-39): playing_since, or now() when it has not played yet.
     if (model.state.startingAt === null) {
       model.update({ startingAt: session.playingSince !== null ? session.playingSince * 1000 : clock.now() });
@@ -103,12 +107,14 @@ export function createSessionPresenter(app) {
     app.playback.cancelTimers();
     stopPositionTimer();               // the new play ends the session of the position indicator
     const call = mwc.call('play', { service_id: serviceId, start: startPoint });
+    startings = 0;
     model.update({
       lastPlayId: call.id,
       currentServiceId: serviceId,
       seekDistance: null,
       startingAt: null,
       playDistance: startPoint === 'live' ? 0 : nowSeconds(clock.now()) - startPoint,
+      playAt: nowSeconds(clock.now()),
       zapTarget: null,
       keyDialogCancelled: false,
       session: null,
@@ -147,8 +153,10 @@ export function createSessionPresenter(app) {
     const current = model.state.session;
     if (current === null || data.session !== current.number) return;   // REQ-26
     const session = sessionFromData(data);
-    // Every starting of the current session (T-01, and the restarts T-24, T-33) is the seek base of REQ-39.
-    model.update(session.state === 'starting' ? { session, startingAt: clock.now() } : { session });
+    // The first starting of the session leaves startingAt unchanged; the second and every later one is a
+    // restart after set_key (T-24, T-33) and becomes the seek base of REQ-39.
+    const restart = session.state === 'starting' && ++startings >= 2;
+    model.update(restart ? { session, startingAt: clock.now() } : { session });
     react(session);
   }
 

@@ -34,8 +34,9 @@ export function createInitialState() {
     context: Context.PLAYBACK,
     zapTarget: null,
     seekDistance: null,         // distance from live in whole seconds of a seek series (REQ-39)
-    startingAt: null,           // now() at the last session_state starting of the current session
+    startingAt: null,           // now() at a restart (second and later starting) or at an adoption
     playDistance: null,         // distance of the last play sent: 0 for "live", otherwise floor(now) − start
+    playAt: null,               // floor(now) at which the last play was sent; null after an adoption
     numberBuffer: '',
     listIndex: 0,
     epgService: null,
@@ -108,16 +109,17 @@ export function distanceFromLive(state, nowMs) {
   return nowSeconds(nowMs) - playbackPosition(state, nowMs);
 }
 
-// Seek base (REQ-39, Section 4.4.2): the distance from live, in whole seconds, from which the first
-// `←` / `→` of a series starts. From the last `starting` of the session: 0 for a live session,
-// otherwise floor(startingAt − start) with the effective start point of session_state.start (REQ-41);
-// before that `starting` has arrived, the distance of the play just sent.
+// Seek base (REQ-39, Section 4.4.2 of specification 1.7): the distance from live, in whole seconds,
+// from which the first `←` / `→` of a series starts. 0 for a live session; for an archive session
+// floor(startingAt − start) after a restart by set_key or an adoption, otherwise playAt − start, with
+// the effective start point of session_state.start (REQ-41). Before the session number of a play is
+// known, the distance of that play.
 export function seekBase(state) {
   const s = state.session;
-  if (s !== null && state.startingAt !== null) {
-    return Number.isInteger(s.start) ? nowSeconds(state.startingAt) - s.start : 0;
-  }
-  return state.playDistance ?? 0;   // set by every play; a service is current only after a play or an adoption
+  if (s === null) return state.playDistance ?? 0;   // a service is current only after a play or an adoption
+  if (!Number.isInteger(s.start)) return 0;
+  if (state.startingAt !== null) return nowSeconds(state.startingAt) - s.start;
+  return state.playAt - s.start;
 }
 
 // Protection line of the info dialog (REQ-27), or null when there is none.

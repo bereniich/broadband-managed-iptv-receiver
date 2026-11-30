@@ -1,4 +1,4 @@
-// TST-413 (REQ-39, REQ-40; cases 1 – 9 of specification 1.6) and TST-415 (REQ-46 – REQ-48). Expected
+// TST-413 (REQ-39, REQ-40; cases 1 – 10 of specification 1.7) and TST-415 (REQ-46 – REQ-48). Expected
 // values from Sections 2.3.8, 2.3.9, 4.4.2 (seek base), 4.4.3, 4.4.4, 4.4.5 and the keys of Section 5.2.2.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -69,7 +69,7 @@ test('TST-413 seek steps accumulate into one play; forward to live; B only in AR
   assert.equal(plays(fx).length, n);
 });
 
-test('TST-413 step 7: the base of a session restarted by set_key is its last starting', async () => {
+test('TST-413 step 7: the base of a session restarted by set_key is the starting of the restart', async () => {
   const t = T0;
   const T = t - 600;
   const fx = createFixture({ nowS: t });
@@ -104,7 +104,7 @@ test('TST-413 step 8: before its starting, the base is the distance of the play 
   assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 330 }]);
 });
 
-test('TST-413 step 9: the base uses the clamped start point of session_state.start (REQ-41)', async () => {
+test('TST-413 step 9: the base of the own play uses the clamped start point of session_state.start (REQ-41)', async () => {
   const t = T0;
   const fx = createFixture({ nowS: t });
   await fx.start();
@@ -116,6 +116,22 @@ test('TST-413 step 9: the base uses the clamped start point of session_state.sta
   fx.press('RIGHT');                                             // ARCHIVE: base 7195, −30
   await fx.advance(500);
   assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 7165 }]);
+});
+
+test('TST-413 step 10: the base of the own play is playAt − start, not the arrival time of starting', async () => {
+  const t = T0;
+  const fx = createFixture({ nowS: t });
+  await fx.start();
+  await fx.answerPlay(1, { playing: true });
+  await fx.advance(900);
+  fx.app.session.play('svc-1', t - 60);                          // play at t + 0.9: playAt = t, distance 60
+  await fx.answerPlay(2);
+  await fx.advance(200);
+  await fx.emit('session_state', sessionState(2, 'svc-1', 'starting', { start: t - 60 }));   // at t + 1.1
+  const n = plays(fx).length;
+  fx.press('RIGHT', 'RIGHT');                                    // base 60 (not floor(61.1)), −30, −30
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: 'live' }]);
 });
 
 test('TST-413 seek base of an adopted session (Section 4.4.4): playing_since, or now() before playing', async () => {
@@ -131,6 +147,24 @@ test('TST-413 seek base of an adopted session (Section 4.4.4): playing_since, or
   assert.equal(fx.state.seekDistance, 630);
   await fx.advance(500);
   assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-2', start: t - 630 }]);
+});
+
+test('TST-413 seek base of an adopted session restarted by set_key (Section 4.4.4)', async () => {
+  const t = T0;
+  const fx = createFixture({ nowS: t });
+  await fx.start({
+    status: sessionState(5, 'svc-3', 'key_required', { reason: 'no_key', start: t - 600, protected: true }),
+  });
+  await fx.advance(30_000);
+  fx.press(...K3, 'ENTER');                                      // restart by set_key (T-24)
+  await fx.respond('set_key', {});
+  await fx.emit('session_state', sessionState(5, 'svc-3', 'starting', { start: t - 600 }));   // at t + 30
+  assert.equal(fx.state.startingAt, (t + 30) * 1000);            // the first starting after the adoption is a restart
+  const n = plays(fx).length;
+  await fx.advance(10_000);
+  fx.press('LEFT');                                              // at t + 40: base floor(t + 30 − (t − 600)) = 630, +30
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-3', start: t - 620 }]);   // floor(t + 40.5) − 660
 });
 
 test('TST-415 key dialog: automatic opening, hexadecimal input, ENTER only with 32, rejected key, ESC, K', async () => {
