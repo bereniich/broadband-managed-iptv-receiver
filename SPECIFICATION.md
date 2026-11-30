@@ -2191,7 +2191,7 @@ Keys not listed for a context are ignored (REQ-60). The key dialog shows `keyBuf
 
 **Connection loss (REQ-57).** When the WebSocket closes, `connected = false`, all pending calls are rejected and APP-MWC reconnects every 2 s. After reconnecting, the APP sends `get_status` and `get_services` and adopts the returned session.
 
-**Adopting a session** (after a reconnect, and after a rejected `play`). If `get_status` returns `idle`, the APP starts service number 1 as in REQ-03. Otherwise the returned data become `session`, `currentServiceId` is its `service_id` and `lastPlayId` is cleared; then:
+**Adopting a session** (after a reconnect, and after a rejected `play`). If `get_status` returns `idle`, the APP starts service number 1 as in REQ-03. Otherwise the returned data become `session`, `currentServiceId` is its `service_id` and `lastPlayId` is cleared. If `startingAt` is `null`, it becomes `playing_since` of the returned data, or `now()` if that is `null`. Then:
 
 - if a player of this session exists (`playerSession = session.number`), it is kept;
 - otherwise, if the session has already been playing (`playing_since ≠ null`, state `playing` or `no_signal`), the APP sends `play` for the same service from the current playback position: `"live"` for a live session, otherwise `start_time + (now − playing_since)`. A player created in the middle of a session would begin with the oldest listed segment, not at the position of the viewer (REQ-25), so the session is requested again from that position;
