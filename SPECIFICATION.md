@@ -3814,9 +3814,9 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
 | Unit | 101 | 75 | 0 | 26 | 0 |
-| Integration | 23 | 7 | 0 | 16 | 0 |
+| Integration | 23 | 8 | 1 | 14 | 0 |
 | Acceptance | 46 | 3 | 0 | 43 | 0 |
-| **Total** | 170 | 85 | 0 | 85 | 0 |
+| **Total** | 170 | 86 | 1 | 83 | 0 |
 
 Requirements verified: 4 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
 
@@ -3950,8 +3950,8 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-533** | Integration | not executed | — | — | — | — |
 | **TST-534** | Integration | not executed | — | — | — | — |
 | **TST-541** | Integration | passed | 2026-11-26 | 6d211daa | 1: page loaded from the mock, `get_services` sent (mock log id=2); 2: `playing` of session 1, `frame /hls/1/index.m3u8` 311 ms after the first `wait`, first `frag 0`, picture of "Demo One" visible; 3: `key_required` `no_key` of session 2 → dialog "Enter the decryption key" 0/32, then `playing` of session 3 → new player, `frame /hls/3/index.m3u8` (Chromium 158 snap, Ubuntu 26.04) | `tests/evidence/TST-541/2026-11-26_6d211daa_log.txt`, `…_photo1_playing_session1.png`, `…_photo2_key_dialog_session2.png`, `…_photo3_new_player_session3.png` |
-| **TST-542** | Integration | not executed | — | — | — | — |
-| **TST-543** | Integration | not executed | — | — | — | — |
+| **TST-542** | Integration | passed | 2026-11-30 | 85d98e20 | CFG-ALL with `scripts/start.sh --diag` on a development machine (Ubuntu 26.04, Wayland, Chromium snap 158; not E3). `T` = start of the previous event of `svc-1` = 18:40:00 (`T mod 600` = 0, "News at Nine"). 1: EPG `E`, `←`, `ENTER` at 18:49:32.475 → `play svc-1` with `start` = `T`, session 2 `playing` with `start_time` = `T`. 2: the first `frag` mark of the new player has sequence number 0 (`frame /hls/2/index.m3u8` 18:49:33.908, then `frag 0`); the first frame of `seg-0.ts` shows the time code `00:00` and "News at Nine"; the screenshot 1.6 s after the first picture shows `00:01` and the OSD `ARCHIVE 18:40:01`. First picture 1 433 ms after `ENTER`; `hls_check.py`: 20 segments, 0 errors | `tests/evidence/TST-542/2026-11-30_85d98e20_log.txt`, `…_photo1_first_frame_seg0_0000.png`, `…_photo2_screen_1.6s_after_first_picture.png` |
+| **TST-543** | Integration | failed | 2026-11-30 | 85d98e20 | Failed, issue #66: CFG-ALL with `scripts/start.sh --diag` on a development machine (Ubuntu 26.04, Wayland, Chromium snap 158; not E3), `svc-1` live started at 18:29:27 (`now mod 600` = 567), loop boundary at 18:30:00. Two `wait` … `resume` intervals after the boundary: 724 ms and **1 146 ms** (> 1 000 ms; `log_timing.py t_gap`: 3 of 4 within the limit, the first being the start of the player). After the boundary the time code continues at `00:00` (screenshot `00:03`, "News at Nine"; before it `09:55`, "Weather Today"). AL-OUT listed `seg-32.ts` (0.980 s), `#EXT-X-DISCONTINUITY` + `seg-33.ts`, `seg-34.ts`, `seg-35.ts` about 1 s apart; `seg-34.ts` was listed 0.86 s before the second stop, so the interruption comes from the player at the live edge (#66). `hls_check.py`: every segment probes and decodes, 1 discontinuity. NOTE (Smilja): the sound stopped for up to about 1 s at `09:59` → `00:00` and once more shortly after it | `tests/evidence/TST-543/2026-11-30_85d98e20_log.txt`, `…_photo1_before_boundary.png`, `…_photo2_after_boundary_0003.png` |
 | **TST-601** | Acceptance | not executed | — | — | — | — |
 | **TST-602** | Acceptance | not executed | — | — | — | — |
 | **TST-603** | Acceptance | not executed | — | — | — | — |

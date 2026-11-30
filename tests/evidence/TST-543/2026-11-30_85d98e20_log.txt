@@ -1,0 +1,102 @@
+TST-543, 2026-11-30_85d98e20, main 85d98e20, scripts/start.sh --diag (CFG-ALL), Ubuntu 26.04 / Wayland, Chromium snap 158 (not E3). svc-1 live started at 18:29:27 (now mod 600 = 567); loop boundary 18:30:00.
+
+--- logs/middleware.log (excerpt: play, session states, segments around the boundary)
+2026-11-30T18:29:27.408 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-11-30T18:29:27.409 INFO [AL-API] send event session_state session=1 state=starting reason=null start=live start_time=null
+2026-11-30T18:29:27.411 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=live start_time=1796059767
+2026-11-30T18:29:28.611 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796059767
+2026-11-30T18:29:56.612 INFO [AL-OUT] segment seg-28.ts duration=1.000 session=1 generation=1
+2026-11-30T18:29:57.610 INFO [AL-OUT] segment seg-29.ts duration=1.000 session=1 generation=1
+2026-11-30T18:29:58.609 INFO [AL-OUT] segment seg-30.ts duration=1.000 session=1 generation=1
+2026-11-30T18:29:59.611 INFO [AL-OUT] segment seg-31.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:00.613 INFO [AL-OUT] segment seg-32.ts duration=0.980 session=1 generation=1
+2026-11-30T18:30:01.610 INFO [AL-OUT] #EXT-X-DISCONTINUITY before seg-33.ts session=1 generation=1
+2026-11-30T18:30:01.610 INFO [AL-OUT] segment seg-33.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:02.612 INFO [AL-OUT] segment seg-34.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:03.611 INFO [AL-OUT] segment seg-35.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:04.609 INFO [AL-OUT] segment seg-36.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:05.611 INFO [AL-OUT] segment seg-37.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:06.609 INFO [AL-OUT] segment seg-38.ts duration=1.000 session=1 generation=1
+2026-11-30T18:30:07.611 INFO [AL-OUT] segment seg-39.ts duration=1.000 session=1 generation=1
+2026-11-30T18:31:06.946 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796059767
+
+--- logs/chromium.log (DIAG marks, Section 5.1.8: local time, epoch ms, mark)
+DIAG 18:29:28.631 1796059768631 wait
+DIAG 18:29:28.957 1796059768957 frame /hls/1/index.m3u8
+DIAG 18:29:28.959 1796059768959 frag 0
+DIAG 18:29:28.960 1796059768960 resume
+DIAG 18:29:30.028 1796059770028 frag 1
+DIAG 18:29:31.029 1796059771029 frag 2
+DIAG 18:29:32.029 1796059772029 frag 3
+DIAG 18:29:33.128 1796059773128 frag 4
+DIAG 18:29:34.129 1796059774129 frag 5
+DIAG 18:29:35.129 1796059775129 frag 6
+DIAG 18:29:35.636 1796059775636 wait
+DIAG 18:29:35.644 1796059775644 resume
+DIAG 18:29:35.929 1796059775929 frag 7
+DIAG 18:29:37.029 1796059777029 frag 8
+DIAG 18:29:38.028 1796059778028 frag 9
+DIAG 18:29:39.028 1796059779028 frag 10
+DIAG 18:29:40.128 1796059780128 frag 11
+DIAG 18:29:41.128 1796059781128 frag 12
+DIAG 18:29:42.128 1796059782128 frag 13
+DIAG 18:29:43.028 1796059783028 frag 14
+DIAG 18:29:44.028 1796059784028 frag 15
+DIAG 18:29:45.028 1796059785028 frag 16
+DIAG 18:29:46.028 1796059786028 frag 17
+DIAG 18:29:47.128 1796059787128 frag 18
+DIAG 18:29:48.128 1796059788128 frag 19
+DIAG 18:29:49.128 1796059789128 frag 20
+DIAG 18:29:50.028 1796059790028 frag 21
+DIAG 18:29:51.028 1796059791028 frag 22
+DIAG 18:29:52.029 1796059792029 frag 23
+DIAG 18:29:53.029 1796059793029 frag 24
+DIAG 18:29:54.128 1796059794128 frag 25
+DIAG 18:29:55.128 1796059795128 frag 26
+DIAG 18:29:56.128 1796059796128 frag 27
+DIAG 18:29:57.029 1796059797029 frag 28
+DIAG 18:29:58.029 1796059798029 frag 29
+DIAG 18:29:59.028 1796059799028 frag 30
+DIAG 18:30:00.028 1796059800028 frag 31
+DIAG 18:30:01.128 1796059801128 frag 32
+DIAG 18:30:01.897 1796059801897 wait
+DIAG 18:30:02.621 1796059802621 resume
+DIAG 18:30:02.621 1796059802621 frag 33
+DIAG 18:30:03.476 1796059803476 wait
+DIAG 18:30:04.622 1796059804622 resume
+DIAG 18:30:04.622 1796059804622 frag 34
+DIAG 18:30:06.029 1796059806029 frag 35
+DIAG 18:30:07.028 1796059807028 frag 36
+DIAG 18:30:08.028 1796059808028 frag 37
+DIAG 18:30:08.928 1796059808928 frag 38
+DIAG 18:30:09.928 1796059809928 frag 39
+DIAG 18:30:10.929 1796059810929 frag 40
+DIAG 18:30:11.928 1796059811928 frag 41
+
+--- tests/acceptance/log_timing.py t_gap --limit-ms 1000 --chromium-log logs/chromium.log
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_gap,1,2026-11-30T18:29:28.631,2026-11-30T18:29:28.960,329,1000,yes,wait
+t_gap,2,2026-11-30T18:29:35.636,2026-11-30T18:29:35.644,8,1000,yes,wait
+t_gap,3,2026-11-30T18:30:01.897,2026-11-30T18:30:02.621,724,1000,yes,wait
+t_gap,4,2026-11-30T18:30:03.476,2026-11-30T18:30:04.622,1146,1000,no,wait
+t_gap,limit check,,,1146,1000,3 of 4,required 4: FAIL
+(row 1 is the start of the first player, before its first picture)
+
+--- tests/tools/hls_check.py --session 1 --seconds 110 --hls-dir /tmp/m15-hls/1 --png-after-discontinuity (excerpt)
+1796059799042 seg-30.ts duration 1.000 size 338588 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796059800038 seg-31.ts duration 1.000 size 291964 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796059801031 seg-32.ts duration 0.980 size 352124 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796059802281 seg-33.ts duration 1.000 after #EXT-X-DISCONTINUITY size 274856 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame <out>/seg-33.png
+1796059803087 seg-34.ts duration 1.000 size 365848 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796059804078 seg-35.ts duration 1.000 size 307380 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796059805093 seg-36.ts duration 1.000 size 352688 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/1: 2186 samples, at most 8 segment files, playlist file seen
+FAIL: 196 playlist loads, 99 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 24 error(s)
+hls_check exit 1
+(the errors counted by hls_check are all 'playlist: HTTP status 0' after scripts/stop.sh at the end of the run)
+
+--- NOTE
+TST-543, 2026-11-30, main 85d98e2, run 18:29:27 - 18:31 (Smilja Krulj, NOTE):
+Sound: stopped for up to about one second at the loop boundary 09:59 -> 00:00, and once more shortly after it.
+Picture: not watched closely during the boundary (attention on the sound); the screenshot at 18:30:07 shows
+"Demo One", "News at Nine" and the time code 00:03.
