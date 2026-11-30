@@ -1,0 +1,73 @@
+[
+  {"expect": {"type": "event", "name": "mw_status", "data": {"reachable": true}}, "within_ms": 6000},
+
+  {"command": "get_services", "params": {}, "as": "services"},
+  {"expect": {"response_to": "services", "ok": true}},
+  {"command": "get_epg", "params": {"from": 1794992800, "to": 1795007200}, "as": "epg"},
+  {"expect": {"response_to": "epg", "ok": true}},
+  {"command": "get_status", "params": {}, "as": "status0"},
+  {"expect": {"response_to": "status0", "ok": true, "result": {"state": "idle"}}},
+
+  {"command": "play", "params": {"service_id": "svc-1", "start": "live"}, "as": "p1"},
+  {"expect": {"response_to": "p1", "ok": true}},
+  {"expect": {"name": "session_state", "data": {"session": "$p1", "state": "starting"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p1", "state": "waiting_stream"}}},
+  {"expect": {"name": "stream_info", "data": {"session": "$p1"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p1", "state": "playing", "protected": false}}, "within_ms": 8000},
+
+  {"command": "play", "params": {"service_id": "svc-2", "start": "live"}, "as": "p2"},
+  {"expect": {"name": "session_state", "data": {"session": "$p1", "state": "stopped"}}},
+  {"expect": {"response_to": "p2", "ok": true}},
+  {"expect": {"name": "session_state", "data": {"session": "$p2", "state": "starting"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p2", "state": "waiting_stream"}}},
+  {"expect": {"name": "stream_info", "data": {"session": "$p2"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p2", "state": "playing", "protected": false}}, "within_ms": 8000},
+
+  {"command": "play", "params": {"service_id": "svc-3", "start": "live"}, "as": "p3"},
+  {"expect": {"name": "session_state", "data": {"session": "$p2", "state": "stopped"}}},
+  {"expect": {"response_to": "p3", "ok": true}},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "starting"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "waiting_stream"}}},
+  {"expect": {"name": "stream_info", "data": {"session": "$p3"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "key_required", "reason": "no_key", "protected": true}}, "within_ms": 8000},
+
+  {"command": "set_key", "params": {"service_id": "svc-3", "key": "3A7F1C9E5B2D8046A1E3C5079B4D6F28"}, "as": "k3"},
+  {"expect_all": [
+    {"response_to": "k3", "ok": true},
+    {"name": "session_state", "data": {"session": "$p3", "state": "starting"}}
+  ]},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "waiting_stream"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "validating_key", "protected": true}}, "within_ms": 8000},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "playing", "protected": true}}, "within_ms": 8000},
+
+  {"command": "play", "params": {"service_id": "svc-4", "start": "live"}, "as": "p4"},
+  {"expect": {"name": "session_state", "data": {"session": "$p3", "state": "stopped"}}},
+  {"expect": {"response_to": "p4", "ok": true}},
+  {"expect": {"name": "session_state", "data": {"session": "$p4", "state": "starting"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p4", "state": "waiting_stream"}}},
+  {"expect": {"name": "stream_info", "data": {"session": "$p4"}}},
+  {"expect": {"name": "session_state", "data": {"session": "$p4", "state": "key_required", "reason": "no_key", "protected": true}}, "within_ms": 8000},
+
+  {"raw": "not json"},
+  {"raw": "{\"type\": \"command\", \"id\": 900, \"name\": \"fly\", \"params\": {}}"},
+  {"expect": {"type": "response", "id": 900, "ok": false, "error": {"code": "INVALID_COMMAND"}}},
+  {"raw": "{\"type\": \"command\", \"id\": 901, \"name\": \"play\", \"params\": {\"start\": \"live\"}}"},
+  {"expect": {"type": "response", "id": 901, "ok": false, "error": {"code": "INVALID_COMMAND"}}},
+  {"raw": "{\"type\": \"command\", \"id\": 902, \"name\": \"play\", \"params\": {\"service_id\": \"svc-1\", \"start\": -5.5}}"},
+  {"expect": {"type": "response", "id": 902, "ok": false, "error": {"code": "INVALID_COMMAND"}}},
+  {"binary_random": 1000},
+  {"command": "set_key", "params": {"service_id": "svc-4", "key": "3A7F1C9E5B2D8046A1E3C5079B4D6F2"}, "as": "kf1"},
+  {"expect": {"response_to": "kf1", "ok": false, "error": {"code": "INVALID_KEY_FORMAT"}}},
+  {"command": "play", "params": {"service_id": "svc-9", "start": "live"}, "as": "p9"},
+  {"expect": {"response_to": "p9", "ok": false, "error": {"code": "SERVICE_NOT_FOUND"}}},
+
+  {"command": "get_status", "params": {}, "as": "status1"},
+  {"expect": {"response_to": "status1", "ok": true, "result": {"session": "$p4", "state": "key_required"}}},
+  {"command": "stop", "params": {}, "as": "stop"},
+  {"expect_all": [
+    {"response_to": "stop", "ok": true},
+    {"name": "session_state", "data": {"session": "$p4", "state": "stopped"}}
+  ]},
+  {"command": "get_status", "params": {}, "as": "status2"},
+  {"expect": {"response_to": "status2", "ok": true, "result": {"session": "$p4", "state": "stopped"}}}
+]
