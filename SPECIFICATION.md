@@ -9,7 +9,7 @@
 | Team | Lazar Zubović (RA 13/2023), Smilja Krulj (RA 145/2023), Ivan Berenić (RA 59/2023) |
 | Implementation variant | Linux + Web |
 | Defense | 2026-12-03 |
-| Document version | 1.6 — **frozen** (2026-11-29): `←` / `→` step on the distance from live in whole seconds, from the last `starting` of the session, so that the start-up time does not accumulate (REQ-39, Sections 4.4.2 – 4.4.5, 4.6.7, TST-413, TST-614) (#18); TST-102 without a warning for the section that the PAT filter does not deliver (#23); segment cut after 1 s minus one PCR interval (REQ-23, Section 4.2.4, TST-121) (#26); D-13 and Section 2.2.1 name the head-end skip for `#EXT-X-DISCONTINUITY`. 1.5 (2026-11-29): the head-end sends PAT and PMT three times at the start of a session, so that the receiver, which opens its PMT and TS filters only after parsing PAT and PMT, does not miss the first key frame (Sections 3.3.1, 3.4, 4.6.9, 4.7.5, TST-314) (#36); at a forward PCR jump of more than 1 s (head-end skip) AL-OUT discards the segment being built instead of listing it (REQ-24, Sections 3.7, 4.2.4, 4.5.4, 4.7.5, TST-124) (#42); configuration keys `session_expiry_s` and `watchdog_period_s` of the head-end (Sections 4.7.1, 4.7.6) (#7). 1.4 (2026-11-28): new integration test TST-534 for the AL part of REQ-57 (#21); a demux filter that cannot be created or started: `EV-FILTER-FAIL`, T-34, `RECEIVER_ERROR`, ER-26, TST-134 (#24); AL-SVC loads the service info of every listed service after `GET /services`, so that a zap works while the OTT MW server is down (REQ-12, Sections 4.2.3, 4.2.4, TST-155), TST-620 steps 2 and 3 (#34); state diagram 4.3.3: the T-33 edge from `starting` names its guard. 1.3 (2026-11-28): scrambling bits `'01'` / `'11'` in REQ-50 (#10); `set_key` restarts an attempt only before a key is accepted and not for a clear stream (REQ-49, Section 3.6.2, T-25, T-33) (#22); `mw_status` to a new client once the reachability is known (#25); `session_state` `stopped` before the response to `stop` (#27). 1.2 (2026-11-27): resolution of the `spec` issues of the implementation phase — TST-301: the encrypted content files are checked only for what `ffprobe` can read (program, PIDs and stream types of the PMT) and for their size (#5); `INVALID_REQUEST` also on IF-EXT-03 (#6); TST-213 with the largest possible section of 4 098 bytes (#8); output file of `pal_dump` for a capture of a running stream (#9). 1.1 (2026-11-22): merge of two review rounds of version 1.0 — (a) Lazar: operator side in C++17 (team decision), TST-711 with unmasked WebSocket frames, PAT/PMT period 0.09 s, listening addresses `127.0.0.1`, playback position from the first picture, test corrections (TST-215, TST-607, TST-619, TST-625, TST-706), HLR-17 and the CDN; (b) Ivan: data path before the `/start` response, `stream_info` without `scrambled`, `playing_since` for the UI reconnect, segment bound 8 (the oldest segment is removed before a new one is written), keepalive loss = 3 failed keepalives, head-end expiry ≤ 16 s, archive pacing keeps the D-08 timeline, layering rule R1, Node.js test command, start commands of the processes, error body of IF-EXT-04; (c) at the merge: SRV-PKG moved to WP-APP (two D-04 implementations by different members), operator side built with the CMake project of `middleware/` into `build/bin/`, third-party sources in `third_party/`. 1.0 (2026-11-22): Sections 1 – 5 complete and confirmed by the team |
+| Document version | 1.7 — **frozen** (2026-11-30): separate CA SDK module PAL-CA with the interface `ICaSystem` (IF-INT-04, `ca_sdk.hpp`); the AL sets and removes descrambler keys only through it, and PAL-CA loads them into the key slot of the DTV SDK (Sections 2.2.3, 2.2.4, 3.9, 4.1, 4.3, 4.6, REQ-49, REQ-53, REQ-56, rule R6, TST-227); a refused `start_descrambling` is `EV-FILTER-FAIL` (T-34, ER-26, TST-134 (g)) (#63); the seek base of a session started by the APP's own `play` is `t_play − start`, and `floor(t_starting − start)` only after a restart by `set_key` or an adoption (REQ-39, Sections 4.4.2, 4.4.4, TST-413 cases 9 and 10) (#18); TST-527 step 2 sends `set_key` at `stream_info` (#65). 1.6 (2026-11-29): `←` / `→` step on the distance from live in whole seconds, from the last `starting` of the session, so that the start-up time does not accumulate (REQ-39, Sections 4.4.2 – 4.4.5, 4.6.7, TST-413, TST-614) (#18); TST-102 without a warning for the section that the PAT filter does not deliver (#23); segment cut after 1 s minus one PCR interval (REQ-23, Section 4.2.4, TST-121) (#26); D-13 and Section 2.2.1 name the head-end skip for `#EXT-X-DISCONTINUITY`. 1.5 (2026-11-29): the head-end sends PAT and PMT three times at the start of a session, so that the receiver, which opens its PMT and TS filters only after parsing PAT and PMT, does not miss the first key frame (Sections 3.3.1, 3.4, 4.6.9, 4.7.5, TST-314) (#36); at a forward PCR jump of more than 1 s (head-end skip) AL-OUT discards the segment being built instead of listing it (REQ-24, Sections 3.7, 4.2.4, 4.5.4, 4.7.5, TST-124) (#42); configuration keys `session_expiry_s` and `watchdog_period_s` of the head-end (Sections 4.7.1, 4.7.6) (#7). 1.4 (2026-11-28): new integration test TST-534 for the AL part of REQ-57 (#21); a demux filter that cannot be created or started: `EV-FILTER-FAIL`, T-34, `RECEIVER_ERROR`, ER-26, TST-134 (#24); AL-SVC loads the service info of every listed service after `GET /services`, so that a zap works while the OTT MW server is down (REQ-12, Sections 4.2.3, 4.2.4, TST-155), TST-620 steps 2 and 3 (#34); state diagram 4.3.3: the T-33 edge from `starting` names its guard. 1.3 (2026-11-28): scrambling bits `'01'` / `'11'` in REQ-50 (#10); `set_key` restarts an attempt only before a key is accepted and not for a clear stream (REQ-49, Section 3.6.2, T-25, T-33) (#22); `mw_status` to a new client once the reachability is known (#25); `session_state` `stopped` before the response to `stop` (#27). 1.2 (2026-11-27): resolution of the `spec` issues of the implementation phase — TST-301: the encrypted content files are checked only for what `ffprobe` can read (program, PIDs and stream types of the PMT) and for their size (#5); `INVALID_REQUEST` also on IF-EXT-03 (#6); TST-213 with the largest possible section of 4 098 bytes (#8); output file of `pal_dump` for a capture of a running stream (#9). 1.1 (2026-11-22): merge of two review rounds of version 1.0 — (a) Lazar: operator side in C++17 (team decision), TST-711 with unmasked WebSocket frames, PAT/PMT period 0.09 s, listening addresses `127.0.0.1`, playback position from the first picture, test corrections (TST-215, TST-607, TST-619, TST-625, TST-706), HLR-17 and the CDN; (b) Ivan: data path before the `/start` response, `stream_info` without `scrambled`, `playing_since` for the UI reconnect, segment bound 8 (the oldest segment is removed before a new one is written), keepalive loss = 3 failed keepalives, head-end expiry ≤ 16 s, archive pacing keeps the D-08 timeline, layering rule R1, Node.js test command, start commands of the processes, error body of IF-EXT-04; (c) at the merge: SRV-PKG moved to WP-APP (two D-04 implementations by different members), operator side built with the CMake project of `middleware/` into `build/bin/`, third-party sources in `third_party/`. 1.0 (2026-11-22): Sections 1 – 5 complete and confirmed by the team |
 | Status | Frozen. Changes only on `main`, with the agreement of the owners concerned (rule 2 of Section 2.2.7), each with a new document version; only Section 5.9 (test results) is updated without a version change |
 
 ### Document conventions
@@ -447,7 +447,7 @@ A high-level requirement is considered fulfilled when all detailed requirements 
 | HLR-13 | RTP reception, TS packet synchronization, PID selection, protection detection, decryption and key validation shall be implemented in the team's own code in the receiver; the playback library shall receive only already decrypted HLS segments of a single-program transport stream. | [GUIDELINES]; Section 1.7.1; D-13 | I |
 | HLR-14 | The system shall include the operator (production) side built by the team: a packaging tool that encrypts content, a streaming head-end and an OTT MW REST server. | [TASK]; Section 1.7.1 | I, D |
 | HLR-15 | The head-end shall deliver any configured service, live or from any moment of the archive window, as a unicast MPEG-TS over RTP stream, started and stopped on the receiver's request. | [TASK]; D-01, D-05, D-06, D-08 | T |
-| HLR-16 | Protected content shall leave the operator side only in encrypted form; the decryption key shall never be sent to or from the operator side; inside the receiver it travels only from the Web application to the DTV middleware (IF-INT-01) and from the AL to the DTV SDK (IF-INT-04). | D-03, D-04 | I, A |
+| HLR-16 | Protected content shall leave the operator side only in encrypted form; the decryption key shall never be sent to or from the operator side; inside the receiver it travels only from the Web application to the DTV middleware (IF-INT-01) and from the AL through the CA SDK to the descrambler of the DTV SDK (IF-INT-04). | D-03, D-04 | I, A |
 | HLR-17 | The receiver shall communicate with the outside world only through the external interfaces IF-EXT-01 … IF-EXT-06 and, for the Web application, the download of the player library from the CDN (HLR-21); it shall not store content, keys or archive data persistently. The only content written to disk are the temporary HLS files of the current session (D-13): at most 8 segment files at a time (including the one being written), deleted when the session ends and at start-up. | Section 1.7.3; D-01, D-03, D-13 | I, T |
 
 #### 2.1.3 Requirements derived from technical constraints
@@ -582,7 +582,7 @@ flowchart LR
     SES ==>|"C9 · events (playing, key required, …) → UI"| FAC
 ```
 
-The arrows between the AL and the PAL are calls and callbacks through the DTV SDK and platform interfaces of IF-INT-04 (named on the arrows). The HAL is reached by the AL only through the DTV SDK. The browser's composition of HTML OSD layers above the `<video>` element corresponds to the GPU composition and layering block of Lecture 2.
+The arrows between the AL and the PAL are calls and callbacks through the DTV SDK and platform interfaces of IF-INT-04 (named on the arrows). The HAL is reached by the AL only through the DTV SDK. Descrambler keys go from the AL only to the CA SDK, which loads them into the descrambler through the DTV SDK (Lecture 5: conditional access has an SDK of its own). The browser's composition of HTML OSD layers above the `<video>` element corresponds to the GPU composition and layering block of Lecture 2.
 
 #### 2.2.3 Software layering
 
@@ -599,7 +599,8 @@ The receiver follows the host-software layering of Lecture 5. Each layer answers
 | Middleware / AL — DTV middleware | DTV middleware library `dtvcore` (AL-xx modules, Section 2.2.4) and the middleware process entry point | Built | **WP-AL** |
 | Middleware / AL — media player | hls.js in the browser, integrated by the application | Reused | (WP-APP integrates) |
 | Middleware / AL — application runtime | Chromium in kiosk mode | Reused | — |
-| Platform / PAL — DTV SDK | `ITuner` and `IDemux` (IF-INT-04): tuning, filters, descrambler keys over the HAL | Built | **WP-PAL** |
+| Platform / PAL — DTV SDK | `ITuner` and `IDemux` (IF-INT-04): tuning, filters, descrambler key slot over the HAL | Built | **WP-PAL** |
+| Platform / PAL — CA SDK | `ICaSystem` (IF-INT-04): authorizes descrambling of the A/V PIDs of a session with a key and loads the key into the descrambler key slot of the DTV SDK | Built | **WP-PAL** |
 | Platform / PAL — other platform services | `IHttpClient`, `IUiChannel` (HTTP/WebSocket server), `IHlsStore`, `IClock`, `ILogger` | Built (over reused libraries) | **WP-PAL** |
 | Platform / PAL — OS and common libraries | Linux, sockets, C++17 threads, OpenSSL libcrypto, Mongoose, nlohmann/json; browser MSE. Also the base on which the software HAL blocks run (HAL-TUN: sockets, HAL-DSC: OpenSSL). | Reused | — |
 | HAL — tuner, demux, descrambler | IP tuner (RTP/UDP reception), software demultiplexer, software descrambler | Built — **software simulation of hardware blocks** | **WP-PAL** |
@@ -607,7 +608,7 @@ The receiver follows the host-software layering of Lecture 5. Each layer answers
 
 **Operator side.** The head-end, the OTT MW REST server and the packaging tool are not layers of the receiver; they are the production / distribution side of the signal path. They are implemented by **WP-PAL**, which is responsible for the whole path up to "filter data enters the DTV middleware" — the role of the front-end in the broadcast receiver of Lecture 2 — except the offline packaging tool SRV-PKG, which **WP-APP** writes, so that the two implementations of D-04 (SRV-PKG and HAL-DSC) come from different members (Section 5.1.7, rule 6). The operator side is layered internally into a **domain layer** (archive timeline, EPG generation, session management, encryption) and an **I/O layer** (HTTP handlers, UDP sending, file access).
 
-**Portability rule.** The AL library `dtvcore` depends only on the C++17 standard library, nlohmann/json and the DTV SDK and platform interface headers of IF-INT-04 — never on HAL code, Mongoose, OpenSSL or socket calls. This is verifiable by inspection of its CMake target (no link dependency on `hal`, `ssl`, `crypto` or `mongoose`). Platform-dependent code lives only in the libraries `pal` and `hal`. This is the same role as the DTV SDK wrappers of Lecture 6 and the glue layer (Comedia CHAL) of Lecture 7: the AL can be unit-tested with a fake DTV SDK and moved to another platform by replacing the PAL and HAL.
+**Portability rule.** The AL library `dtvcore` depends only on the C++17 standard library, nlohmann/json and the DTV SDK, CA SDK and platform interface headers of IF-INT-04 — never on HAL code, Mongoose, OpenSSL or socket calls. This is verifiable by inspection of its CMake target (no link dependency on `hal`, `ssl`, `crypto` or `mongoose`). Platform-dependent code lives only in the libraries `pal` and `hal`. This is the same role as the DTV SDK wrappers of Lecture 6 and the glue layer (Comedia CHAL) of Lecture 7: the AL can be unit-tested with a fake DTV SDK and moved to another platform by replacing the PAL and HAL.
 
 #### 2.2.4 Components and modules
 
@@ -623,10 +624,11 @@ The receiver follows the host-software layering of Lecture 5. Each layer answers
 | WP-AL | Session controller | AL-SES | Playback session state machine; tunes the tuner and opens / closes demux filters through the DTV SDK; reacts to tuner lock status; keeps the requested start point (D-14); cancels superseded requests; timeouts via `IClock`; emits events. |
 | WP-AL | Head-end client | AL-HEC | Builds and sends start, keepalive and stop requests (IF-EXT-04) over `IHttpClient`; interprets responses. |
 | WP-AL | PSI parser | AL-PSI | Opens section filters for PAT and PMT through `IDemux`; checks CRC-32 and parses the sections; produces the stream description (PMT PID, PCR PID, A/V PIDs, stream types). |
-| WP-AL | Key manager & validator | AL-DSC | Decides protection from the `scrambled` flag of the filter data; keeps keys per service for the session; sets them on the descrambler through `IDemux`; validates the key on the decrypted video packets (D-11); holds the output during validation. |
+| WP-AL | Key manager & validator | AL-DSC | Decides protection from the `scrambled` flag of the filter data; keeps keys per service for the session; hands the key of the session to the CA SDK (`ICaSystem`), which sets it on the descrambler; validates the key on the decrypted video packets (D-11); holds the output during validation. |
 | WP-AL | HLS packager | AL-OUT | The "HLS server" of the DTV middleware: builds the output stream (clear PAT/PMT + decrypted A/V packets), cuts it into HLS segments, maintains the live playlist and removes old segments, through `IHlsStore` (IF-INT-02). |
 | WP-AL | Process entry point | AL-MAIN | `main()` of the middleware process: reads the configuration, creates the platform (PAL and HAL), injects the interfaces into the AL modules (composition root), starts and stops the process. |
-| WP-PAL (PAL) | DTV SDK | PAL-SDK | `ITuner` and `IDemux` over the HAL: tuning, filter handles and their lifecycle (open → start → stop → close), section and TS filter callbacks, descrambler keys per PID, statistics. |
+| WP-PAL (PAL) | DTV SDK | PAL-SDK | `ITuner` and `IDemux` over the HAL: tuning, filter handles and their lifecycle (open → start → stop → close), section and TS filter callbacks, descrambler key slot per PID (used by PAL-CA), statistics. |
+| WP-PAL | CA SDK | PAL-CA | `ICaSystem`: authorizes descrambling of the given PIDs with a key and loads it into the key slot of the DTV SDK (`IDemux::set_key`); removes it (`IDemux::clear_keys`). Keeps no copy of the key and never logs it. A separate library (`pal_ca`) that uses only the IF-INT-04 headers, as the CA SDK of a separate vendor (Lecture 5). |
 | WP-PAL | HTTP client | PAL-HTTP | `IHttpClient`: asynchronous HTTP GET/POST with JSON body, timeout, result callback (Mongoose). |
 | WP-PAL | HTTP / WebSocket server | PAL-WS | Serves the Web application files (IF-INT-03) and the HLS files of the HLS file store under `/hls/` (IF-INT-02); `IUiChannel` on the control WebSocket (Mongoose). |
 | WP-PAL | HLS file store | PAL-FS | `IHlsStore`: per-session directory in the temporary HLS directory; atomic file writes (write to a temporary name, then rename); file removal; directory removal at session end and clean-up at start-up. |
@@ -651,7 +653,7 @@ These interfaces are the **contracts between layers and work packages**. Their e
 | IF-INT-01 | UI control API | AL-API ↔ APP-MWC (transport by PAL-WS) | **WP-AL ↔ WP-APP** | WebSocket, JSON text frames | UI → AL: commands (get services, get EPG, play live, play at time, set key, …), each with a request id. AL → UI: responses and asynchronous events (session state changes, key required, key rejected, no signal, …). | `ws://127.0.0.1:8090/ws/control` |
 | IF-INT-02 | UI media stream (HLS) | AL-OUT → APP-VIEW / hls.js (files through PAL-FS, served by PAL-WS) | **WP-AL ↔ WP-APP** | HLS (RFC 8216) over HTTP GET | Live playlist and TS segments of the decrypted SPTS of the current session only. | `http://127.0.0.1:8090/hls/<session>/index.m3u8` |
 | IF-INT-03 | Web application files | PAL-WS → browser | WP-PAL ↔ WP-APP | HTTP GET | Static HTML/CSS/JS of the Web application, from the same origin as IF-INT-01/02, so no CORS rules are needed. | `http://127.0.0.1:8090/` |
-| IF-INT-04 | DTV SDK and platform interfaces | PAL-xx → AL-xx | **WP-PAL ↔ WP-AL** | C++ abstract classes (headers in `middleware/include/pal/`) | DTV SDK: `ITuner`, `IDemux` (filters and descrambler key); platform: `IHttpClient`, `IUiChannel`, `IHlsStore`, `IClock`, `ILogger`: operations, callbacks, threading rules, buffer ownership. | — |
+| IF-INT-04 | DTV SDK and platform interfaces | PAL-xx → AL-xx | **WP-PAL ↔ WP-AL** | C++ abstract classes (headers in `middleware/include/pal/`) | DTV SDK: `ITuner`, `IDemux` (filters and descrambler key slot); CA SDK: `ICaSystem` (descrambling with a key); platform: `IHttpClient`, `IUiChannel`, `IHlsStore`, `IClock`, `ILogger`: operations, callbacks, threading rules, buffer ownership. | — |
 | IF-EXT-03 | OTT MW REST API | SRV-MW → AL-SVC (via PAL-HTTP) | **WP-PAL ↔ WP-AL** | HTTP GET, JSON | Service list, service info (head-end control URL, archive window), EPG events for a time range. | `http://127.0.0.1:8080` |
 | IF-EXT-04 | Stream control API | SRV-HEC → AL-HEC (via PAL-HTTP) | **WP-PAL ↔ WP-AL** | HTTP POST, JSON | `start` (service, start point "live" or UNIX time, receiver UDP port, SSRC) → session id; `keepalive` (session id) every 5 s; `stop` (session id). | `http://127.0.0.1:8081` |
 | IF-EXT-05 | Media stream | SRV-RTP → HAL-TUN; TS content → AL-PSI, AL-DSC, AL-OUT | **WP-PAL ↔ WP-AL** (TS content rules of Section 3.4; the RTP layer is within WP-PAL) | RTP/UDP, RFC 2250 | MPEG-TS of one service, encrypted per D-04 for protected services. | UDP `127.0.0.1:5004` |
@@ -667,7 +669,7 @@ Ports are defaults; every component reads them from its configuration file. The 
 | Producer–consumer with bounded queues | The network delivers packets at its own rate, the AL and the browser consume at theirs; a slow consumer must not stall reception. Each stage owns its buffers; queues have a fixed capacity and a defined overflow policy. | HAL-TUN receive thread (producer) → HAL-DMX / HAL-DSC → DTV SDK filter callbacks → AL queue → AL-PSI / AL-DSC / AL-OUT (consumer and producer) → HLS segments in the file store (bounded to 8 segment files) → browser fetching them with hls.js (consumer); on the operator side, SRV-ARC reading the file and SRV-RTP sending paced RTP. |
 | State machine | Playback depends on the current state (starting, waiting for PSI, waiting for a key, validating a key, playing, no signal); an event that is valid in one state must be ignored or handled differently in another. | AL-SES session state machine; context handling in APP-KEY. Specified as a state diagram and a transition table in Section 4. |
 | Asynchronous command / event with "latest request wins" | Starting a stream takes time; the viewer may press a new key before the previous request completes. Acceptance of a command is separated from its completion; every session carries a generation number, and events or data of an older generation are discarded. | IF-INT-01 (request id → response, later events); AL-SES stops the previous session before starting a new one; APP-PRS ignores events of superseded requests. |
-| Adapter / wrapper (DTV SDK and glue layer, Lectures 6–7) | Keeps the AL independent of the HAL blocks, Mongoose, OpenSSL and the socket API, so that it is portable and can be unit-tested with fakes while the PAL and HAL are still being written. The DTV SDK plays the role of Nexus / the Android Tuner SDK: it turns the tuner, demux and descrambler into objects with a tune / open filter / start / event lifecycle. | IF-INT-04: interfaces used by the AL, implementations in the PAL (over the HAL), fake implementations in the AL tests. |
+| Adapter / wrapper (DTV SDK and glue layer, Lectures 6–7) | Keeps the AL independent of the HAL blocks, Mongoose, OpenSSL and the socket API, so that it is portable and can be unit-tested with fakes while the PAL and HAL are still being written. The DTV SDK plays the role of Nexus / the Android Tuner SDK: it turns the tuner, demux and descrambler into objects with a tune / open filter / start / event lifecycle. The CA SDK (PAL-CA) plays the role of the CA vendor SDK: the AL never loads a key into the descrambler itself. | IF-INT-04: interfaces used by the AL, implementations in the PAL (over the HAL), fake implementations in the AL tests. |
 | Dependency injection (composition root) | The AL must not create platform objects itself, otherwise it would depend on them. | AL-MAIN creates the PAL objects and passes them to the AL modules as interface references. |
 | Observer | Lower layers must notify upper layers without depending on them. | PAL → AL callbacks (`ITuner` status, `IDemux` filter data, `IHttpClient`, `IUiChannel`); AL-SES → AL-API events; APP-MOD → views. |
 | Model-View-Presenter | Keeps rendering (views) free of logic and logic free of DOM code, so the presenters can be tested without a browser and the views changed without touching logic. | Application: APP-MOD (model), APP-VIEW (views), APP-PRS (presenters). |
@@ -679,8 +681,8 @@ The system is developed by three team members in parallel, **one layer per membe
 | Work package | Layer | Branch | Directories | Modules | Stand-ins for the neighboring layers during development |
 |---|---|---|---|---|---|
 | WP-APP | Application (and the offline packaging tool of the operator side) | `app` | `webui/`, `server/package/` | APP-MWC, APP-MOD, APP-KEY, APP-PRS, APP-VIEW, SRV-PKG | Mock middleware script (`webui/mock/`) that serves the Web application files, answers IF-INT-01 commands with the JSON examples of Section 3, emits scripted events (including "key required" and "key rejected") and serves an HLS live stream made from a clear content file with `ffmpeg -re -i <file>.ts -c copy -f hls -hls_time 1 -hls_list_size 6 -hls_flags delete_segments` as IF-INT-02. |
-| WP-AL | Application layer — DTV middleware | `al` | `middleware/core/`, `middleware/main/` | AL-API, AL-SVC, AL-SES, AL-HEC, AL-PSI, AL-DSC, AL-OUT, AL-MAIN | Fake DTV SDK and platform implementations in the unit tests (`middleware/core/tests/fakes/`): tuner and demux fed from a clear or encrypted TS file (lock event, section and TS filter callbacks, descrambling by a reference implementation of D-04), HTTP client returning the JSON examples of Section 3, scripted UI channel, HLS store writing to a temporary directory (playlist and segments checked with `ffprobe` / `ffplay`), controllable clock. No network is needed to test the AL. |
-| WP-PAL | Platform layer (DTV SDK) + HAL + operator side | `pal` | `middleware/pal/`, `middleware/hal/`, `server/` (except `server/package/`), `content/` | PAL-SDK, PAL-HTTP, PAL-WS, PAL-FS, PAL-CLK, PAL-LOG, HAL-TUN, HAL-DMX, HAL-DSC, SRV-GEN, SRV-HEC, SRV-ARC, SRV-RTP, SRV-MW | Small test programs (`middleware/pal/tools/`), e.g. tune → open a section filter on PID 0 → print PAT sections; tune → TS filter → write a TS file → `ffprobe`; until the own head-end works, RTP is produced with `ffmpeg -re -i <file>.ts -c copy -f rtp_mpegts rtp://127.0.0.1:5004`. Server side checked with `curl`, `ffprobe` and `ffplay`. |
+| WP-AL | Application layer — DTV middleware | `al` | `middleware/core/`, `middleware/main/` | AL-API, AL-SVC, AL-SES, AL-HEC, AL-PSI, AL-DSC, AL-OUT, AL-MAIN | Fake DTV SDK, CA SDK and platform implementations in the unit tests (`middleware/core/tests/fakes/`): tuner and demux fed from a clear or encrypted TS file (lock event, section and TS filter callbacks, descrambling by a reference implementation of D-04), HTTP client returning the JSON examples of Section 3, scripted UI channel, HLS store writing to a temporary directory (playlist and segments checked with `ffprobe` / `ffplay`), controllable clock. No network is needed to test the AL. |
+| WP-PAL | Platform layer (DTV SDK) + HAL + operator side | `pal` | `middleware/pal/`, `middleware/hal/`, `server/` (except `server/package/`), `content/` | PAL-SDK, PAL-CA, PAL-HTTP, PAL-WS, PAL-FS, PAL-CLK, PAL-LOG, HAL-TUN, HAL-DMX, HAL-DSC, SRV-GEN, SRV-HEC, SRV-ARC, SRV-RTP, SRV-MW | Small test programs (`middleware/pal/tools/`), e.g. tune → open a section filter on PID 0 → print PAT sections; tune → TS filter → write a TS file → `ffprobe`; until the own head-end works, RTP is produced with `ffmpeg -re -i <file>.ts -c copy -f rtp_mpegts rtp://127.0.0.1:5004`. Server side checked with `curl`, `ffprobe` and `ffplay`. |
 
 Shared files, changed only on `main` and merged into all branches: `SPECIFICATION.md`, the platform interface headers `middleware/include/pal/` (IF-INT-04), the top-level `middleware/CMakeLists.txt` (which also adds `server/` as a subdirectory, Section 4.7), the reused third-party sources in `third_party/` (Mongoose, nlohmann/json; used by the receiver and the operator side), `scripts/` (start/stop scripts), `README.md`.
 
@@ -805,7 +807,7 @@ All requirements in this section are **mandatory**. Each requirement names the l
 |---|---|---|---|---|
 | REQ-37 | `ENTER` on an event marked "available" (including the event currently running) shall send `play` with `start` = the event's `start` and close the EPG. If that start has left the archive window since the EPG was loaded, the AL clamps it (REQ-41) and the program plays from the oldest moment in the archive. | APP | US-11 AC1, AC3 | T |
 | REQ-38 | `ENTER` on an event marked "not available" shall show "Content not available in archive" for 3 s and keep the EPG open and the current playback unchanged; `ENTER` on a future event shall have no effect. | APP | US-11 AC2 | T |
-| REQ-39 | `←` and `→` in full-screen playback shall change a target distance from live, in whole seconds: `←` adds 30 s, `→` takes 30 s off; `→` in LIVE mode has no effect unless a series started by `←` is pending. The first press of a series starts from the distance of the current session: 0 for a live session; for an archive session `floor(t_starting − start)`, where `t_starting` is the time at which the APP received the last `session_state` `starting` of the session (sent at its `play` and again at every restart after `set_key`, T-24, T-33) and `start` is its effective start point (REQ-41); before that `starting` has arrived, the distance of the `play` just sent. Repeated presses accumulate; the APP shall send one `play` when no `←`/`→` has been pressed for 500 ms: `"live"` if the distance is 0 or less, otherwise `start = floor(now) − distance`. The displayed playback position stays that of REQ-43. | APP | US-12 AC1, AC2, AC4; D-02, D-07 | T |
+| REQ-39 | `←` and `→` in full-screen playback shall change a target distance from live, in whole seconds: `←` adds 30 s, `→` takes 30 s off; `→` in LIVE mode has no effect unless a series started by `←` is pending. The first press of a series starts from the distance of the current session: 0 for a live session; for an archive session started by the APP's own `play`, `t_play − start`, where `t_play` is `floor(now)` at which that `play` was sent and `start` is the effective start point of `session_state.start` (REQ-41) — this is the distance of that `play` unless the AL clamped its start point; after a restart of the session by `set_key` (T-24, T-33) or for an adopted session (Section 4.4.4), `floor(t_starting − start)`, where `t_starting` is the time at which the APP received the `starting` of the last restart, or the time of the adoption; before the session number of a `play` is known, the distance of that `play`. Repeated presses accumulate; the APP shall send one `play` when no `←`/`→` has been pressed for 500 ms: `"live"` if the distance is 0 or less, otherwise `start = floor(now) − distance`. The displayed playback position stays that of REQ-43. | APP | US-12 AC1, AC2, AC4; D-02, D-07 | T |
 | REQ-40 | `B` in ARCHIVE mode shall send `play` with `start: "live"` for the current service; in LIVE mode it has no effect. | APP | US-13 | T |
 | REQ-41 | On `play` with a time `T`, the AL shall use `max(T, now − 7200 + 5)` as start point (5 s after the window start, so that the request is still inside the window when it reaches the head-end) and shall play `"live"` if `T ≥ now`; the effective start point shall be reported in `session_state.start`. | AL | US-12 AC2, AC3 | T |
 | REQ-42 | The head-end shall start the content at the position that corresponds to the requested time `T` (position = `T mod D`, `D` = file duration), beginning at the TS packet with the largest PCR not later than that position, so that the presented content corresponds to `T` within ±1 s. | SRV | US-21 AC1; D-08 | T |
@@ -820,11 +822,11 @@ All requirements in this section are **mandatory**. Each requirement names the l
 | REQ-46 | On `key_required` of its current session, the APP shall open the key dialog automatically, titled "Enter the decryption key" for `no_key` and "Incorrect decryption key" for `key_rejected`. | APP | US-14 AC1; US-16 AC1, AC2 | T |
 | REQ-47 | The key dialog shall accept only `0–9` and `A–F` (letters case-insensitive), at most 32 characters, display each typed character masked (`•`) with a counter `n/32`, delete with `BACKSPACE`, cancel with `ESC`, and accept `ENTER` only when 32 characters have been typed; on `ENTER` the APP sends `set_key`. While the dialog is open, no playback shortcut is active. | APP | US-14 AC3 | T |
 | REQ-48 | When the key dialog is cancelled while the state is `key_required`, the APP shall show "Protected service – press K to enter the key" until the state changes; `K` in full-screen playback shall open the key dialog for the current service in every session state. | APP | US-14 AC2, AC5 | T |
-| REQ-49 | On `set_key`, the AL shall validate the format and store the key for the service in memory only. Whenever a session of a service with a stored key reaches PMT parsing, the AL shall set that key on the descrambler for the video and audio PIDs (`IDemux::set_key`) before starting the TS filters. If the current session of that service is in `key_required`, or has already parsed its PMT without a key or with the previous key, has not found the stream clear and has not yet accepted a key (Section 4.3, T-33), the AL shall restart it from the kept start point with the same `start` (D-14), entering `validating_key` once the stream is protected. | AL | US-14 AC4; US-16 AC3; D-14 | T |
+| REQ-49 | On `set_key`, the AL shall validate the format and store the key for the service in memory only. Whenever a session of a service with a stored key reaches PMT parsing, the AL shall set that key on the descrambler for the video and audio PIDs through the CA SDK (`ICaSystem::start_descrambling`) before starting the TS filters. If the current session of that service is in `key_required`, or has already parsed its PMT without a key or with the previous key, has not found the stream clear and has not yet accepted a key (Section 4.3, T-33), the AL shall restart it from the kept start point with the same `start` (D-14), entering `validating_key` once the stream is protected. | AL | US-14 AC4; US-16 AC3; D-14 | T |
 | REQ-50 | The descrambler shall decrypt every packet of a PID with a key set and `transport_scrambling_control = '10'` as defined in D-04 (payload after the header and adaptation field; the largest multiple of 16 bytes decrypted with AES-128-CBC, IV = 16 zero bytes; the remaining bytes unchanged), set its scrambling bits to `'00'` and deliver it with `scrambled = true`. A packet with `transport_scrambling_control = '10'` of a PID without a key is delivered unchanged (bits `'10'`) with `scrambled = true`; a packet with `'00'` is delivered unchanged with `scrambled = false`. A packet with `transport_scrambling_control` `'01'` or `'11'` (not used by D-04) is delivered unchanged with `scrambled = true`, also for a PID with a key. | HAL | D-04; HLR-13; HLR-25 | T |
 | REQ-51 | In `validating_key`, the AL shall check the first 3 packets of the video TS filter with `payload_unit_start_indicator = 1` and `scrambled = true` (packets whose payload was too short to be encrypted are skipped, Section 4.7.3): the decrypted payload must begin with `00 00 01`. If all 3 pass, the key is accepted and the state becomes `playing` when the first segment is listed (Section 4.3, T-16, T-18); if any fails, the key is rejected. The decision shall be made within 3 s after the tuner reported `Locked`. | AL | US-16 AC1; D-11 | T |
 | REQ-52 | During `validating_key`, the AL shall hold the decrypted output in memory and write the first HLS segment only after the key is accepted, so that the first segment begins at the requested start point. | AL | D-14; US-16 AC3 | T |
-| REQ-53 | On key rejection, the AL shall discard the key of the service, clear it from the descrambler (`IDemux::clear_keys`), discard the held output, stop the head-end session, keep the start point and set `key_required` with `reason: "key_rejected"`. | AL | US-16 AC2 | T |
+| REQ-53 | On key rejection, the AL shall discard the key of the service, clear it from the descrambler (`ICaSystem::stop_descrambling`), discard the held output, stop the head-end session, keep the start point and set `key_required` with `reason: "key_rejected"`. | AL | US-16 AC2 | T |
 | REQ-54 | Keys shall be stored per `service_id`: a key stored for one service shall never be used for another. An accepted key shall be reused for later sessions of the same service in the same run of the middleware, without opening the key dialog. | AL | US-15 AC3; US-16 AC4 | T |
 | REQ-55 | No layer of the receiver shall write a key to disk or to a log; log lines that refer to a key shall show at most its first 4 characters followed by `…`. | AL, PAL, HAL | HLR-16 | I, T |
 
@@ -832,7 +834,7 @@ All requirements in this section are **mandatory**. Each requirement names the l
 
 | ID | Requirement | Layer | Source | Verif. |
 |---|---|---|---|---|
-| REQ-56 | On every `play`, the AL shall end the current session before starting the new one: cancel its pending HTTP requests and timers, send `POST /stop` for its head-end session, close its demux filters and clear the descrambler keys (`IDemux::close_filter`, `IDemux::clear_keys`), discard its held data, remove its HLS directory (`IHlsStore::close_session`), and send `session_state` with `state: "stopped"` for it. After that, no other event of the old session shall be sent. | AL | HLR-10; US-18 | T |
+| REQ-56 | On every `play`, the AL shall end the current session before starting the new one: cancel its pending HTTP requests and timers, send `POST /stop` for its head-end session, close its demux filters and clear the descrambler keys (`IDemux::close_filter`, `ICaSystem::stop_descrambling`), discard its held data, remove its HLS directory (`IHlsStore::close_session`), and send `session_state` with `state: "stopped"` for it. After that, no other event of the old session shall be sent. | AL | HLR-10; US-18 | T |
 | REQ-57 | If the control WebSocket is closed, the APP shall reconnect every 2 s; after reconnecting it shall request `get_status` and `get_services` and restore its state from the answers; a session that was already playing is requested again from its current playback position (Section 4.4.4). The AL session shall continue independently of the UI connection. | APP, AL | HLR-09 | T |
 | REQ-58 | Invalid input on any interface (malformed JSON, unknown commands, invalid TS packets, invalid PSI sections, invalid RTP datagrams) shall be rejected as defined in Section 3 and logged, and shall never terminate a component. | AL, PAL, SRV | HLR-09 | T |
 | REQ-59 | The AL shall log with a timestamp: every `play` (service, start), every head-end session (session id, SSRC, start time), PAT/PMT results, protection decision, key accepted / rejected, every state change and every error. | AL | US-22 AC3; HLR-23 | I |
@@ -901,7 +903,7 @@ Measured values refer to the demo laptop (D-12) with all components running.
 | NFR-06 | Stability | The system shall play live for 30 minutes (at least 3 loop boundaries of the content) without a component terminating, without an interruption of the picture longer than 1 s at a loop boundary, with a growth of the middleware's resident memory of at most 20 MB, and with at most 8 segment files in the HLS directory at any time (REQ-23). | T |
 | NFR-07 | Robustness | No component shall terminate when: malformed JSON or random bytes are sent to its interfaces; random datagrams are sent to the RTP port; the OTT MW server or the head-end is stopped and restarted during playback. After the restart, playback of a newly selected service shall work without restarting the receiver. When the middleware process is stopped, the head-end shall stop sending its stream within 3 s for an orderly stop (`POST /stop`, REQ-70, Section 4.2.5) and at most 16 s after the stop when the process is killed (REQ-68). | T |
 | NFR-08 | Security of keys | No component of the system shall write a key to a log file or any other file, or send it in any network traffic other than the local control WebSocket (IF-INT-01). The test keys appear only in the test data documentation (Section 5.2.2, NFR-17) and in the test code and scripts that use them. Verified by inspection of the code, by searching the log files for the test keys, and by searching a loopback packet capture of a full demo run for the key bytes outside IF-INT-01. | I, A |
-| NFR-09 | Portability | The AL library `dtvcore` shall build and pass its unit tests without OpenSSL, Mongoose, socket or HAL headers, using only the C++17 standard library, nlohmann/json and the IF-INT-04 headers (DTV SDK and platform interfaces). | I, T |
+| NFR-09 | Portability | The AL library `dtvcore` shall build and pass its unit tests without OpenSSL, Mongoose, socket or HAL headers, using only the C++17 standard library, nlohmann/json and the IF-INT-04 headers (DTV SDK, CA SDK and platform interfaces). | I, T |
 | NFR-10 | Testability | Unit tests shall exist at least for AL-PSI, AL-DSC, AL-OUT and AL-SES (with a fake DTV SDK), for HAL-TUN, HAL-DMX and HAL-DSC, for each PAL module, and for SRV-PKG (encryption round trip) and SRV-ARC (time → position). Native tests of the receiver and of the operator side shall run with one `ctest` command, Web application tests with one documented command. | I, T |
 | NFR-11 | Code quality | C++ code shall compile with `-Wall -Wextra` without warnings; the Python test tools shall use only the standard library; the Web application shall be plain ES2020 modules without a build step. | I |
 | NFR-12 | Operability | One script (`scripts/start.sh`) shall start the OTT MW server, the head-end, the middleware and Chromium in kiosk mode within 15 s, checking that each component has opened its port and stopping with an error message naming the component that failed; one script (`scripts/stop.sh`) shall stop all components. | D |
@@ -945,7 +947,7 @@ The rest of the document: **Section 4** — design (module behavior, state machi
 | Time | Integer UNIX time in seconds, UTC (`int64`). Durations in seconds (`int`) unless the name ends in `_ms`. |
 | Service identifier | `service_id`: string `svc-<n>`, e.g. `svc-3`; stable, used on all interfaces. `number`: integer channel number shown to the viewer (1–4). |
 | Start point | `start`: either the string `"live"` or an integer UNIX time `T` in the past (archive). |
-| Key | `key`: string of exactly 32 hexadecimal characters, case-insensitive (`[0-9A-Fa-f]{32}`). Keys travel only on IF-INT-01 (UI → AL, same machine) and IF-INT-04 (AL → DTV SDK, `IDemux::set_key`); never over HTTP to any server [HLR-16]. |
+| Key | `key`: string of exactly 32 hexadecimal characters, case-insensitive (`[0-9A-Fa-f]{32}`). Keys travel only on IF-INT-01 (UI → AL, same machine) and IF-INT-04 (AL → CA SDK, `ICaSystem::start_descrambling`; CA SDK → DTV SDK, `IDemux::set_key`); never over HTTP to any server [HLR-16]. |
 | Archive window | Time `T` is inside the archive window if `now − 7200 ≤ T < now` (D-08). |
 | Error object | Every error on IF-EXT-03, IF-EXT-04 and IF-INT-01 has the form `{"code": "<ERROR_CODE>", "message": "<text for logs>"}`. Error codes are listed in Section 3.10. |
 
@@ -1260,7 +1262,7 @@ Provider: PAL-WS (WP-PAL). Consumer: browser (WP-APP). `GET http://127.0.0.1:809
 
 ### 3.9 IF-INT-04 — DTV SDK and platform interfaces (C++ headers)
 
-Provider: WP-PAL (implementations in `middleware/pal/` over the HAL in `middleware/hal/`). Consumer: WP-AL (`middleware/core/`). The headers below are placed in `middleware/include/pal/` on `main` and are the normative form of this contract. The HAL has no interface towards the AL; it is reached only through the DTV SDK (`ITuner`, `IDemux`).
+Provider: WP-PAL (implementations in `middleware/pal/` over the HAL in `middleware/hal/`). Consumer: WP-AL (`middleware/core/`). The headers below are placed in `middleware/include/pal/` on `main` and are the normative form of this contract. The HAL has no interface towards the AL; it is reached only through the DTV SDK (`ITuner`, `IDemux`). Since 1.7 the contract also contains the **CA SDK** (`ICaSystem` in `ca_sdk.hpp`, implemented by PAL-CA): the AL hands descrambler keys only to it, and it loads them into the key slot of the DTV SDK (`IDemux::set_key` / `clear_keys`), as a CA vendor SDK does on a real platform (Lecture 5).
 
 The DTV SDK follows the object lifecycle of the DTV SDKs of Lecture 6 (Nexus, Android Tuner SDK): *tune* the frontend, *open* a filter on a PID, *start* it, receive *filter events* with data, *stop* and *close* it. Mapping to the Android table-parsing flow of Lecture 6: `Tuner.openFilter` → `IDemux::open_filter`, `Filter.start` → `start_filter`, `onFilterEvent` + `Filter.read` → `DataCallback` (data delivered with the event).
 
@@ -1282,6 +1284,8 @@ The DTV SDK follows the object lifecycle of the DTV SDKs of Lecture 6 (Nexus, An
 #include <functional>
 #include <memory>
 #include <string>
+
+#include "pal/ca_sdk.hpp"   // CA SDK (since 1.7)
 
 namespace pal {
 
@@ -1356,7 +1360,8 @@ public:
     virtual void stop_filter(FilterId id) = 0;
     // Destroys the filter; no callback for it after return.
     virtual void close_filter(FilterId id) = 0;
-    // Descrambler: AES-128 key (16 bytes) for the given PIDs, applied according to D-04.
+    // Descrambler key slot: AES-128 key (16 bytes) for the given PIDs, applied according to D-04.
+    // Since 1.7 only the CA SDK (PAL-CA) calls set_key and clear_keys; the AL uses ICaSystem (rule R6).
     virtual void set_key(const std::uint16_t* pids, std::size_t pid_count, const std::uint8_t key[16]) = 0;
     // Removes all descrambler keys.
     virtual void clear_keys() = 0;
@@ -1456,6 +1461,8 @@ public:
     // DTV SDK
     virtual ITuner& tuner() = 0;
     virtual IDemux& demux() = 0;
+    // CA SDK (ca_sdk.hpp)
+    virtual ICaSystem& ca() = 0;
     // Other platform services
     virtual IHttpClient& http() = 0;
     virtual IUiChannel& ui() = 0;
@@ -1475,6 +1482,33 @@ std::unique_ptr<Platform> create_platform(const PlatformConfig& config);
 }  // namespace pal
 ```
 
+```cpp
+// middleware/include/pal/ca_sdk.hpp — IF-INT-04, CA SDK part (since 1.7)
+// The conditional-access SDK of the platform (Lecture 5: key delivery, authorization and
+// descrambling, usually from a separate vendor). The AL hands the key of a protected service to
+// the CA SDK; the CA SDK loads it into the descrambler of the DTV SDK (IDemux::set_key, the key
+// slot) and removes it again. The AL sets keys only through this interface (rule R6).
+#pragma once
+#include <cstddef>
+#include <cstdint>
+
+namespace pal {
+
+class ICaSystem {
+public:
+    virtual ~ICaSystem() = default;
+    // Authorizes descrambling of these elementary-stream PIDs with a 128-bit key (D-04) and loads
+    // the key into the descrambler of the DTV SDK; replaces an earlier key of these PIDs. Returns
+    // false and loads nothing for an empty list, a missing key or a PID above 0x1FFF.
+    virtual bool start_descrambling(const std::uint16_t* pids, std::size_t pid_count,
+                                    const std::uint8_t key[16]) = 0;
+    // Ends all descrambling: the keys are removed from the descrambler.
+    virtual void stop_descrambling() = 0;
+};
+
+}  // namespace pal
+```
+
 ### 3.10 Error codes
 
 | Code | Interface | Meaning | Shown to the viewer as |
@@ -1490,7 +1524,7 @@ std::unique_ptr<Platform> create_platform(const PlatformConfig& config);
 | `INVALID_COMMAND` | IF-INT-01 | Malformed or unknown command. | — (logged; programming error) |
 | `INVALID_KEY_FORMAT` | IF-INT-01 | Key is not 32 hexadecimal characters. | Key dialog stays open (cannot happen with the dialog of US-14 AC3) |
 | `INVALID_STREAM` | IF-INT-01 (`error` state) | The received stream cannot be played: PMT without a video stream, or no protection / key decision within 3 s after the first RTP data (stream deadline, Section 4.3). | "No signal" |
-| `RECEIVER_ERROR` | IF-INT-01 (`error` state) | Local failure in the receiver: the tuner cannot open its UDP port, a demux filter cannot be created or started, or an HLS file cannot be written. | "No signal" |
+| `RECEIVER_ERROR` | IF-INT-01 (`error` state) | Local failure in the receiver: the tuner cannot open its UDP port, a demux filter cannot be created or started, the CA SDK refuses the descrambling, or an HLS file cannot be written. | "No signal" |
 
 ---
 
@@ -1520,7 +1554,7 @@ At run time the system consists of four processes on the demo laptop (D-12), plu
 | Process | Executable | Language | Modules | Listens on | Connects to |
 |---|---|---|---|---|---|
 | P1 Browser | Chromium in kiosk mode, page `http://127.0.0.1:8090/` | HTML, CSS, JavaScript | APP-KEY, APP-MOD, APP-PRS, APP-VIEW, APP-MWC; hls.js (reused) | — | P2: IF-INT-01, IF-INT-02, IF-INT-03 |
-| P2 DTV middleware | `dtv-middleware` (built from `middleware/main/`, linked with the libraries `dtvcore`, `pal`, `hal`) | C++17 | AL-API, AL-SVC, AL-SES, AL-HEC, AL-PSI, AL-DSC, AL-OUT, AL-MAIN; PAL-SDK, PAL-HTTP, PAL-WS, PAL-FS, PAL-CLK, PAL-LOG; HAL-TUN, HAL-DMX, HAL-DSC | TCP 8090 (HTTP + WebSocket), UDP 5004 (RTP) | P3: IF-EXT-04; P4: IF-EXT-03 |
+| P2 DTV middleware | `dtv-middleware` (built from `middleware/main/`, linked with the libraries `dtvcore`, `pal`, `pal_ca`, `hal`) | C++17 | AL-API, AL-SVC, AL-SES, AL-HEC, AL-PSI, AL-DSC, AL-OUT, AL-MAIN; PAL-SDK, PAL-CA, PAL-HTTP, PAL-WS, PAL-FS, PAL-CLK, PAL-LOG; HAL-TUN, HAL-DMX, HAL-DSC | TCP 8090 (HTTP + WebSocket), UDP 5004 (RTP) | P3: IF-EXT-04; P4: IF-EXT-03 |
 | P3 Head-end | `headend` (built from `server/headend/`) | C++17 | SRV-HEC, SRV-ARC, SRV-RTP | TCP 8081 (HTTP) | P2: IF-EXT-05 (UDP 5004) |
 | P4 OTT MW server | `mw_server` (built from `server/mw/`) | C++17 | SRV-MW | TCP 8080 (HTTP) | — |
 | Offline tool | `content/generate.sh` | Shell + FFmpeg | SRV-GEN | — | — |
@@ -1576,10 +1610,11 @@ flowchart TB
         end
     end
 
-    subgraph PAL["PAL — OS and DTV SDK, process P2"]
+    subgraph PAL["PAL — OS, DTV SDK and CA SDK, process P2"]
         direction LR
         subgraph PALB["Built over reused libraries (WP-PAL)"]
             SDK["PAL-SDK<br/>DTV SDK: ITuner, IDemux"]
+            CAS["PAL-CA<br/>CA SDK: ICaSystem"]
             HTTP["PAL-HTTP<br/>IHttpClient"]
             WS["PAL-WS<br/>HTTP / WebSocket server, IUiChannel"]
             FS["PAL-FS<br/>IHlsStore"]
@@ -1643,7 +1678,9 @@ flowchart TB
     HTTP -->|"IF-EXT-04"| HEC_S
     SES -->|"ITuner"| SDK
     PSI -->|"IDemux section filters"| SDK
-    DSC -->|"IDemux TS filters, set_key"| SDK
+    DSC -->|"IDemux TS filters"| SDK
+    DSC -->|"ICaSystem"| CAS
+    CAS -->|"IDemux set_key / clear_keys (key slot)"| SDK
     OUT -->|"IHlsStore"| FS
     FS -->|"files under /hls/"| WS
     MAIN -->|"create_platform()"| PALB
@@ -1691,10 +1728,11 @@ Notes on the diagram:
 | AL-SES | AL | Built | P2 | `middleware/core/` | Session state machine (Section 4.3) | `ITuner`, `IClock`, AL-HEC, AL-PSI, AL-DSC, AL-OUT | REQ-12, REQ-14, REQ-20, REQ-21, REQ-41, REQ-56, REQ-59, REQ-69 |
 | AL-HEC | AL | Built | P2 | `middleware/core/` | `start` / `keepalive` / `stop` of IF-EXT-04 | `IHttpClient` | REQ-12, REQ-67, REQ-70 |
 | AL-PSI | AL | Built | P2 | `middleware/core/` | PAT / PMT parsing, stream description | `IDemux` section filters | REQ-16 – REQ-19 |
-| AL-DSC | AL | Built | P2 | `middleware/core/` | Protection decision, key store, key validation, validation hold buffer | `IDemux` TS filters, `set_key`, `clear_keys` | REQ-44, REQ-45, REQ-49, REQ-51 – REQ-55 |
+| AL-DSC | AL | Built | P2 | `middleware/core/` | Protection decision, key store, key validation, validation hold buffer | `IDemux` TS filters; `ICaSystem` (`start_descrambling`, `stop_descrambling`) | REQ-44, REQ-45, REQ-49, REQ-51 – REQ-55 |
 | AL-OUT | AL | Built | P2 | `middleware/core/` | Output SPTS, HLS segments and playlist | `IHlsStore` | REQ-22 – REQ-24, REQ-52 |
 | AL-MAIN | AL | Built | P2 | `middleware/main/` | `main()`, configuration, composition root, orderly stop | `create_platform()`, all AL modules | REQ-70; NFR-09, NFR-16 |
 | PAL-SDK | PAL (DTV SDK) | Built | P2 | `middleware/pal/` | `ITuner`, `IDemux` | HAL-TUN, HAL-DMX, HAL-DSC | REQ-19, REQ-50 (through the HAL); Section 3.9 |
+| PAL-CA | PAL (CA SDK) | Built | P2 | `middleware/pal/ca/` (library `pal_ca`) | `ICaSystem` | PAL-SDK (`IDemux::set_key`, `clear_keys`) | REQ-49, REQ-53, REQ-56 (key path); Section 3.9 |
 | PAL-HTTP | PAL | Built over Mongoose | P2 | `middleware/pal/` | `IHttpClient` | Mongoose | Section 3.9 |
 | PAL-WS | PAL | Built over Mongoose | P2 | `middleware/pal/` | `IUiChannel`, IF-INT-02 and IF-INT-03 serving | Mongoose, HLS directory | Sections 3.6 – 3.8 |
 | PAL-FS | PAL | Built over the file system | P2 | `middleware/pal/` | `IHlsStore` | Linux file system | REQ-23 (atomic files); HLR-17 |
@@ -1718,9 +1756,10 @@ Requirements that are not tied to one module are realized by the whole system: R
 |---|---|---|
 | R1 — calls go down, notifications go up | A module of the team calls only modules of its own layer or of the layer directly below; a lower layer reaches an upper one only through callbacks registered by the upper one (Observer, Section 2.2.6). The OS and the common libraries of Section 2.2.3 (system calls, sockets, C++17 standard library, OpenSSL, Mongoose, nlohmann/json) are a reused base outside this hierarchy: the AL may use the C++17 standard library and nlohmann/json (R3), the PAL modules use all of them, and the software HAL blocks run on the socket API (HAL-TUN) and OpenSSL libcrypto (HAL-DSC), as hardware drivers run on the kernel. No HAL block calls a PAL module of the team. | Inspection of includes / imports |
 | R2 — application only through IF-INT-01/02/03 | The Web application talks to the middleware only through the control WebSocket and HTTP GET of HLS and Web files. | Inspection of `webui/` |
-| R3 — AL only through IF-INT-04 | `dtvcore` includes only `middleware/include/pal/platform.hpp`, the C++17 standard library and nlohmann/json (portability rule, NFR-09). | CMake target of `dtvcore`; build of the AL unit tests with the fake DTV SDK |
+| R3 — AL only through IF-INT-04 | `dtvcore` includes only the IF-INT-04 headers `middleware/include/pal/platform.hpp` and `ca_sdk.hpp`, the C++17 standard library and nlohmann/json (portability rule, NFR-09). | CMake target of `dtvcore`; build of the AL unit tests with the fake DTV SDK |
 | R4 — HAL only through the DTV SDK | Only PAL-SDK calls the HAL. Other PAL modules do not use the HAL. | Inspection of `middleware/pal/` |
 | R5 — no shared code between receiver and operator side | The receiver and the operator side meet only at IF-EXT-03, IF-EXT-04 and IF-EXT-05 and share no team code (the reused third-party sources of `third_party/` are not team code); the packaging tool (WP-APP) and the HAL descrambler (WP-PAL) implement D-04 independently, so that the round-trip test of REQ-63 and the decryption in the receiver are independent checks [GUIDELINES]. | Inspection of `server/` and `middleware/hal/` |
+| R6 — descrambler keys only through the CA SDK | The AL sets and removes descrambler keys only through `ICaSystem` (PAL-CA); it never calls `IDemux::set_key` or `IDemux::clear_keys`. PAL-CA reaches the descrambler only through the key slot of the DTV SDK, not through the HAL (R4). | Inspection of `middleware/core/` (no call of `set_key` / `clear_keys` on `IDemux`); TST-227 |
 
 **Internal HAL API (PAL-SDK → HAL).** Inside WP-PAL, PAL-SDK uses three C++ classes in `middleware/hal/`; this API is not a contract between work packages and is therefore not frozen in Section 3:
 
@@ -1856,7 +1895,7 @@ classDiagram
     SessionController ..> UiApi : events (observer)
 ```
 
-All classes receive the IF-INT-04 interfaces they use (`ITuner`, `IDemux`, `IHttpClient`, `IUiChannel`, `IHlsStore`, `IClock`, `ILogger`) as references in their constructor (dependency injection, Section 2.2.6). The parsing and checking functions (`parse_pat`, `parse_pmt`, CRC-32, PES start check, PCR and random-access extraction, playlist text generation) are free functions without platform dependencies, so they are unit-tested directly with byte arrays.
+All classes receive the IF-INT-04 interfaces they use (`ITuner`, `IDemux`, `ICaSystem`, `IHttpClient`, `IUiChannel`, `IHlsStore`, `IClock`, `ILogger`) as references in their constructor (dependency injection, Section 2.2.6). The parsing and checking functions (`parse_pat`, `parse_pmt`, CRC-32, PES start check, PCR and random-access extraction, playlist text generation) are free functions without platform dependencies, so they are unit-tested directly with byte arrays.
 
 **Steps of one session as executed by AL-SES.** The numbering is used again in the sequence diagrams of Section 4.6; the reactions to errors, timeouts and new commands in each step are given by the transition table of Section 4.3.
 
@@ -1869,7 +1908,7 @@ All classes receive the IF-INT-04 interfaces they use (`ITuner`, `IDemux`, `IHtt
 | S5 | `/start` response `200` | Store `headend_session_id` and `start_time`; start the keepalive timer (5 s, REQ-67) and, unless the tuner is already `Locked`, the no-data timer (5 s, REQ-20). State `waiting_stream`. Data-path steps S6 – S12 may already have happened in `starting`, because the head-end may send the first RTP packets before its response is processed; their state changes take effect here (Section 4.3.1, rule 3). |
 | S6 | Tuner `Locked` | Cancel the no-data timer. At the first `Locked` of the attempt: store `locked_ms = monotonic_ms()` and start the **stream deadline** timer of 3 s (REQ-51, NFR-03), which must see a protection decision and, for a protected stream with a key, a key decision. |
 | S7 | PAT parsed (AL-PSI) | AL-PSI opens and starts the PMT section filter (`table_id 0x02`) on the PMT PID. |
-| S8 | PMT parsed (AL-PSI) | Store the `StreamDescription`; send `stream_info` unless `stream_info_sent` (REQ-18). If AL-DSC has a key for the service: `IDemux::set_key` for the video and audio PIDs (REQ-49). Open and start the TS filters on PID 0, the PMT PID, the video PID and the audio PID if present (REQ-19). |
+| S8 | PMT parsed (AL-PSI) | Store the `StreamDescription`; send `stream_info` unless `stream_info_sent` (REQ-18). If AL-DSC has a key for the service: `ICaSystem::start_descrambling` for the video and audio PIDs (REQ-49); if it returns `false`, `EV-FILTER-FAIL` (T-34). Open and start the TS filters on PID 0, the PMT PID, the video PID and the audio PID if present (REQ-19). |
 | S9 | First packet of the video TS filter with a payload of at least 16 bytes | AL-DSC decides protection from `scrambled` (REQ-44). **Clear:** `write_enabled = true`. **Protected, no key:** REQ-45 → `key_required` (`no_key`). **Protected, key set:** state `validating_key`; the stream deadline keeps running. |
 | S10 | Video packets with `payload_unit_start_indicator = 1` while `validating_key` | AL-DSC checks the decrypted payload (REQ-51). 3 passes → key accepted, `write_enabled = true` (held segments are written, REQ-52). A failure → REQ-53 → `key_required` (`key_rejected`). |
 | S11 | Every TS filter packet | AL-OUT `feed(packet)` (REQ-22 – REQ-24); while `write_enabled` is false, complete segments are held in memory. |
@@ -1924,7 +1963,7 @@ The playback session is the main state-dependent operation of the system [GUIDEL
 1. **One current session.** Exactly one session is current. `play` always creates a new session; only `set_key` restarts the current one (T-24, T-33).
 2. **Generation check first.** A task whose generation is not the current one is discarded before the table is consulted (Section 4.2.2). Events that the table does not list for a state are ignored and logged at level `Debug`.
 3. **Data path in `starting`.** The head-end may send RTP before AL-SES has processed its `/start` response. `EV-LOCKED`, `EV-PAT`, `EV-PMT` and `EV-PMT-NOVIDEO` are listed for `starting` in the table (T-09, T-11 – T-13). `EV-VIDEO1`, `EV-KEY-OK`, `EV-KEY-BAD` and `EV-SEG1` are also accepted in `starting`: there they execute only the data-path actions of the transition they would take after the response — the PES checks (T-15), setting `write_enabled` (T-16, T-19), output to AL-OUT, and cancelling the stream deadline as soon as the decisions it waits for are made (T-16, T-19; in `starting` also at `EV-VIDEO1` without a key and at `EV-KEY-BAD`, so that a late `/start` response, at most 2000 ms, cannot turn a decided rejection into `INVALID_STREAM`) — and record their result in the flags `protection`, `key_result` and `first_segment_listed` (`locked` is set by T-09). The rest of these transitions — setting `protected`, the change of state, RELEASE and discarding a rejected key (T-14, T-17) — is deferred and applied by T-06 when `EV-START-OK` arrives; only the resulting state is sent as `session_state`. If `/start` fails instead (T-08), the flags are dropped with the attempt; a key that is rejected only in a flag stays stored.
-4. **RELEASE.** Leaving the active part of the machine (to `key_required`, `error` or `stopped`) always executes the procedure RELEASE, in this order: cancel all timers and pending HTTP requests of the attempt; close all its demux filters (`IDemux::close_filter`) and clear the descrambler keys (`IDemux::clear_keys`); `untune()`; AL-OUT `close()` (held data discarded, `IHlsStore::close_session`); if a head-end session exists, `POST /stop` for it (its response is only logged) and forget its id. RELEASE keeps the session number and the start point (D-14).
+4. **RELEASE.** Leaving the active part of the machine (to `key_required`, `error` or `stopped`) always executes the procedure RELEASE, in this order: cancel all timers and pending HTTP requests of the attempt; close all its demux filters (`IDemux::close_filter`) and clear the descrambler keys (`ICaSystem::stop_descrambling`); `untune()`; AL-OUT `close()` (held data discarded, `IHlsStore::close_session`); if a head-end session exists, `POST /stop` for it (its response is only logged) and forget its id. RELEASE keeps the session number and the start point (D-14).
 5. **Active states** are `starting`, `waiting_stream`, `validating_key`, `playing` and `no_signal`; only they own PAL resources. `idle`, `key_required`, `error` and `stopped` own none (after RELEASE), so no data, timer or keepalive event can reach them except through rule 2.
 
 #### 4.3.2 Events
@@ -1936,7 +1975,7 @@ The playback session is the main state-dependent operation of the system [GUIDEL
 | `EV-SETKEY` | AL-API (`set_key`) | A key in the correct format for `service_id`; already stored by AL-DSC when the event reaches AL-SES. |
 | `EV-INFO-OK` / `EV-INFO-ERR` | AL-SVC | Service info available / not available (`MW_UNREACHABLE` or `SERVICE_NOT_FOUND`). |
 | `EV-TUNE-FAIL` | `ITuner::tune` returned `false` | The UDP port cannot be opened. |
-| `EV-FILTER-FAIL` | `IDemux::open_filter` returned 0 or `start_filter` returned `false` (T-03, T-11, T-12) | A demux filter cannot be created or started. |
+| `EV-FILTER-FAIL` | `IDemux::open_filter` returned 0 or `start_filter` returned `false` (T-03, T-11, T-12), or `ICaSystem::start_descrambling` returned `false` (T-12) | A demux filter cannot be created or started, or the descrambling cannot be prepared. |
 | `EV-START-OK` | AL-HEC | `/start` answered `200` (`session_id`, `start_time`). |
 | `EV-START-ERR` | AL-HEC | `/start` answered with an error code, or failed (`HEADEND_UNREACHABLE`). |
 | `EV-LOCKED` / `EV-UNLOCKED` | Tuner status (REQ-13) | First accepted RTP data / 3 s without accepted RTP data. |
@@ -2013,7 +2052,7 @@ stateDiagram-v2
 | T-14 | `waiting_stream` | `EV-VIDEO1` [protected, no key set at T-12] | `protected = true`; RELEASE (REQ-45: no segment written). | `key_required` (`no_key`) | — |
 | T-15 | `waiting_stream` | `EV-VIDEO1` [protected, key set at T-12] | `protected = true`; AL-DSC starts checking PES starts (S10). | `validating_key` | — |
 | T-16 | `validating_key` | `EV-KEY-OK` | Cancel the stream deadline; `key_result = accepted`; AL-OUT `write_enabled = true` (held segments written, REQ-52). | `validating_key` | — |
-| T-17 | `validating_key` | `EV-KEY-BAD` | AL-DSC discards the key of the service; RELEASE (includes `clear_keys`, REQ-53). | `key_required` (`key_rejected`) | — |
+| T-17 | `validating_key` | `EV-KEY-BAD` | AL-DSC discards the key of the service; RELEASE (includes `stop_descrambling`, REQ-53). | `key_required` (`key_rejected`) | — |
 | T-18 | `waiting_stream` [clear], `validating_key` [`key_result = accepted`] | `EV-SEG1` | `playing_since = unix_time_s()` (S12). | `playing` | — |
 | T-19 | `waiting_stream` | `EV-VIDEO1` [clear] | `protected = false`; cancel the stream deadline; AL-OUT `write_enabled = true`. | `waiting_stream` | — |
 | T-20 | `waiting_stream` | `EV-T-NODATA` | — (session continues, keepalives continue). | `no_signal` (`no_data_at_start`) | — |
@@ -2097,8 +2136,9 @@ Rules of the MVP structure:
 | `context` | `PLAYBACK`, `NUMBER_ENTRY`, `SERVICE_LIST`, `EPG`, `KEY_DIALOG` (4.4.3) | presenters |
 | `zapTarget` | service id shown in the zap banner while the 300 ms debounce runs, or `null` | playback presenter |
 | `seekDistance` | distance from live in whole seconds accumulated by `←` / `→` while the 500 ms timer runs, or `null` | playback presenter |
-| `startingAt` | `now()` at which the last `session_state` `starting` of the current session arrived, or `null` | session presenter |
+| `startingAt` | `now()` at which a `session_state` `starting` arrived that restarts the current session after `set_key` (T-24, T-33: the second and every later `starting` of the session), or the time of an adoption (Section 4.4.4); otherwise `null` | session presenter |
 | `playDistance` | distance of the last `play` sent: 0 for `"live"`, otherwise `floor(now) − start` | every `play` |
+| `playAt` | `floor(now)` at which the last `play` was sent, or `null` after an adoption | every `play` |
 | `numberBuffer` | string of 1 – 3 digits | number-entry presenter |
 | `listIndex`, `epgService`, `epgEvent` | selection in the service list and the EPG | list / EPG presenters |
 | `keyBuffer` | typed key characters (0 – 32), `keyDialogTitle` | key-dialog presenter |
@@ -2109,7 +2149,7 @@ Rules of the MVP structure:
 
 - **Mode:** `ARCHIVE` if `session.start` is an integer, otherwise `LIVE`.
 - **Playback position** (REQ-43, Section 3.6.3): `startTime + (now − firstPictureAt)` in ARCHIVE mode (`startTime` while `firstPictureAt` is `null`), `now` in LIVE mode; the distance from live is `now − position`. `firstPictureAt`, and not the time of the first `session_state` `playing` (`playingSince`), is used, because the picture appears 1 – 2 s after that event (the player first loads and buffers the segment); otherwise the shown time would run ahead of the burned-in time code (NFR-04).
-- **Seek base** (REQ-39): if `session` and `startingAt` are set, 0 for `session.start = "live"` and otherwise `floor(startingAt − session.start)`; otherwise `playDistance`.
+- **Seek base** (REQ-39): if `session` is set: 0 for `session.start = "live"`; otherwise `floor(startingAt − session.start)` if `startingAt` is set, else `playAt − session.start` (equal to `playDistance` unless the AL clamped the start point, REQ-41). If `session` is not set: `playDistance`.
 - **Protection status** of the info dialog (REQ-27): `Clear` if `session.protected === false`; `Protected – key OK` if `protected === true` and the state is `playing` or `no_signal`; `Protected – key required` if the state is `key_required`; no protection line in every other case (`protected === null`, or `protected === true` in another state, for example while a key is being checked in `validating_key`).
 - **Persistent status message** (shown until the condition ends, highest priority first): "No signal" while `connected` is `false` (ER-34, Section 4.8); "Server not reachable" while `services` is empty and `mwReachable` is `false` (REQ-04); "No signal" while the state is `no_signal` (REQ-20); the message of Section 3.10 for `session.error.code` while the state is `error`, "No signal" for codes without a message (REQ-21); "Protected service – press K to enter the key" while the state is `key_required` and `keyDialogCancelled` is `true` (REQ-48).
 
@@ -2169,7 +2209,7 @@ Keys not listed for a context are ignored (REQ-60). The key dialog shows `keyBuf
 
 #### 4.4.4 Reaction to the middleware (APP-PRS `session.js`)
 
-**Sending `play`.** Every `play` stores its request id in `lastPlayId`, sets `currentServiceId`, clears `seekDistance`, `startingAt`, `zapTarget`, `keyDialogCancelled`, sets `playDistance` and `session = null` and shows the info dialog (REQ-27). When the response arrives and its id equals `lastPlayId`, `session = {number: result.session, state: "starting", …}`; a response to an older `play` is ignored. AL-API sends the response to `play` before the first event of the new session (T-01, Section 4.3.4), so no event of the new session can arrive before its number is known. Every `session_state` `starting` of the current session sets `startingAt = now()`.
+**Sending `play`.** Every `play` stores its request id in `lastPlayId`, sets `currentServiceId`, clears `seekDistance`, `startingAt`, `zapTarget`, `keyDialogCancelled`, sets `playDistance`, `playAt` and `session = null` and shows the info dialog (REQ-27). When the response arrives and its id equals `lastPlayId`, `session = {number: result.session, state: "starting", …}`; a response to an older `play` is ignored. AL-API sends the response to `play` before the first event of the new session (T-01, Section 4.3.4), so no event of the new session can arrive before its number is known. The first `session_state` `starting` of the current session leaves `startingAt` unchanged; the second and every later one (a restart after `set_key`, T-24, T-33) sets `startingAt = now()`.
 
 | Message | Condition | Reaction |
 |---|---|---|
@@ -2191,7 +2231,7 @@ Keys not listed for a context are ignored (REQ-60). The key dialog shows `keyBuf
 
 **Connection loss (REQ-57).** When the WebSocket closes, `connected = false`, all pending calls are rejected and APP-MWC reconnects every 2 s. After reconnecting, the APP sends `get_status` and `get_services` and adopts the returned session.
 
-**Adopting a session** (after a reconnect, and after a rejected `play`). If `get_status` returns `idle`, the APP starts service number 1 as in REQ-03. Otherwise the returned data become `session`, `currentServiceId` is its `service_id` and `lastPlayId` is cleared. If `startingAt` is `null`, it becomes `playing_since` of the returned data, or `now()` if that is `null`. Then:
+**Adopting a session** (after a reconnect, and after a rejected `play`). If `get_status` returns `idle`, the APP starts service number 1 as in REQ-03. Otherwise the returned data become `session`, `currentServiceId` is its `service_id` and `lastPlayId` is cleared. `playAt` becomes `null`. If `startingAt` is `null`, it becomes `playing_since` of the returned data, or `now()` if that is `null`. Then:
 
 - if a player of this session exists (`playerSession = session.number`), it is kept;
 - otherwise, if the session has already been playing (`playing_since ≠ null`, state `playing` or `no_signal`), the APP sends `play` for the same service from the current playback position: `"live"` for a live session, otherwise `start_time + (now − playing_since)`. A player created in the middle of a session would begin with the oldest listed segment, not at the position of the viewer (REQ-25), so the session is requested again from that position;
@@ -2294,7 +2334,7 @@ Notes:
 |---|---|---|---|
 | Tuning (UDP port, SSRC, B1, B2) | T-03 | AL-SES through `ITuner` | RELEASE (`untune`), or the next T-03 |
 | Section and TS filters (B3) | T-03, T-11, T-12 | AL-PSI, AL-DSC through `IDemux` | RELEASE (`close_filter`) |
-| Descrambler key of the attempt | T-12 | AL-DSC through `IDemux` | RELEASE (`clear_keys`) |
+| Descrambler key of the attempt | T-12 | AL-DSC through `ICaSystem` (PAL-CA loads it through `IDemux`) | RELEASE (`stop_descrambling`) |
 | HLS session directory (B5 – B7) | T-03 (`open(n)`) | AL-OUT through `IHlsStore` | RELEASE (`close_session`) |
 | Head-end session (B10 on the operator side) | T-06 | AL-SES through AL-HEC | RELEASE (`POST /stop`), head-end expiry after 15 s (REQ-68) |
 | hls.js instance and MSE buffers (B8) | First `playing` of the session | APP-VIEW | Next first `playing`, `key_required`, `error`, `stopped` (Section 4.4.4) |
@@ -2363,6 +2403,7 @@ sequenceDiagram
     participant SES as AL-SES
     participant PSI as AL-PSI
     participant DSC as AL-DSC
+    participant CA as PAL-CA (ICaSystem)
     participant SDK as PAL-SDK (ITuner, IDemux)
     participant HAL as HAL (TUN, DMX, DSC)
     participant HE as Head-end
@@ -2386,7 +2427,8 @@ sequenceDiagram
     PSI->>SES: EV-PMT(StreamDescription) - T-12
     SES->>SES: stream_info to AL-API (REQ-18)
     opt key stored for the service
-        DSC->>SDK: set_key([256, 257], key)
+        DSC->>CA: start_descrambling([256, 257], key)
+        CA->>SDK: set_key([256, 257], key) - key slot
         SDK->>HAL: descrambler key for PIDs 256, 257
     end
     DSC->>SDK: open_filter({Ts, 0}), ({Ts, 4096}), ({Ts, 256}), ({Ts, 257}), start_filter for each
@@ -2423,7 +2465,7 @@ sequenceDiagram
     PRS->>MWC: call("play", {"service_id": "svc-2", "start": "live"})
     MWC->>API: command id 7 play
     API->>SES: play - T-01
-    SES->>PAL: RELEASE of session 11 (close filters, clear_keys, untune, close_session)
+    SES->>PAL: RELEASE of session 11 (close filters, stop_descrambling, untune, close_session)
     SES->>HEC: stop(hs-000016)
     API->>MWC: session_state 11 stopped
     API-->>MWC: response id 7 {"session": 12}
@@ -2517,7 +2559,7 @@ sequenceDiagram
     PRS->>MWC: call("play", {"service_id": "svc-3", "start": T})
     MWC->>API: command play
     API-->>MWC: response {"session": 14}
-    Note over SES,HE: starting, /start with T, waiting_stream, PSI as in 4.6.2 - no key stored, no set_key
+    Note over SES,HE: starting, /start with T, waiting_stream, PSI as in 4.6.2 - no key stored, no start_descrambling
     PAL-->>DSC: first video packet, scrambled true
     DSC->>SES: EV-VIDEO1 protected, no key - T-14
     SES->>PAL: RELEASE (filters, untune, close_session)
@@ -2535,7 +2577,7 @@ sequenceDiagram
     API->>MWC: session_state 14 starting
     SES->>HE: POST /start {"service_id": "svc-3", "start": T, "ssrc": new}
     HE-->>SES: 200 {"start_time": T}
-    Note over SES,PAL: PSI as in 4.6.2, set_key([video, audio], key) before the TS filters
+    Note over SES,PAL: PSI as in 4.6.2, start_descrambling([video, audio], key) through PAL-CA before the TS filters
     PAL-->>DSC: first video packet, scrambled true (decrypted with the stored key)
     DSC->>SES: EV-VIDEO1 protected, key set - T-15
     API->>MWC: session_state 14 validating_key
@@ -2543,7 +2585,7 @@ sequenceDiagram
     DSC->>DSC: payload does not start with 00 00 01 (D-11)
     DSC->>SES: EV-KEY-BAD - T-17
     DSC->>DSC: discard the key of svc-3
-    SES->>PAL: RELEASE (clear_keys, filters, untune, close_session, held segments discarded)
+    SES->>PAL: RELEASE (stop_descrambling, filters, untune, close_session, held segments discarded)
     SES->>HE: POST /stop
     API->>MWC: session_state 14 key_required, reason key_rejected, start T
     PRS->>PRS: key dialog, title "Incorrect decryption key" (REQ-46)
@@ -2866,7 +2908,7 @@ Because the session keeps sending in real time from `T` and step 4 never shifts 
 | ER-23 | TS packet without sync byte; continuity counter discontinuity | HAL-DMX (HAL) | Packet dropped / passed on; `sync_errors` / `cc_errors` counted | — | — | REQ-15 |
 | ER-24 | PSI section with invalid CRC-32, wrong `table_id` or length; section longer than 4 096 bytes | AL-PSI (AL), HAL-DMX (HAL) | Section discarded and logged; the next repetition (≤ 100 ms) is used | — | Automatic; if no valid PAT / PMT arrives, ER-25 | REQ-16, REQ-17 |
 | ER-25 | PMT without a video stream, or no protection / key decision within 3 s after `Locked` | AL-PSI / AL-SES (AL) | T-13 / T-21 → `error` (`INVALID_STREAM`); a stored key is kept | "No signal" | New `play` | REQ-17; REQ-51 |
-| ER-26 | Tuner cannot open the UDP port; a demux filter cannot be created or started; HLS file cannot be written | PAL-SDK / PAL-FS (PAL) → AL-SES | T-04 / T-34 / T-30 → `error` (`RECEIVER_ERROR`) | "No signal" | New `play` | Section 3.10 |
+| ER-26 | Tuner cannot open the UDP port; a demux filter cannot be created or started; the CA SDK refuses the descrambling (`start_descrambling` returns `false`); HLS file cannot be written | PAL-SDK / PAL-CA / PAL-FS (PAL) → AL-SES | T-04 / T-34 / T-30 → `error` (`RECEIVER_ERROR`) | "No signal" | New `play` | Section 3.10 |
 | ER-27 | AL task queue full (data tasks) | AL callback (AL) | New data tasks dropped and counted, warning at most once per second; no state change | Possibly a short picture disturbance | Automatic when the worker catches up | Section 4.5, B4 |
 | ER-28 | No key-frame start within 2 s of content | AL-OUT (AL) | Segment discarded with a warning; next key-frame start used | Possibly a short freeze | Automatic | Section 4.5, B5 |
 | **Protection and keys** | | | | | | |
@@ -3160,7 +3202,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-111 | REQ-44 | T-14, T-15, T-19 | Video TS packets built by the helper: (a) all `scrambled = false`; (b) first an adaptation-only packet and a packet with 10 payload bytes, both `scrambled = false`, then a packet with 184 payload bytes `scrambled = true` | 1. Feed (a), (b) as the video TS filter | (a) protection `clear`; (b) protection `protected`: the first two packets are not used for the decision | TESTOUT |
 | TST-112 | REQ-49; ER-32 | — | Keys K3, K3L, KF1, KF2 (Section 5.2.2) | 1. `set_key` with each | K3 and K3L stored as the same 16 bytes `3A 7F … 28`; KF1, KF2 rejected with `INVALID_KEY_FORMAT`, nothing stored | TESTOUT |
 | TST-113 | REQ-51; D-11 | T-15, T-16 | Content: `svc-3.enc.ts` through the fake demux with K3 | 1. Play `svc-3` with K3 stored; 2. count the checked PES starts | `EV-KEY-OK` after exactly 3 checked video PES starts received with `scrambled = true`; PES starts with a payload shorter than 16 bytes are not counted | TESTOUT |
-| TST-114 | REQ-51, REQ-53, REQ-54; US-16 AC4 | T-17 | Content: `svc-3.enc.ts` with KX; with K4 | 1. Play with KX; 2. play with K4 stored for `svc-3` | `EV-KEY-BAD` at the first checked PES start in both cases; the key of `svc-3` is removed from the key store; `clear_keys` is called | TESTOUT |
+| TST-114 | REQ-51, REQ-53, REQ-54; US-16 AC4 | T-17 | Content: `svc-3.enc.ts` with KX; with K4 | 1. Play with KX; 2. play with K4 stored for `svc-3` | `EV-KEY-BAD` at the first checked PES start in both cases; the key of `svc-3` is removed from the key store; `stop_descrambling` is called | TESTOUT |
 | TST-115 | REQ-54 | — | K3 stored for `svc-3` | 1. Look up the key of `svc-4`; 2. reject the key of `svc-4` after storing K4; 3. look up `svc-3` | 1: no key; 2: only the `svc-4` entry removed, its 16 bytes overwritten with zeros (test hook of the key store); 3: K3 still stored | TESTOUT |
 | TST-116 | REQ-55 | — | K3, K4; the complete fake-logger output of TST-112 – TST-115 and TST-139 – TST-141 | 1. Search all recorded log lines for the patterns of Section 5.2.2 | No full key in any line; lines that refer to a key contain `3A7F…` or `C04E…` only | TESTOUT |
 
@@ -3183,14 +3225,14 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-131 | REQ-12, REQ-14 | T-01, T-03, T-06, T-09, T-11, T-12, T-19, T-18; 4.6.3 | Clear content `svc-1.ts` in the fake demux; fake head-end answers the example of 3.3.1 | 1. `play svc-1 live`; 2. run the queue | Response `{"session": 1}` before the first event of session 1; calls in the order `untune`, `tune({5004, ssrc})`, `open_session(1)`, PAT filter, `POST /start` with the same `ssrc`; events `starting`, `waiting_stream`, `playing` | TESTOUT |
 | TST-132 | REQ-12 | Rule 3; T-06, T-19, T-17 | (a) As TST-131, but the fake HTTP client delivers the `/start` response only after all data events up to `EV-SEG1`; (b) content `svc-3.enc.ts` with KX stored, `/start` response delivered only after `EV-KEY-BAD` | 1. `play`; 2. run the queue; for (a) advance the clock 5 s after `Locked` | (a) Events `starting`, then directly `playing` with `protected: false` (no `session_state` before the `/start` response, no intermediate state sent); the stream deadline does not expire; (b) events `starting`, then directly `key_required` `key_rejected` with `protected: true`; KX removed only at the response; RELEASE including `POST /stop` for the session id of the response | TESTOUT |
 | TST-133 | REQ-21, REQ-41 | T-07, T-08; ER-10 – ER-13 | Fake head-end answers: (a) `FUTURE_TIME`, then `200`; (b) `OUT_OF_ARCHIVE`; (c) `INVALID_REQUEST`; (d) transport failure | 1. `play svc-1` with `T = now − 10` for each case | (a) second `/start` with `"live"`, `session_state.start` = `"live"`; (b) `error` `OUT_OF_ARCHIVE`; (c) `error` `INVALID_REQUEST`; (d) `error` `HEADEND_UNREACHABLE` | TESTOUT |
-| TST-134 | — (error paths) | T-04, T-05, T-34; ER-08, ER-26 | (a) fake tuner `tune` returns `false`; (b) `GET /services/svc-1` answers `404`; (c) it fails; (d) fake demux `open_filter` returns 0 for the PAT filter; (e) for the PMT filter, after the `/start` response; (f) for the first TS filter, after the `/start` response | 1. `play svc-1 live` | (a) `error` `RECEIVER_ERROR`; (b) `error` `SERVICE_NOT_FOUND`; (c) `error` `MW_UNREACHABLE`; no `POST /start` in (a) – (d); (d) – (f) `error` `RECEIVER_ERROR` with RELEASE, in (e) and (f) with `POST /stop` | TESTOUT |
+| TST-134 | — (error paths) | T-04, T-05, T-34; ER-08, ER-26 | (a) fake tuner `tune` returns `false`; (b) `GET /services/svc-1` answers `404`; (c) it fails; (d) fake demux `open_filter` returns 0 for the PAT filter; (e) for the PMT filter, after the `/start` response; (f) for the first TS filter, after the `/start` response; (g) content `svc-3.enc.ts` with K3 stored, fake CA SDK `start_descrambling` returns `false` | 1. `play svc-1 live`; in (g) `play svc-3 live` | (a) `error` `RECEIVER_ERROR`; (b) `error` `SERVICE_NOT_FOUND`; (c) `error` `MW_UNREACHABLE`; no `POST /start` in (a) – (d); (d) – (g) `error` `RECEIVER_ERROR` with RELEASE, in (e) – (g) with `POST /stop` | TESTOUT |
 | TST-135 | REQ-41 | T-01 | Clock at `t = 1795000000` | 1. `play` with `T` = `t − 8000`, `t − 7195`, `t − 60`, `t`, `t + 100` | `session_state.start` and `/start` body: `t − 7195`, `t − 7195`, `t − 60`, `"live"`, `"live"` | TESTOUT |
 | TST-136 | REQ-20 | T-20, T-10, T-32; ER-19 | `/start` answers `200`, no tuner status | 1. Advance the clock 4 999 ms; 2. advance 1 ms; 3. `Unlocked`; 4. `Locked` | 1: still `waiting_stream`; 2: `no_signal` `no_data_at_start`; 3: no change; 4: `waiting_stream` | TESTOUT |
 | TST-137 | REQ-20 | T-22, T-23; ER-20 | Session `playing` | 1. `Unlocked`; 2. check the HLS store; 3. `Locked` | 1: `no_signal` `data_lost`; 2: directory and files kept, no `close_session`; 3: `playing`, no new session number | TESTOUT |
 | TST-138 | REQ-17; REQ-51 (deadline) | T-13, T-21; ER-25 | (a) content `test/novideo.ts`; (b) `Locked`, PAT, PMT, but no video packet; K3 stored | 1. Play; for (b) advance the clock 3 000 ms after `Locked` | (a) `error` `INVALID_STREAM` after `EV-PMT-NOVIDEO`; (b) `error` `INVALID_STREAM` exactly at 3 000 ms; K3 still stored | TESTOUT |
-| TST-139 | REQ-45; US-14 AC1 | T-14; RELEASE | Content `svc-3.enc.ts`, no key stored, `play svc-3` with `T = t − 600` | 1. Play; 2. record the calls | `key_required` `no_key`, `start` = `T`; RELEASE in the order: timers and HTTP cancelled, filters closed, `clear_keys`, `untune`, `close_session`, `POST /stop`; no `write_file` call during the whole session | TESTOUT |
+| TST-139 | REQ-45; US-14 AC1 | T-14; RELEASE | Content `svc-3.enc.ts`, no key stored, `play svc-3` with `T = t − 600` | 1. Play; 2. record the calls | `key_required` `no_key`, `start` = `T`; RELEASE in the order: timers and HTTP cancelled, filters closed, `stop_descrambling`, `untune`, `close_session`, `POST /stop`; no `write_file` call during the whole session | TESTOUT |
 | TST-140 | REQ-49, REQ-52, REQ-18; D-14; US-14 AC4 | T-24, T-15, T-16, T-18 | State after TST-139 | 1. Advance the clock 120 s; 2. `set_key svc-3 K3` | Same session number, new SSRC (≠ previous), `POST /start` with `start` = `T` (not `T + 120`); events `starting`, `waiting_stream`, `validating_key`, `playing`; no second `stream_info` for the session; first segment written only after `EV-KEY-OK` | TESTOUT |
-| TST-141 | REQ-53; US-16 AC2, AC3 | T-17, T-24 | State after TST-139 | 1. `set_key` KX; 2. advance 120 s; 3. `set_key` K3 | 1: `validating_key`, then `key_required` `key_rejected`, KX removed, `clear_keys`, held data discarded, `POST /stop`; 3: `/start` with `start` = `T`, then `playing` | TESTOUT |
+| TST-141 | REQ-53; US-16 AC2, AC3 | T-17, T-24 | State after TST-139 | 1. `set_key` KX; 2. advance 120 s; 3. `set_key` K3 | 1: `validating_key`, then `key_required` `key_rejected`, KX removed, `stop_descrambling`, held data discarded, `POST /stop`; 3: `/start` with `start` = `T`, then `playing` | TESTOUT |
 | TST-142 | REQ-49 | T-25, T-33, T-12 | Content `svc-3.enc.ts`; KX stored | 1. `set_key` K3 while `starting` before `EV-PMT`; 2. new session with KX; `set_key` K3 while `validating_key`; 3. `set_key svc-4 K4` while `svc-3` plays | 1: no restart, K3 set on the descrambler at T-12, `playing`; 2: restart (same number, new generation and SSRC), validation with K3, `playing`, K3 stored (not removed); 3: K4 stored, `svc-3` session unchanged | TESTOUT |
 | TST-143 | REQ-56; US-18; HLR-10 | T-01, rule 2; 4.6.6 | `play svc-4` with the `/start` response held back | 1. `play svc-3`; 2. deliver the old `/start` response, a filter-data task, a timer expiry and a tuner status of the old generation | `http.cancel` of the pending `/start`, filters closed, `close_session(old)`, `stopped` for the old session, then events of the new session only; none of the old tasks changes state or produces an event | TESTOUT |
 | TST-144 | REQ-56 | T-01, T-02 | Sessions in `key_required` and in `error` | 1. `play` in each; 2. `stop` in `playing`; 3. `stop` in `key_required` and in `error` | 1: `stopped` sent for the old session, then the new session starts; 2: RELEASE, `stopped`; 3: `stopped`, no PAL call | TESTOUT |
@@ -3236,6 +3278,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-224 | REQ-23; HLR-17 | B7 | `IHlsStore` on a temporary `hls_dir` with old files | 1. `Platform::start()`; 2. `open_session(1)`; 3. a reader thread reads `seg-0.ts` in a loop while `write_file` writes it 100 times with 1 MB; 4. `remove_file` of a missing file; 5. `close_session(1)` | 1: `hls_dir` empty; 3: the reader only ever sees a missing file or the complete 1 MB file; 4: `true`; 5: directory removed | TESTOUT |
 | TST-225 | Section 3.9.2 (`IClock`, `ILogger`); NFR-13 | — | — | 1. Timers of 50, 100, 1 000 ms, one cancelled; 2. 4 threads × 1 000 log lines | 1: each fires once, not earlier, at most 20 ms late; the cancelled one never; 2: 4 000 complete lines matching `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3} (DEBUG\|INFO\|WARN\|ERROR) \[[^\]]+\] ` | TESTOUT |
 | TST-226 | Section 3.9.1 rule 4 | — | Platform with tuner receiving, timers running, a WebSocket client connected | 1. `Platform::stop()` | No callback of any interface after the return | TESTOUT |
+| TST-227 | REQ-49, REQ-53; Section 3.9.2 (CA SDK); R6 | — | `CaSystem` of PAL-CA over a recording `IDemux`; then `Platform::ca()` from `create_platform` with a test configuration; K3 (Section 5.2.2); TS packets of PIDs 256 and 257 encrypted by the D-04 reference function of the test helper | 1. `start_descrambling` with an empty PID list, without a list, with PID 8192 and without a key; 2. with PID 8191, then with PIDs 256, 257 and K3; 3. `stop_descrambling`; 4. through `Platform::ca()`: start for 256, 257, feed encrypted video and audio packets through the tuner; stop, feed again | 1: `false` each time, no `set_key` call; 2: `true`, `IDemux::set_key` with exactly these PIDs and K3; 3: one `IDemux::clear_keys`; 4: video and audio delivered decrypted while started, unchanged with scrambling bits `'10'` after stop; the log has `descrambling started for PIDs 256,257` and `descrambling stopped` and no key material | TESTOUT |
 
 #### 5.3.4 Operator side — WP-PAL; SRV-PKG: WP-APP (`TST-3xx`)
 
@@ -3274,7 +3317,7 @@ The negative tests use these inputs. They are produced by the helper scripts of 
 | TST-410 | REQ-29 – REQ-31 | 4.4.5 volume | Initial model | 1. `+` ×6; 2. `-` ×20; 3. `+` ×3, `M`, `+`; 4. `M`; 5. `play` and a new player | 1: volume 100 (clamped), indicator hidden 2 s after the last key; 2: 0; 3: muted with indicator, then unmuted at 40; 4: muted, the indicator stays while muted; 5: volume and mute applied to the new `<video>` element unchanged | TESTOUT |
 | TST-411 | REQ-33 – REQ-36 | — | Fixed clock `t = 1795000000`; `svc-3` current in ARCHIVE at `T = 1794999600` | 1. `E`; 2. `↓`, `→`, `←`, `↑`; 3. render marks; 4. EPG with no events for `svc-2`; `get_epg` error | 1: `get_epg` `from = t − 7200`, `to = t + 7200`; selection `svc-3` / `Premium Morning`; 2: moves between services keeping the time, and between events; selected event's title, times, description and availability shown; 3: `in_archive` true → "available", past with false → "not available", future → no mark; 4: "No information" for `svc-2`; for all services on error | TESTOUT |
 | TST-412 | REQ-37, REQ-38 | ER-09 | EPG open as TST-411 | 1. `ENTER` on the running event; 2. on an available past event; 3. on the event of `start` 1794992700; 4. on a future event | 1: `play` with its `start` 1794999900 (not `"live"`), EPG closed; 2: `play` with its start; 3: toast "Content not available in archive" for 3 s, EPG open, no `play`; 4: nothing | TESTOUT |
-| TST-413 | REQ-39, REQ-40 | 4.4.5 seek; 4.6.7 | Fixed clock `t`; LIVE `svc-1` | 1. `←` ×2, 500 ms; 2. in ARCHIVE at `t − 60`: `→` ×3 within 500 ms; 3. LIVE: `→`; 4. LIVE: `←`, `→`, 500 ms; 5. ARCHIVE: `B`; 6. LIVE: `B`; 7. ARCHIVE session of `T = t − 600`, `starting` at `t`, `key_required`, restart by `set_key` with `starting` at `t + 60`: `←` at `t + 70`, 500 ms; 8. `play` at `t` with `start = t − 300`, `←` at `t + 0.1` before its `starting`, 500 ms; 9. session with the clamped `session_state.start` = `t − 7195`, `starting` at `t`: `→`, 500 ms | 1: one `play` with `t − 60`; 2: one `play` `"live"`; 3: nothing; 4: `play "live"` (distance 0); 5: `play "live"`; 6: nothing; 7: one `play` with `T − 20`; 8: one `play` with `t − 330`; 9: one `play` with `t − 7165` | TESTOUT |
+| TST-413 | REQ-39, REQ-40 | 4.4.5 seek; 4.6.7 | Fixed clock `t`; LIVE `svc-1` | 1. `←` ×2, 500 ms; 2. in ARCHIVE at `t − 60`: `→` ×3 within 500 ms; 3. LIVE: `→`; 4. LIVE: `←`, `→`, 500 ms; 5. ARCHIVE: `B`; 6. LIVE: `B`; 7. ARCHIVE session of `T = t − 600`, `starting` at `t`, `key_required`, restart by `set_key` with `starting` at `t + 60`: `←` at `t + 70`, 500 ms; 8. `play` at `t` with `start = t − 300`, `←` at `t + 0.1` before its `starting`, 500 ms; 9. `play` at `t` with `start = t − 8000`, the clamped `session_state.start` = `t − 7195`, `starting` at `t`: `→`, 500 ms; 10. `play` at `t + 0.9` with `start = t − 60`, `starting` at `t + 1.1`: `→` ×2, 500 ms | 1: one `play` with `t − 60`; 2: one `play` `"live"`; 3: nothing; 4: `play "live"` (distance 0); 5: `play "live"`; 6: nothing; 7: one `play` with `T − 20`; 8: one `play` with `t − 330`; 9: one `play` with `t − 7165`; 10: one `play` `"live"` | TESTOUT |
 | TST-414 | REQ-43 | 4.4.2 derived values | ARCHIVE session, `startTime = t − 90`, first `playing` of the session at APP time `a − 1.5 s`, first picture (`playing` event of the fake `<video>` element) at APP time `a` | 1. Advance 0, 1, 10 s | Position `HH:MM:SS` of `t − 90`, `t − 89`, `t − 80`; distance `−01:30` each time (advances with the clock); in LIVE only `LIVE` | TESTOUT |
 | TST-415 | REQ-46 – REQ-48 | 4.4.3 last row; ER-29 – ER-31 | `svc-3` session; contexts `EPG` with zap and seek timers running | 1. `key_required` `no_key`; 2. type `3a7f…` (32), `G`, `L`, `E`, `B` and a 33rd character; 3. `BACKSPACE`, `ENTER` with 31, then 32; 4. `key_required` `key_rejected`; `ESC`; 5. `K` | 1: timers cancelled, dialog "Enter the decryption key"; 2: 32 hex characters accepted (upper case), `G`/`L` ignored, `E`/`B` as characters, no playback shortcut, 33rd ignored, display `•` with `n/32`; 3: `ENTER` with 31 ignored, with 32 `set_key` with the typed key; 4: dialog "Incorrect decryption key", after `ESC` status "Protected service – press K to enter the key"; 5: dialog opens | TESTOUT |
 | TST-416 | — (ER-07, ER-32) | 4.4.4 response rows | — | 1. `play` answered `SERVICE_NOT_FOUND`; 2. `set_key` answered `INVALID_KEY_FORMAT` | 1: toast "Invalid service number" 3 s, then `get_status` and the returned session adopted; 2: key dialog reopened, title "Enter the decryption key" | TESTOUT |
@@ -3326,7 +3369,7 @@ Every process is started with the same command and configuration as in `scripts/
 | TST-524 | REQ-41, REQ-42, REQ-52; NFR-04 (indicative) | 4.6.4 | CFG-MW; `T` = start of the previous event of `svc-2` | 1. `play svc-2` with `T`; 2. extract the first video frame of `seg-0.ts` | `session_state.start` = `T`, `start_time` = `T`; first frame time code `T mod 600` ± 1 s | TESTOUT, PHOTO |
 | TST-525 | REQ-44 – REQ-46 (AL part), REQ-49 – REQ-54; D-14; US-14 – US-16 | 4.6.5; T-14, T-24, T-15, T-17, T-16, T-18 | CFG-MW; HLS checker; a listing of `/tmp/m15-hls/<n>/` every 50 ms; `T` = start of the previous event of `svc-3`; keys of 5.2.2 | 1. `play svc-3` with `T`; 2. `set_key` KX; 3. wait 60 s; `set_key` K3; 4. `play svc-3 "live"`; 5. `play svc-4 "live"`, `set_key svc-4 K3`, then `set_key svc-4 K4` | 1: `key_required` `no_key`, `start` = `T`; head-end log shows `/stop`; no segment file and no playlist at any listing; 2: `validating_key`, then `key_required` `key_rejected` within 3 s after the first RTP datagram of the attempt (middleware log); no segment ever written; 3: `starting` … `playing` with `start` = `T` and `start_time` = `T`; first frame of `seg-0.ts` shows `T mod 600` ± 1 s (not `T + 60`); 4: `playing` without `key_required`; 5: K3 rejected, K4 accepted | TESTOUT, LOG, PHOTO |
 | TST-526 | REQ-14, REQ-56; US-18; HLR-10 | 4.6.6; T-01, rule 2; ER-36 | CFG-MW | 1. `play svc-4 "live"`, after 50 ms `play svc-3 "live"`; 2. then 10 `play` commands alternating `svc-1` / `svc-2` at 100 ms intervals, the last one `svc-2` | After every `stopped` of a session no further event of it; the last session reaches `playing` with `service_id` `svc-2`; the head-end has exactly one session at the end (log); `/tmp/m15-hls` contains only the directory of the last session; middleware log: no error, dropped tasks of old generations only at `Debug` level | TESTOUT, LOG |
-| TST-527 | REQ-49 (concurrency) | T-25, T-33 | CFG-MW; KX stored for `svc-3` | 1. `play svc-3 "live"` and `set_key svc-3 K3` 20 ms later; 2. `play svc-3 "live"` with KX stored again, `set_key svc-3 K3` as soon as `validating_key` is received | 1 and 2: the session ends in `playing`; `key_rejected` is never reported; K3 is the stored key afterwards (a new `play svc-3` plays without `key_required`) | TESTOUT, LOG |
+| TST-527 | REQ-49 (concurrency) | T-25, T-33 | CFG-MW; KX stored for `svc-3` | 1. `play svc-3 "live"` and `set_key svc-3 K3` 20 ms later; 2. `play svc-3 "live"` with KX stored again, `set_key svc-3 K3` as soon as `stream_info` of the session is received (after `EV-PMT`, before the protection decision) | 1 and 2: the session ends in `playing`; `key_rejected` is never reported; K3 is the stored key afterwards (a new `play svc-3` plays without `key_required`) | TESTOUT, LOG |
 | TST-528 | REQ-20, REQ-69; US-19 AC1, AC3 | 4.6.8; T-22, T-26, T-28, T-29; ER-14, ER-15, ER-20 | CFG-MW; `svc-1` `playing` | 1. Stop P3 (SIGTERM); 2. wait 25 s; 3. start P3, `play svc-2 "live"`; 4. in a second run: stop P3 and start it again within 5 s | 1: `no_signal` `data_lost` 3 s ± 0.5 s after the last datagram; 2: `error` `HEADEND_UNREACHABLE` at the third failed keepalive, 15 s ± 0.5 s after the last successful keepalive; 3: `playing` without restarting P2; 4: `error` `HEADEND_UNREACHABLE` at the first keepalive after the restart (`SESSION_NOT_FOUND`), no `/stop` sent for it | TESTOUT, LOG |
 | TST-529 | REQ-20; D-08 | T-22, T-23; ER-20; 4.7.5 step 4 | CFG-MW; HLS checker; `svc-1` `playing` | 1. Suspend P3 for 5 s (SIGSTOP), then resume (SIGCONT); 2. extract the first video frame of the first new segment | 1: `no_signal` `data_lost`, then `playing` of the same session within 1 s after the first new datagram; no `error`; new segments are listed again, the first one after `#EXT-X-DISCONTINUITY`; head-end log: skip warning; 2: time code `now mod 600` ± 2 s (the missed 5 s were skipped, the timeline of D-08 is kept) | TESTOUT, LOG, PHOTO |
 | TST-530 | REQ-70; REQ-68; NFR-07 (part) | T-31; ER-17 | CFG-MW; `svc-1` `playing` | 1. SIGTERM to P2; 2. new run: SIGKILL to P2 | 1: head-end log `/stop` for the session; P2 exits with code 0 within 3 s; 2: head-end log `session expired` 15 – 16 s after the last keepalive | TESTOUT, LOG |
@@ -3418,7 +3461,7 @@ These tests measure the non-functional requirements of Section 2.4 in E3 with th
 | TST-709 | NFR-07; REQ-13 | ER-21 | PRE-2; "Demo One" live | 1. Send random datagrams (IN-08, random part) to UDP 5004 at 1 000 datagrams/s for 60 s during playback | Playback continues; `rtp_invalid` in the middleware statistics ≥ 59 000; no process terminated; no `no_signal` | TESTOUT, LOG |
 | TST-710 | NFR-07; REQ-69, REQ-68 | ER-02, ER-14, ER-15, ER-17 | PRE-2; "Demo One" live | 1. Stop P4, wait 10 s, start P4; 2. stop P3, wait 10 s, start P3; 3. zap `↑`; 4. kill P2 with SIGKILL and watch the head-end log | 1 – 3: no process other than the stopped one terminates; after both restarts the zap plays the next service without restarting the receiver; 4: the head-end stops sending (`session expired`) at most 16 s after the kill | TESTOUT, LOG |
 | TST-711 | NFR-08; HLR-16, HLR-17; REQ-55 | — | PRE-1; `tcpdump -i lo -w <capture>` started before `scripts/start.sh` | 1. Run the demo scenario of Section 5.8 (K3, KX and K4 entered); 2. `scripts/stop.sh`, stop `tcpdump`; 3. search every file under `logs/`, every file written during the run below the repository and below `/tmp` (by modification time), for the patterns of Section 5.2.2; 4. reassemble the TCP streams of the capture and decode the WebSocket frames of the connection to `/ws/control` (frames sent by the browser are masked with a random key, RFC 6455 Section 5.3, so they are unmasked before the search; a search of the raw stream would never find the key there); search all streams and UDP payloads for the patterns, separately inside and outside the WebSocket connection to `/ws/control`; 5. list `/tmp/m15-hls` | 3: no match; 4: no match outside `/ws/control`; at least one match inside it (proof that the search finds the keys); 5: empty; the capture file is deleted after the analysis | CAPTURE, TESTOUT |
-| TST-712 | NFR-10 | — | Fresh clone, build directory empty | 1. Build; run `ctest --test-dir build` and `node --test webui/tests/*.test.js`; 2. check that tests with the IDs of Section 5.3 exist for AL-PSI, AL-DSC, AL-OUT, AL-SES, HAL-TUN, HAL-DMX, HAL-DSC, every PAL module, SRV-PKG and SRV-ARC | 1: each of the three commands runs all tests of its part and reports 0 failures; 2: every listed module has at least one test function named with a `TST` ID | TESTOUT |
+| TST-712 | NFR-10 | — | Fresh clone, build directory empty | 1. Build; run `ctest --test-dir build` and `node --test webui/tests/*.test.js`; 2. check that tests with the IDs of Section 5.3 exist for AL-PSI, AL-DSC, AL-OUT, AL-SES, HAL-TUN, HAL-DMX, HAL-DSC, every PAL module (including PAL-CA), SRV-PKG and SRV-ARC | 1: each of the three commands runs all tests of its part and reports 0 failures; 2: every listed module has at least one test function named with a `TST` ID | TESTOUT |
 | TST-713 | NFR-11 | — | Fresh clone | 1. Build with `-Wall -Wextra` and save the build log; 2. list the imports of all Python test tools and compare them with `sys.stdlib_module_names`; 3. inspect `webui/` | 1: no line containing `warning:` in the build log; 2: no other module; 3: no build configuration, every script loaded as an ES module (`type="module"`), except the hls.js tag of Section 3.8 | TESTOUT |
 | TST-714 | NFR-12; HLR-23 | ER-37, ER-40 | PRE-1 | 1. `time scripts/start.sh`; 2. `scripts/stop.sh`; 3. occupy port 8081 with another process, run `scripts/start.sh`; 4. rename `webui/`, run `scripts/start.sh`; 5. break `middleware/main/middleware.json`, run `scripts/start.sh` | 1: picture of "Demo One" within 15 s; 2: no process left; 3: stops with a message naming the head-end; 4: stops with a message naming the Web application files; 5: stops with a message naming the middleware and the file; in 3 – 5 no component of the run is left running | TESTOUT, LOG |
 | TST-715 | NFR-13 | — | Logs of TST-711 | 1. Check every line of `logs/*.log` except `chromium.log` against the regular expression of TST-225 | One log file per component (`middleware`, `headend`, `mw_server`); every line matches | TESTOUT |
@@ -3486,11 +3529,11 @@ A high-level requirement is verified when all detailed requirements refined from
 | **REQ-46** | T | TST-415 | TST-525 | TST-616, TST-618, TST-626 |
 | **REQ-47** | T | TST-415 | — | TST-616 |
 | **REQ-48** | T | TST-415 | — | TST-616 |
-| **REQ-49** | T | TST-112, TST-140, TST-142 | TST-523, TST-525, TST-527 | TST-616, TST-626 |
+| **REQ-49** | T | TST-112, TST-140, TST-142, TST-227 | TST-523, TST-525, TST-527 | TST-616, TST-626 |
 | **REQ-50** | T | TST-215, TST-216, TST-217 | TST-512, TST-525 | — |
 | **REQ-51** | T | TST-113, TST-114, TST-138 | TST-525 | TST-617, TST-618, TST-626, TST-703 |
 | **REQ-52** | T | TST-125, TST-140 | TST-524, TST-525 | — |
-| **REQ-53** | T | TST-114, TST-141 | TST-525 | TST-618, TST-626 |
+| **REQ-53** | T | TST-114, TST-141, TST-227 | TST-525 | TST-618, TST-626 |
 | **REQ-54** | T | TST-114, TST-115 | TST-525 | TST-617, TST-618 |
 | **REQ-55** | I, T | TST-116 | — | TST-711 |
 | **REQ-56** | T | TST-143, TST-144 | TST-526 | TST-619, TST-719 |
@@ -3770,10 +3813,10 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
-| Unit | 100 | 75 | 0 | 25 | 0 |
+| Unit | 101 | 75 | 0 | 26 | 0 |
 | Integration | 23 | 7 | 0 | 16 | 0 |
 | Acceptance | 46 | 3 | 0 | 43 | 0 |
-| **Total** | 169 | 85 | 0 | 84 | 0 |
+| **Total** | 170 | 85 | 0 | 85 | 0 |
 
 Requirements verified: 4 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
 
@@ -3850,6 +3893,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-224** | Unit | passed | 2026-11-26 | 2fda787a | 4 test functions passed: `hls_dir` empty after `Platform::start()`; the reader saw only a missing or the complete 1 000 000-byte file during 100 writes; `remove_file` of a missing file → `true`; directory removed by `close_session` | `tests/evidence/TST-224/2026-11-26_2fda787a_testout.txt` |
 | **TST-225** | Unit | passed | 2026-11-27 | d49a08e6 | 5 test functions passed: 1: timers of 50, 100 and 1 000 ms fired once, late by 0.97, 0.48 and 0.91 ms (limit 0 – 20 ms), the cancelled one never; 2: 4 threads × 1 000 lines give 4 000 complete lines in the format of NFR-13 | `tests/evidence/TST-225/2026-11-27_d49a08e6_testout.txt` |
 | **TST-226** | Unit | passed | 2026-11-26 | 2fda787a | 3 test functions passed: with tuner, TS filter, timers, a WebSocket client and a pending HTTP request active, 0 callbacks of any interface after `Platform::stop()` returned | `tests/evidence/TST-226/2026-11-26_2fda787a_testout.txt` |
+| **TST-227** | Unit | not executed | — | — | — | — |
 | **TST-301** | Unit | passed | 2026-11-29 | 655130ed | 2 test functions passed: the 7 clear files have every property of Section 5.2.1 (duration 599.915 – 600.021 s, bitrate 3 499 796 – 3 499 907 bit/s); the 3 encrypted files have 1 program with the program number and PMT PID of their row (1 / 4096, 1 / 4096, 2 / 768), the video PID with `stream_type` 0x1B and the audio PID with 0x0F, and exactly the size of their clear input | `tests/evidence/TST-301/2026-11-29_655130ed_testout.txt`, `tests/evidence/TST-301/2026-11-29_655130ed_ffprobe.txt` |
 | **TST-302** | Unit | passed | 2026-11-27 | d49a08e6 | 1 test function passed: largest distance between PAT packets and between PMT packets 0.0907 s in each of the four files (limit 0.1 s); `random_access_indicator` on every IDR start; `ffprobe`: 15 000 frames per file with an I frame exactly every 25 frames, every GOP closed | `tests/evidence/TST-302/2026-11-27_d49a08e6_testout.txt`, `tests/evidence/TST-302/2026-11-27_d49a08e6_ffprobe.txt` |
 | **TST-303** | Unit | passed | 2026-11-26 | 2fda787a | 1 test function passed (20 PNG frames written); inspection: all 20 frames (4 services × 0, 123, 299, 300, 599 s) show the service name, Program 1 up to 299 s and Program 2 from 300 s, and `00:00`, `02:03`, `04:59`, `05:00`, `09:59` | `tests/evidence/TST-303/2026-11-26_2fda787a_testout.txt`, `tests/evidence/TST-303/2026-11-26_2fda787a_photo.png` |
