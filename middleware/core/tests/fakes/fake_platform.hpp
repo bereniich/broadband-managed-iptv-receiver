@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "fakes/call_log.hpp"
+#include "fakes/fake_ca.hpp"
 #include "fakes/fake_clock.hpp"
 #include "fakes/fake_demux.hpp"
 #include "fakes/fake_hls_store.hpp"
@@ -25,6 +26,7 @@ public:
 
     pal::ITuner& tuner() override { return tuner_; }
     pal::IDemux& demux() override { return demux_; }
+    pal::ICaSystem& ca() override { return ca_; }
     pal::IHttpClient& http() override { return http_; }
     pal::IUiChannel& ui() override { return ui_; }
     pal::IHlsStore& hls() override { return hls_; }
@@ -42,6 +44,7 @@ public:
     bool start_result = true;
     FakeTuner& fake_tuner() { return tuner_; }
     FakeDemux& fake_demux() { return demux_; }
+    FakeCa& fake_ca() { return ca_; }
     FakeHttpClient& fake_http() { return http_; }
     FakeUiChannel& fake_ui() { return ui_; }
     FakeHlsStore& fake_hls() { return hls_; }
@@ -53,6 +56,7 @@ private:
     FakeLogger logger_;
     FakeTuner tuner_{&calls};
     FakeDemux demux_{&calls};
+    FakeCa ca_{demux_, &calls};
     FakeHttpClient http_;
     FakeUiChannel ui_;
     FakeHlsStore hls_{&calls};

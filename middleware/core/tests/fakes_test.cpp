@@ -400,8 +400,8 @@ TEST(Tst113, FakeDemuxDescrambling) {
         EXPECT_EQ(e.find("3A7F"), std::string::npos) << e;
         EXPECT_EQ(e.find("3a7f"), std::string::npos) << e;
     }
-    EXPECT_NE(log.find("set_key 256,257"), fakes::CallLog::npos);
-    EXPECT_NE(log.find("clear_keys"), fakes::CallLog::npos);
+    EXPECT_NE(log.find("demux set_key 256,257"), fakes::CallLog::npos);
+    EXPECT_NE(log.find("demux clear_keys"), fakes::CallLog::npos);
 }
 
 TEST(Tst113, ContentMissingFails) {

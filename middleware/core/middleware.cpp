@@ -35,7 +35,7 @@ Middleware::Middleware(pal::Platform& platform, const MiddlewareConfig& config)
       services_(platform.http(), platform.clock(), platform.logger(), queue_, svc_config(config)),
       headend_(platform.http(), platform.logger(), queue_, config.headend_timeout_ms),
       psi_(platform.demux(), platform.logger(), queue_),
-      keys_(platform.demux(), platform.logger(), queue_),
+      keys_(platform.demux(), platform.ca(), platform.logger(), queue_),
       output_(platform.hls(), platform.logger()),
       api_(platform.ui(), platform.logger(), queue_, services_, keys_),
       session_(platform.tuner(), platform.demux(), platform.clock(), platform.logger(), queue_, services_, headend_, psi_, keys_,

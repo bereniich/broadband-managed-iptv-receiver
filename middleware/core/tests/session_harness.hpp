@@ -15,6 +15,7 @@
 #include "content.hpp"
 #include "fakes/call_log.hpp"
 #include "fakes/fake_clock.hpp"
+#include "fakes/fake_ca.hpp"
 #include "fakes/fake_demux.hpp"
 #include "fakes/fake_hls_store.hpp"
 #include "fakes/fake_http_client.hpp"
@@ -48,12 +49,13 @@ struct Harness {
     al::TaskQueue queue{clock, logger};
     fakes::FakeTuner tuner{&calls};
     fakes::FakeDemux demux{&calls};
+    fakes::FakeCa ca{demux, &calls};
     FakeHttpClient http{clock, &calls};
     fakes::FakeHlsStore store{&calls};
     al::ServiceManager svc{http, clock, logger, queue, al::ServiceManager::Config{}};
     al::HeadendClient hec{http, logger, queue};
     al::PsiParser psi{demux, logger, queue};
-    al::KeyManager dsc{demux, logger, queue};
+    al::KeyManager dsc{demux, ca, logger, queue};
     al::HlsPackager out{store, logger};
     std::vector<al::SessionState> states;
     std::vector<std::pair<al::SessionState, al::StreamDescription>> infos;
