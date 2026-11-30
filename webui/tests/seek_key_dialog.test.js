@@ -1,5 +1,5 @@
-// TST-413 (REQ-39, REQ-40) and TST-415 (REQ-46 – REQ-48). Expected values from Sections 2.3.8,
-// 2.3.9, 4.4.3, 4.4.5 and the keys of Section 5.2.2.
+// TST-413 (REQ-39, REQ-40; cases 1 – 9 of specification 1.6) and TST-415 (REQ-46 – REQ-48). Expected
+// values from Sections 2.3.8, 2.3.9, 4.4.2 (seek base), 4.4.3, 4.4.4, 4.4.5 and the keys of Section 5.2.2.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Context, Text, nowSeconds, statusMessage } from '../js/model.js';
@@ -28,29 +28,29 @@ test('TST-413 seek steps accumulate into one play; forward to live; B only in AR
   await playingAt(fx, 1);                                        // LIVE svc-1
   let n = plays(fx).length;
 
-  fx.press('LEFT');                                              // step 1
+  fx.press('LEFT');                                              // step 1: base 0 (live), +30, +30
   await fx.advance(100);
   fx.press('LEFT');
-  assert.equal(fx.state.seekTarget, t - 60);
+  assert.equal(fx.state.seekDistance, 60);
   await fx.advance(499);
   assert.equal(plays(fx).length, n);
   await fx.advance(1);
-  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 60 }]);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 60 }]);   // floor(t + 0.6) − 60
   n = plays(fx).length;
 
-  await playingAt(fx, 2);                                        // step 2: ARCHIVE at t − 60
+  await playingAt(fx, 2);                                        // step 2: ARCHIVE at t − 60, base 60
   fx.press('RIGHT', 'RIGHT', 'RIGHT');
   await fx.advance(500);
-  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: 'live' }]);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: 'live' }]);   // distance −30 ≤ 0
   n = plays(fx).length;
 
   await playingAt(fx, 3);                                        // step 3: LIVE, →
   fx.press('RIGHT');
-  assert.equal(fx.state.seekTarget, null);
+  assert.equal(fx.state.seekDistance, null);
   await fx.advance(1000);
   assert.equal(plays(fx).length, n);
 
-  fx.press('LEFT', 'RIGHT');                                     // step 4
+  fx.press('LEFT', 'RIGHT');                                     // step 4: distance 0
   await fx.advance(500);
   assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: 'live' }]);
   await playingAt(fx, 4);
@@ -69,6 +69,70 @@ test('TST-413 seek steps accumulate into one play; forward to live; B only in AR
   assert.equal(plays(fx).length, n);
 });
 
+test('TST-413 step 7: the base of a session restarted by set_key is its last starting', async () => {
+  const t = T0;
+  const T = t - 600;
+  const fx = createFixture({ nowS: t });
+  await fx.start();
+  await fx.answerPlay(1, { playing: true });
+  fx.app.session.play('svc-3', T);                               // ARCHIVE session of T = t − 600
+  await fx.answerPlay(2);
+  await fx.emit('session_state', sessionState(2, 'svc-3', 'starting', { start: T }));   // at t
+  await fx.emit('session_state', sessionState(2, 'svc-3', 'key_required', { reason: 'no_key', start: T, protected: true }));
+  await fx.advance(60_000);
+  fx.press(...K3, 'ENTER');                                      // restart by set_key (T-24)
+  await fx.respond('set_key', {});
+  await fx.emit('session_state', sessionState(2, 'svc-3', 'starting', { start: T }));   // at t + 60
+  const n = plays(fx).length;
+  await fx.advance(10_000);
+  fx.press('LEFT');                                              // at t + 70: base floor(660) + 30 = 690
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-3', start: T - 20 }]);   // floor(t + 70.5) − 690
+});
+
+test('TST-413 step 8: before its starting, the base is the distance of the play just sent', async () => {
+  const t = T0;
+  const fx = createFixture({ nowS: t });
+  await fx.start();
+  await fx.answerPlay(1, { playing: true });
+  fx.app.session.play('svc-1', t - 300);                         // play at t, no response, no starting yet
+  const n = plays(fx).length;
+  await fx.advance(100);
+  fx.press('LEFT');                                              // at t + 0.1: base 300, +30
+  assert.equal(fx.state.seekDistance, 330);
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 330 }]);
+});
+
+test('TST-413 step 9: the base uses the clamped start point of session_state.start (REQ-41)', async () => {
+  const t = T0;
+  const fx = createFixture({ nowS: t });
+  await fx.start();
+  await fx.answerPlay(1, { playing: true });
+  fx.app.session.play('svc-1', t - 8000);                        // the AL clamps it to t − 7195
+  await fx.answerPlay(2);
+  await fx.emit('session_state', sessionState(2, 'svc-1', 'starting', { start: t - 7195 }));   // at t
+  const n = plays(fx).length;
+  fx.press('RIGHT');                                             // ARCHIVE: base 7195, −30
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-1', start: t - 7165 }]);
+});
+
+test('TST-413 seek base of an adopted session (Section 4.4.4): playing_since, or now() before playing', async () => {
+  const t = T0;
+  const fx = createFixture({ nowS: t });
+  await fx.start({
+    status: sessionState(5, 'svc-2', 'key_required', { reason: 'no_key', start: t - 600, protected: true }),
+  });
+  assert.equal(fx.state.startingAt, t * 1000);                   // not played yet: now()
+  fx.press('ESC');                                               // close the key dialog
+  const n = plays(fx).length;
+  fx.press('LEFT');                                              // base floor(t − (t − 600)) = 600, +30
+  assert.equal(fx.state.seekDistance, 630);
+  await fx.advance(500);
+  assert.deepEqual(plays(fx).slice(n), [{ service_id: 'svc-2', start: t - 630 }]);
+});
+
 test('TST-415 key dialog: automatic opening, hexadecimal input, ENTER only with 32, rejected key, ESC, K', async () => {
   const fx = createFixture();
   await fx.start();
@@ -82,7 +146,7 @@ test('TST-415 key dialog: automatic opening, hexadecimal input, ENTER only with 
   await fx.emit('session_state', sessionState(7, 'svc-3', 'key_required', { reason: 'no_key', protected: true }));
   assert.equal(fx.state.context, Context.KEY_DIALOG);            // step 1
   assert.equal(fx.state.keyDialogTitle, Text.ENTER_KEY);
-  assert.equal(fx.state.seekTarget, null);
+  assert.equal(fx.state.seekDistance, null);
   assert.equal(fx.state.zapTarget, null);
   await fx.advance(1000);
   assert.equal(plays(fx).length, n, 'zap and seek timers cancelled');
