@@ -1,0 +1,388 @@
+LOG excerpt of TST-704, main f3ff268e, 2026-12-01, demo laptop (E3), 20:37:00 - 20:42:00
+--- middleware.log (commands, session states)
+2026-12-01T20:37:14.419 INFO [AL-API] recv command id=115 name=get_epg from=1796146634 to=1796161034
+2026-12-01T20:37:20.767 INFO [AL-API] recv command id=116 name=play service_id=svc-1 start=live
+2026-12-01T20:37:20.768 INFO [AL-API] send event session_state session=86 state=stopped reason=null start=live start_time=1796153781
+2026-12-01T20:37:20.768 INFO [AL-API] send event session_state session=87 state=starting reason=null start=live start_time=null
+2026-12-01T20:37:20.772 INFO [AL-API] send event session_state session=87 state=waiting_stream reason=null start=live start_time=1796153840
+2026-12-01T20:37:21.972 INFO [AL-API] send event session_state session=87 state=playing reason=null start=live start_time=1796153840
+2026-12-01T20:37:26.290 INFO [AL-API] recv command id=117 name=get_epg from=1796146646 to=1796161046
+2026-12-01T20:37:29.035 INFO [AL-API] recv command id=118 name=get_epg from=1796146649 to=1796161049
+2026-12-01T20:37:30.247 INFO [AL-API] recv command id=119 name=play service_id=svc-1 start=1796153400
+2026-12-01T20:37:30.248 INFO [AL-API] send event session_state session=87 state=stopped reason=null start=live start_time=1796153840
+2026-12-01T20:37:30.248 INFO [AL-API] send event session_state session=88 state=starting reason=null start=1796153400 start_time=null
+2026-12-01T20:37:30.250 INFO [AL-API] send event session_state session=88 state=waiting_stream reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:31.449 INFO [AL-API] send event session_state session=88 state=playing reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:37.846 INFO [AL-API] recv command id=120 name=play service_id=svc-2 start=live
+2026-12-01T20:37:37.847 INFO [AL-API] send event session_state session=88 state=stopped reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:37.847 INFO [AL-API] send event session_state session=89 state=starting reason=null start=live start_time=null
+2026-12-01T20:37:37.850 INFO [AL-API] send event session_state session=89 state=waiting_stream reason=null start=live start_time=1796153857
+2026-12-01T20:37:39.050 INFO [AL-API] send event session_state session=89 state=playing reason=null start=live start_time=1796153857
+2026-12-01T20:37:39.802 INFO [AL-API] recv command id=121 name=get_epg from=1796146659 to=1796161059
+2026-12-01T20:37:40.697 INFO [AL-API] recv command id=122 name=play service_id=svc-2 start=1796153400
+2026-12-01T20:37:40.698 INFO [AL-API] send event session_state session=89 state=stopped reason=null start=live start_time=1796153857
+2026-12-01T20:37:40.698 INFO [AL-API] send event session_state session=90 state=starting reason=null start=1796153400 start_time=null
+2026-12-01T20:37:40.701 INFO [AL-API] send event session_state session=90 state=waiting_stream reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:41.900 INFO [AL-API] send event session_state session=90 state=playing reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:49.528 INFO [AL-API] recv command id=123 name=play service_id=svc-3 start=live
+2026-12-01T20:37:49.530 INFO [AL-API] send event session_state session=90 state=stopped reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:49.530 INFO [AL-API] send event session_state session=91 state=starting reason=null start=live start_time=null
+2026-12-01T20:37:49.531 INFO [AL-API] send event session_state session=91 state=waiting_stream reason=null start=live start_time=1796153869
+2026-12-01T20:37:49.731 INFO [AL-API] send event session_state session=91 state=validating_key reason=null start=live start_time=1796153869
+2026-12-01T20:37:50.730 INFO [AL-API] send event session_state session=91 state=playing reason=null start=live start_time=1796153869
+2026-12-01T20:37:51.287 INFO [AL-API] recv command id=124 name=get_epg from=1796146671 to=1796161071
+2026-12-01T20:37:52.840 INFO [AL-API] recv command id=125 name=play service_id=svc-3 start=1796153400
+2026-12-01T20:37:52.841 INFO [AL-API] send event session_state session=91 state=stopped reason=null start=live start_time=1796153869
+2026-12-01T20:37:52.841 INFO [AL-API] send event session_state session=92 state=starting reason=null start=1796153400 start_time=null
+2026-12-01T20:37:52.842 INFO [AL-API] send event session_state session=92 state=waiting_stream reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:53.042 INFO [AL-API] send event session_state session=92 state=validating_key reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:54.041 INFO [AL-API] send event session_state session=92 state=playing reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:59.595 INFO [AL-API] recv command id=126 name=play service_id=svc-4 start=live
+2026-12-01T20:37:59.596 INFO [AL-API] send event session_state session=92 state=stopped reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:37:59.596 INFO [AL-API] send event session_state session=93 state=starting reason=null start=live start_time=null
+2026-12-01T20:37:59.597 INFO [AL-API] send event session_state session=93 state=waiting_stream reason=null start=live start_time=1796153879
+2026-12-01T20:37:59.797 INFO [AL-API] send event session_state session=93 state=validating_key reason=null start=live start_time=1796153879
+2026-12-01T20:38:00.797 INFO [AL-API] send event session_state session=93 state=playing reason=null start=live start_time=1796153879
+2026-12-01T20:38:01.321 INFO [AL-API] recv command id=127 name=get_epg from=1796146681 to=1796161081
+2026-12-01T20:38:02.151 INFO [AL-API] recv command id=128 name=play service_id=svc-4 start=1796153400
+2026-12-01T20:38:02.152 INFO [AL-API] send event session_state session=93 state=stopped reason=null start=live start_time=1796153879
+2026-12-01T20:38:02.152 INFO [AL-API] send event session_state session=94 state=starting reason=null start=1796153400 start_time=null
+2026-12-01T20:38:02.156 INFO [AL-API] send event session_state session=94 state=waiting_stream reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:38:02.356 INFO [AL-API] send event session_state session=94 state=validating_key reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:38:03.356 INFO [AL-API] send event session_state session=94 state=playing reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:38:50.129 INFO [AL-API] recv command id=129 name=play service_id=svc-1 start=live
+2026-12-01T20:38:50.130 INFO [AL-API] send event session_state session=94 state=stopped reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:38:50.130 INFO [AL-API] send event session_state session=95 state=starting reason=null start=live start_time=null
+2026-12-01T20:38:50.133 INFO [AL-API] send event session_state session=95 state=waiting_stream reason=null start=live start_time=1796153930
+2026-12-01T20:38:51.332 INFO [AL-API] send event session_state session=95 state=playing reason=null start=live start_time=1796153930
+2026-12-01T20:38:56.840 INFO [AL-API] recv command id=130 name=play service_id=svc-1 start=1796153576
+2026-12-01T20:38:56.841 INFO [AL-API] send event session_state session=95 state=stopped reason=null start=live start_time=1796153930
+2026-12-01T20:38:56.842 INFO [AL-API] send event session_state session=96 state=starting reason=null start=1796153576 start_time=null
+2026-12-01T20:38:56.843 INFO [AL-API] send event session_state session=96 state=waiting_stream reason=null start=1796153576 start_time=1796153576
+2026-12-01T20:38:58.042 INFO [AL-API] send event session_state session=96 state=playing reason=null start=1796153576 start_time=1796153576
+2026-12-01T20:39:00.390 INFO [AL-API] recv command id=131 name=get_epg from=1796146740 to=1796161140
+2026-12-01T20:39:08.007 INFO [AL-API] recv command id=132 name=get_epg from=1796146748 to=1796161148
+2026-12-01T20:39:08.335 INFO [AL-API] recv command id=133 name=play service_id=svc-1 start=1796153400
+2026-12-01T20:39:08.337 INFO [AL-API] send event session_state session=96 state=stopped reason=null start=1796153576 start_time=1796153576
+2026-12-01T20:39:08.337 INFO [AL-API] send event session_state session=97 state=starting reason=null start=1796153400 start_time=null
+2026-12-01T20:39:08.339 INFO [AL-API] send event session_state session=97 state=waiting_stream reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:39:09.538 INFO [AL-API] send event session_state session=97 state=playing reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:39:11.384 INFO [AL-API] recv command id=134 name=play service_id=svc-3 start=live
+2026-12-01T20:39:11.385 INFO [AL-API] send event session_state session=97 state=stopped reason=null start=1796153400 start_time=1796153400
+2026-12-01T20:39:11.385 INFO [AL-API] send event session_state session=98 state=starting reason=null start=live start_time=null
+2026-12-01T20:39:11.388 INFO [AL-API] send event session_state session=98 state=waiting_stream reason=null start=live start_time=1796153951
+2026-12-01T20:39:11.588 INFO [AL-API] send event session_state session=98 state=validating_key reason=null start=live start_time=1796153951
+2026-12-01T20:39:12.588 INFO [AL-API] send event session_state session=98 state=playing reason=null start=live start_time=1796153951
+2026-12-01T20:39:18.507 INFO [AL-API] recv command id=135 name=play service_id=svc-3 start=1796153598
+2026-12-01T20:39:18.508 INFO [AL-API] send event session_state session=98 state=stopped reason=null start=live start_time=1796153951
+2026-12-01T20:39:18.508 INFO [AL-API] send event session_state session=99 state=starting reason=null start=1796153598 start_time=null
+2026-12-01T20:39:18.510 INFO [AL-API] send event session_state session=99 state=waiting_stream reason=null start=1796153598 start_time=1796153598
+2026-12-01T20:39:18.710 INFO [AL-API] send event session_state session=99 state=validating_key reason=null start=1796153598 start_time=1796153598
+2026-12-01T20:39:19.710 INFO [AL-API] send event session_state session=99 state=playing reason=null start=1796153598 start_time=1796153598
+2026-12-01T20:39:25.322 INFO [AL-API] recv command id=136 name=play service_id=svc-3 start=live
+2026-12-01T20:39:25.323 INFO [AL-API] send event session_state session=99 state=stopped reason=null start=1796153598 start_time=1796153598
+2026-12-01T20:39:25.323 INFO [AL-API] send event session_state session=100 state=starting reason=null start=live start_time=null
+2026-12-01T20:39:25.325 INFO [AL-API] send event session_state session=100 state=waiting_stream reason=null start=live start_time=1796153965
+2026-12-01T20:39:25.525 INFO [AL-API] send event session_state session=100 state=validating_key reason=null start=live start_time=1796153965
+2026-12-01T20:39:26.525 INFO [AL-API] send event session_state session=100 state=playing reason=null start=live start_time=1796153965
+2026-12-01T20:39:33.657 INFO [AL-API] recv command id=137 name=play service_id=svc-3 start=1796153613
+2026-12-01T20:39:33.658 INFO [AL-API] send event session_state session=100 state=stopped reason=null start=live start_time=1796153965
+2026-12-01T20:39:33.659 INFO [AL-API] send event session_state session=101 state=starting reason=null start=1796153613 start_time=null
+2026-12-01T20:39:33.662 INFO [AL-API] send event session_state session=101 state=waiting_stream reason=null start=1796153613 start_time=1796153613
+2026-12-01T20:39:33.863 INFO [AL-API] send event session_state session=101 state=validating_key reason=null start=1796153613 start_time=1796153613
+2026-12-01T20:39:34.862 INFO [AL-API] send event session_state session=101 state=playing reason=null start=1796153613 start_time=1796153613
+2026-12-01T20:39:46.339 INFO [AL-API] recv command id=138 name=play service_id=svc-1 start=live
+2026-12-01T20:39:46.340 INFO [AL-API] send event session_state session=101 state=stopped reason=null start=1796153613 start_time=1796153613
+2026-12-01T20:39:46.340 INFO [AL-API] send event session_state session=102 state=starting reason=null start=live start_time=null
+2026-12-01T20:39:46.343 INFO [AL-API] send event session_state session=102 state=waiting_stream reason=null start=live start_time=1796153986
+2026-12-01T20:39:47.542 INFO [AL-API] send event session_state session=102 state=playing reason=null start=live start_time=1796153986
+2026-12-01T20:39:48.529 INFO [AL-API] recv command id=139 name=play service_id=svc-1 start=1796153958
+2026-12-01T20:39:48.529 INFO [AL-API] send event session_state session=102 state=stopped reason=null start=live start_time=1796153986
+2026-12-01T20:39:48.529 INFO [AL-API] send event session_state session=103 state=starting reason=null start=1796153958 start_time=null
+2026-12-01T20:39:48.532 INFO [AL-API] send event session_state session=103 state=waiting_stream reason=null start=1796153958 start_time=1796153958
+2026-12-01T20:39:49.731 INFO [AL-API] send event session_state session=103 state=playing reason=null start=1796153958 start_time=1796153958
+2026-12-01T20:39:55.661 INFO [AL-API] recv command id=140 name=play service_id=svc-1 start=live
+2026-12-01T20:39:55.662 INFO [AL-API] send event session_state session=103 state=stopped reason=null start=1796153958 start_time=1796153958
+2026-12-01T20:39:55.662 INFO [AL-API] send event session_state session=104 state=starting reason=null start=live start_time=null
+2026-12-01T20:39:55.663 INFO [AL-API] send event session_state session=104 state=waiting_stream reason=null start=live start_time=1796153995
+2026-12-01T20:39:56.863 INFO [AL-API] send event session_state session=104 state=playing reason=null start=live start_time=1796153995
+2026-12-01T20:39:58.450 INFO [AL-API] recv command id=141 name=play service_id=svc-1 start=1796153878
+2026-12-01T20:39:58.451 INFO [AL-API] send event session_state session=104 state=stopped reason=null start=live start_time=1796153995
+2026-12-01T20:39:58.451 INFO [AL-API] send event session_state session=105 state=starting reason=null start=1796153878 start_time=null
+2026-12-01T20:39:58.454 INFO [AL-API] send event session_state session=105 state=waiting_stream reason=null start=1796153878 start_time=1796153878
+2026-12-01T20:39:59.653 INFO [AL-API] send event session_state session=105 state=playing reason=null start=1796153878 start_time=1796153878
+2026-12-01T20:40:39.884 INFO [AL-API] recv command id=142 name=play service_id=svc-1 start=live
+2026-12-01T20:40:39.885 INFO [AL-API] send event session_state session=105 state=stopped reason=null start=1796153878 start_time=1796153878
+2026-12-01T20:40:39.885 INFO [AL-API] send event session_state session=106 state=starting reason=null start=live start_time=null
+2026-12-01T20:40:39.888 INFO [AL-API] send event session_state session=106 state=waiting_stream reason=null start=live start_time=1796154039
+2026-12-01T20:40:41.088 INFO [AL-API] send event session_state session=106 state=playing reason=null start=live start_time=1796154039
+2026-12-01T20:40:41.378 INFO [AL-API] recv command id=143 name=get_epg from=1796146841 to=1796161241
+2026-12-01T20:40:46.497 INFO [AL-API] recv command id=144 name=play service_id=svc-1 start=1796150400
+2026-12-01T20:40:46.498 INFO [AL-API] send event session_state session=106 state=stopped reason=null start=live start_time=1796154039
+2026-12-01T20:40:46.498 INFO [AL-API] send event session_state session=107 state=starting reason=null start=1796150400 start_time=null
+2026-12-01T20:40:46.502 INFO [AL-API] send event session_state session=107 state=waiting_stream reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:40:47.701 INFO [AL-API] send event session_state session=107 state=playing reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:40:53.172 INFO [AL-API] recv command id=145 name=play service_id=svc-3 start=live
+2026-12-01T20:40:53.173 INFO [AL-API] send event session_state session=107 state=stopped reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:40:53.173 INFO [AL-API] send event session_state session=108 state=starting reason=null start=live start_time=null
+2026-12-01T20:40:53.176 INFO [AL-API] send event session_state session=108 state=waiting_stream reason=null start=live start_time=1796154053
+2026-12-01T20:40:53.377 INFO [AL-API] send event session_state session=108 state=validating_key reason=null start=live start_time=1796154053
+2026-12-01T20:40:54.376 INFO [AL-API] send event session_state session=108 state=playing reason=null start=live start_time=1796154053
+2026-12-01T20:40:54.656 INFO [AL-API] recv command id=146 name=get_epg from=1796146854 to=1796161254
+2026-12-01T20:40:59.988 INFO [AL-API] recv command id=147 name=play service_id=svc-3 start=1796150400
+2026-12-01T20:40:59.989 INFO [AL-API] send event session_state session=108 state=stopped reason=null start=live start_time=1796154053
+2026-12-01T20:40:59.989 INFO [AL-API] send event session_state session=109 state=starting reason=null start=1796150400 start_time=null
+2026-12-01T20:40:59.991 INFO [AL-API] send event session_state session=109 state=waiting_stream reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:41:00.191 INFO [AL-API] send event session_state session=109 state=validating_key reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:41:01.191 INFO [AL-API] send event session_state session=109 state=playing reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:41:31.601 INFO [AL-API] recv command id=148 name=play service_id=svc-2 start=live
+2026-12-01T20:41:31.602 INFO [AL-API] send event session_state session=109 state=stopped reason=null start=1796150400 start_time=1796150400
+2026-12-01T20:41:31.602 INFO [AL-API] send event session_state session=110 state=starting reason=null start=live start_time=null
+2026-12-01T20:41:31.604 INFO [AL-API] send event session_state session=110 state=waiting_stream reason=null start=live start_time=1796154091
+2026-12-01T20:41:32.804 INFO [AL-API] send event session_state session=110 state=playing reason=null start=live start_time=1796154091
+2026-12-01T20:41:33.771 INFO [AL-API] recv command id=149 name=get_epg from=1796146893 to=1796161293
+2026-12-01T20:41:37.415 INFO [AL-API] recv command id=150 name=play service_id=svc-2 start=1796147100
+2026-12-01T20:41:37.416 INFO [AL-API] send event session_state session=110 state=stopped reason=null start=live start_time=1796154091
+2026-12-01T20:41:37.416 INFO [AL-API] send event session_state session=111 state=starting reason=null start=1796147100 start_time=null
+2026-12-01T20:41:37.418 INFO [AL-API] send event session_state session=111 state=waiting_stream reason=null start=1796147100 start_time=1796147100
+2026-12-01T20:41:38.617 INFO [AL-API] send event session_state session=111 state=playing reason=null start=1796147100 start_time=1796147100
+2026-12-01T20:41:55.671 INFO [AL-API] recv command id=151 name=get_epg from=1796146915 to=1796161315
+--- chromium.log (DIAG key / frame marks)
+DIAG 1796153829942 key ESC
+DIAG 1796153831649 key ENTER
+DIAG 1796153832989 key ESC
+DIAG 1796153834417 key E
+DIAG 1796153835229 key ESC
+DIAG 1796153840437 key 1
+DIAG 1796153840766 key ENTER
+DIAG 1796153842185 frame /hls/87/index.m3u8
+DIAG 1796153846289 key E
+DIAG 1796153848474 key ESC
+DIAG 1796153849034 key E
+DIAG 1796153849638 key LEFT
+DIAG 1796153850247 key ENTER
+DIAG 1796153851647 frame /hls/88/index.m3u8
+DIAG 1796153857324 key 2
+DIAG 1796153857845 key ENTER
+DIAG 1796153859247 frame /hls/89/index.m3u8
+DIAG 1796153859801 key E
+DIAG 1796153860249 key LEFT
+DIAG 1796153860696 key ENTER
+DIAG 1796153862100 frame /hls/90/index.m3u8
+DIAG 1796153868056 key 2
+DIAG 1796153869017 key BACKSPACE
+DIAG 1796153869329 key 3
+DIAG 1796153869527 key ENTER
+DIAG 1796153870928 frame /hls/91/index.m3u8
+DIAG 1796153871286 key E
+DIAG 1796153871707 key LEFT
+DIAG 1796153872839 key ENTER
+DIAG 1796153874242 frame /hls/92/index.m3u8
+DIAG 1796153879240 key 4
+DIAG 1796153879594 key ENTER
+DIAG 1796153880997 frame /hls/93/index.m3u8
+DIAG 1796153881320 key E
+DIAG 1796153881781 key LEFT
+DIAG 1796153882151 key ENTER
+DIAG 1796153883551 frame /hls/94/index.m3u8
+DIAG 1796153929754 key 1
+DIAG 1796153930128 key ENTER
+DIAG 1796153931535 frame /hls/95/index.m3u8
+DIAG 1796153932279 key LEFT
+DIAG 1796153932672 key LEFT
+DIAG 1796153933048 key LEFT
+DIAG 1796153933423 key LEFT
+DIAG 1796153933801 key LEFT
+DIAG 1796153934161 key LEFT
+DIAG 1796153934542 key LEFT
+DIAG 1796153934899 key LEFT
+DIAG 1796153935295 key LEFT
+DIAG 1796153935660 key LEFT
+DIAG 1796153936031 key LEFT
+DIAG 1796153936339 key LEFT
+DIAG 1796153936887 key ENTER
+DIAG 1796153938240 frame /hls/96/index.m3u8
+DIAG 1796153939538 key ESC
+DIAG 1796153940389 key E
+DIAG 1796153941226 key ESC
+DIAG 1796153948006 key E
+DIAG 1796153948335 key ENTER
+DIAG 1796153949732 frame /hls/97/index.m3u8
+DIAG 1796153950793 key 3
+DIAG 1796153951383 key ENTER
+DIAG 1796153952784 frame /hls/98/index.m3u8
+DIAG 1796153953575 key LEFT
+DIAG 1796153953996 key LEFT
+DIAG 1796153954424 key LEFT
+DIAG 1796153954815 key LEFT
+DIAG 1796153955211 key LEFT
+DIAG 1796153955597 key LEFT
+DIAG 1796153956037 key LEFT
+DIAG 1796153956447 key LEFT
+DIAG 1796153956833 key LEFT
+DIAG 1796153957230 key LEFT
+DIAG 1796153957618 key LEFT
+DIAG 1796153958006 key LEFT
+DIAG 1796153958514 key ENTER
+DIAG 1796153959907 frame /hls/99/index.m3u8
+DIAG 1796153962295 key ESC
+DIAG 1796153965321 key B
+DIAG 1796153966729 frame /hls/100/index.m3u8
+DIAG 1796153968381 key LEFT
+DIAG 1796153968792 key LEFT
+DIAG 1796153969203 key LEFT
+DIAG 1796153969658 key LEFT
+DIAG 1796153970108 key LEFT
+DIAG 1796153970533 key LEFT
+DIAG 1796153971010 key LEFT
+DIAG 1796153971418 key LEFT
+DIAG 1796153971907 key LEFT
+DIAG 1796153972322 key LEFT
+DIAG 1796153972737 key LEFT
+DIAG 1796153973156 key LEFT
+DIAG 1796153973823 key ENTER
+DIAG 1796153974835 key ESC
+DIAG 1796153975057 frame /hls/101/index.m3u8
+DIAG 1796153984593 key ENTER
+DIAG 1796153985443 key ESC
+DIAG 1796153986110 key 1
+DIAG 1796153986338 key ENTER
+DIAG 1796153987745 frame /hls/102/index.m3u8
+DIAG 1796153988027 key LEFT
+DIAG 1796153989929 frame /hls/103/index.m3u8
+DIAG 1796153995660 key B
+DIAG 1796153997068 frame /hls/104/index.m3u8
+DIAG 1796153997425 key LEFT
+DIAG 1796153997596 key LEFT
+DIAG 1796153997768 key LEFT
+DIAG 1796153997948 key LEFT
+DIAG 1796153999854 frame /hls/105/index.m3u8
+DIAG 1796154039721 key 1
+DIAG 1796154039883 key ENTER
+DIAG 1796154041285 frame /hls/106/index.m3u8
+DIAG 1796154041376 key E
+DIAG 1796154042009 key LEFT
+DIAG 1796154042315 key LEFT
+DIAG 1796154042674 key LEFT
+DIAG 1796154043017 key LEFT
+DIAG 1796154043350 key LEFT
+DIAG 1796154043710 key LEFT
+DIAG 1796154044053 key LEFT
+DIAG 1796154044409 key LEFT
+DIAG 1796154044738 key LEFT
+DIAG 1796154045081 key LEFT
+DIAG 1796154045417 key LEFT
+DIAG 1796154045795 key LEFT
+DIAG 1796154046496 key ENTER
+DIAG 1796154047907 frame /hls/107/index.m3u8
+DIAG 1796154052741 key 3
+DIAG 1796154053171 key ENTER
+DIAG 1796154054580 frame /hls/108/index.m3u8
+DIAG 1796154054655 key E
+DIAG 1796154055211 key LEFT
+DIAG 1796154055519 key LEFT
+DIAG 1796154055945 key LEFT
+DIAG 1796154056387 key LEFT
+DIAG 1796154056730 key LEFT
+DIAG 1796154057103 key LEFT
+DIAG 1796154057489 key LEFT
+DIAG 1796154057833 key LEFT
+DIAG 1796154058230 key LEFT
+DIAG 1796154058581 key LEFT
+DIAG 1796154058955 key LEFT
+DIAG 1796154059310 key LEFT
+DIAG 1796154059988 key ENTER
+DIAG 1796154061384 frame /hls/109/index.m3u8
+DIAG 1796154089884 key 2
+DIAG 1796154090481 key E
+DIAG 1796154091600 key ENTER
+DIAG 1796154093008 frame /hls/110/index.m3u8
+DIAG 1796154093769 key E
+DIAG 1796154094382 key LEFT
+DIAG 1796154094883 key LEFT
+DIAG 1796154094915 key LEFT
+DIAG 1796154094948 key LEFT
+DIAG 1796154094980 key LEFT
+DIAG 1796154095011 key LEFT
+DIAG 1796154095043 key LEFT
+DIAG 1796154095075 key LEFT
+DIAG 1796154095107 key LEFT
+DIAG 1796154095139 key LEFT
+DIAG 1796154095171 key LEFT
+DIAG 1796154095203 key LEFT
+DIAG 1796154095233 key LEFT
+DIAG 1796154095266 key LEFT
+DIAG 1796154095297 key LEFT
+DIAG 1796154095328 key LEFT
+DIAG 1796154095360 key LEFT
+DIAG 1796154095391 key LEFT
+DIAG 1796154095423 key LEFT
+DIAG 1796154095455 key LEFT
+DIAG 1796154095486 key LEFT
+DIAG 1796154095518 key LEFT
+DIAG 1796154095550 key LEFT
+DIAG 1796154095581 key LEFT
+DIAG 1796154095614 key LEFT
+DIAG 1796154095646 key LEFT
+DIAG 1796154095678 key LEFT
+DIAG 1796154095709 key LEFT
+DIAG 1796154095741 key LEFT
+DIAG 1796154095773 key LEFT
+DIAG 1796154095804 key LEFT
+DIAG 1796154095836 key LEFT
+DIAG 1796154095867 key LEFT
+DIAG 1796154095899 key LEFT
+DIAG 1796154095931 key LEFT
+DIAG 1796154095962 key LEFT
+DIAG 1796154096528 key RIGHT
+DIAG 1796154097414 key ENTER
+DIAG 1796154098812 frame /hls/111/index.m3u8
+--- start 9 (21:09:40 - 21:10:30)
+2026-12-01T21:09:51.545 INFO [AL-API] recv command id=188 name=play service_id=svc-1 start=1796155761
+2026-12-01T21:09:52.748 INFO [AL-API] send event session_state session=135 state=playing reason=null start=1796155761 start_time=1796155761
+2026-12-01T21:10:21.711 INFO [AL-API] recv command id=189 name=play service_id=svc-1 start=1796155761
+2026-12-01T21:10:22.914 INFO [AL-API] send event session_state session=136 state=playing reason=null start=1796155761 start_time=1796155761
+DIAG 1796155780151 frag 89
+DIAG 1796155781858 frag 90
+DIAG 1796155782951 frag 91
+DIAG 1796155783845 frag 92
+DIAG 1796155784951 frag 93
+DIAG 1796155785951 frag 94
+DIAG 1796155786951 frag 95
+DIAG 1796155788051 frag 96
+DIAG 1796155789051 frag 97
+DIAG 1796155790051 frag 98
+DIAG 1796155790951 frag 99
+DIAG 1796155792911 frame /hls/135/index.m3u8
+DIAG 1796155793059 frag 0
+DIAG 1796155794059 frag 1
+DIAG 1796155795059 frag 2
+DIAG 1796155796059 frag 3
+DIAG 1796155797059 frag 4
+DIAG 1796155797959 frag 5
+DIAG 1796155798959 frag 6
+DIAG 1796155799959 frag 7
+DIAG 1796155800959 frag 8
+DIAG 1796155801959 frag 9
+DIAG 1796155803059 frag 10
+DIAG 1796155804059 frag 11
+DIAG 1796155805059 frag 12
+DIAG 1796155805959 frag 13
+DIAG 1796155806959 frag 14
+DIAG 1796155807959 frag 15
+DIAG 1796155808959 frag 16
+DIAG 1796155809959 frag 17
+DIAG 1796155811760 frag 18
+DIAG 1796155812859 frag 19
+DIAG 1796155813746 frag 20
+DIAG 1796155814859 frag 21
+DIAG 1796155815859 frag 22
+DIAG 1796155816859 frag 23
+DIAG 1796155817959 frag 24
+DIAG 1796155818960 frag 25
+DIAG 1796155819959 frag 26
+DIAG 1796155820859 frag 27
+DIAG 1796155823082 frame /hls/136/index.m3u8
+DIAG 1796155823223 frag 0
+DIAG 1796155824223 frag 1
+DIAG 1796155825223 frag 2

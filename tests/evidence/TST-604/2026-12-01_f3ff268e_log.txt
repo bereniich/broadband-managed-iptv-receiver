@@ -1,0 +1,84 @@
+LOG excerpt of TST-604 (middleware.log, headend.log), main f3ff268e, 2026-12-01
+--- middleware.log
+2026-12-01T20:30:55.500 INFO [AL-API] recv command id=62 name=play service_id=svc-1 start=live
+2026-12-01T20:31:15.809 INFO [AL-API] recv command id=63 name=play service_id=svc-2 start=live
+2026-12-01T20:31:17.683 INFO [AL-API] recv command id=64 name=play service_id=svc-3 start=live
+2026-12-01T20:31:19.751 INFO [AL-API] recv command id=65 name=play service_id=svc-4 start=live
+2026-12-01T20:31:30.132 INFO [AL-API] recv command id=66 name=play service_id=svc-3 start=live
+2026-12-01T20:31:31.686 INFO [AL-API] recv command id=67 name=play service_id=svc-2 start=live
+2026-12-01T20:31:33.562 INFO [AL-API] recv command id=68 name=play service_id=svc-1 start=live
+2026-12-01T20:31:44.668 INFO [AL-API] recv command id=69 name=play service_id=svc-4 start=live
+2026-12-01T20:32:38.734 INFO [AL-API] recv command id=71 name=play service_id=svc-1 start=live
+2026-12-01T20:32:41.683 INFO [AL-API] recv command id=72 name=play service_id=svc-2 start=live
+2026-12-01T20:32:42.798 INFO [AL-API] recv command id=73 name=play service_id=svc-3 start=live
+2026-12-01T20:32:44.085 INFO [AL-API] recv command id=74 name=play service_id=svc-4 start=live
+2026-12-01T20:32:44.892 INFO [AL-API] recv command id=75 name=play service_id=svc-1 start=live
+2026-12-01T20:32:47.930 INFO [AL-API] recv command id=76 name=play service_id=svc-4 start=live
+2026-12-01T20:32:48.786 INFO [AL-API] recv command id=77 name=play service_id=svc-3 start=live
+2026-12-01T20:32:50.159 INFO [AL-API] recv command id=78 name=play service_id=svc-4 start=live
+2026-12-01T20:32:53.357 INFO [AL-API] recv command id=79 name=play service_id=svc-1 start=live
+2026-12-01T20:32:55.370 INFO [AL-API] recv command id=80 name=play service_id=svc-2 start=live
+2026-12-01T20:32:57.132 INFO [AL-API] recv command id=81 name=play service_id=svc-3 start=live
+2026-12-01T20:32:59.493 INFO [AL-API] recv command id=82 name=play service_id=svc-4 start=live
+2026-12-01T20:33:01.824 INFO [AL-API] recv command id=83 name=play service_id=svc-3 start=live
+2026-12-01T20:33:03.898 INFO [AL-API] recv command id=84 name=play service_id=svc-2 start=live
+2026-12-01T20:33:06.089 INFO [AL-API] recv command id=85 name=play service_id=svc-1 start=live
+--- headend.log
+2026-12-01T20:30:55.504 INFO [SRV-HEC] start session_id=hs-000044 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1163076299 start_time=1796153455 offset=24062496
+2026-12-01T20:31:15.813 INFO [SRV-HEC] start session_id=hs-000045 service=svc-2 start=live client=127.0.0.1:5004 ssrc=1319784361 start_time=1796153475 offset=32812580
+2026-12-01T20:31:17.686 INFO [SRV-HEC] start session_id=hs-000046 service=svc-3 start=live client=127.0.0.1:5004 ssrc=2017371347 start_time=1796153477 offset=33687532
+2026-12-01T20:31:19.755 INFO [SRV-HEC] start session_id=hs-000047 service=svc-4 start=live client=127.0.0.1:5004 ssrc=70810806 start_time=1796153479 offset=34562672
+2026-12-01T20:31:30.135 INFO [SRV-HEC] start session_id=hs-000048 service=svc-3 start=live client=127.0.0.1:5004 ssrc=4032263363 start_time=1796153490 offset=39375096
+2026-12-01T20:31:31.689 INFO [SRV-HEC] start session_id=hs-000049 service=svc-2 start=live client=127.0.0.1:5004 ssrc=2489635877 start_time=1796153491 offset=39812572
+2026-12-01T20:31:33.565 INFO [SRV-HEC] start session_id=hs-000050 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1706203013 start_time=1796153493 offset=40687524
+2026-12-01T20:31:44.673 INFO [SRV-HEC] start session_id=hs-000051 service=svc-4 start=live client=127.0.0.1:5004 ssrc=3861413029 start_time=1796153504 offset=45500136
+2026-12-01T20:32:38.738 INFO [SRV-HEC] start session_id=hs-000052 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1142939535 start_time=1796153558 offset=69125156
+2026-12-01T20:32:41.685 INFO [SRV-HEC] start session_id=hs-000053 service=svc-2 start=live client=127.0.0.1:5004 ssrc=1022515254 start_time=1796153561 offset=70437584
+2026-12-01T20:32:42.800 INFO [SRV-HEC] start session_id=hs-000054 service=svc-3 start=live client=127.0.0.1:5004 ssrc=2007274492 start_time=1796153562 offset=70875060
+2026-12-01T20:32:44.089 INFO [SRV-HEC] start session_id=hs-000055 service=svc-4 start=live client=127.0.0.1:5004 ssrc=195887596 start_time=1796153564 offset=71750012
+2026-12-01T20:32:44.895 INFO [SRV-HEC] start session_id=hs-000056 service=svc-1 start=live client=127.0.0.1:5004 ssrc=3481025690 start_time=1796153564 offset=71750012
+2026-12-01T20:32:47.935 INFO [SRV-HEC] start session_id=hs-000057 service=svc-4 start=live client=127.0.0.1:5004 ssrc=726535540 start_time=1796153567 offset=73062628
+2026-12-01T20:32:48.788 INFO [SRV-HEC] start session_id=hs-000058 service=svc-3 start=live client=127.0.0.1:5004 ssrc=414115447 start_time=1796153568 offset=73500104
+2026-12-01T20:32:50.162 INFO [SRV-HEC] start session_id=hs-000059 service=svc-4 start=live client=127.0.0.1:5004 ssrc=3116441548 start_time=1796153570 offset=74375056
+2026-12-01T20:32:53.361 INFO [SRV-HEC] start session_id=hs-000060 service=svc-1 start=live client=127.0.0.1:5004 ssrc=2446776715 start_time=1796153573 offset=75687672
+2026-12-01T20:32:55.373 INFO [SRV-HEC] start session_id=hs-000061 service=svc-2 start=live client=127.0.0.1:5004 ssrc=3797280777 start_time=1796153575 offset=76562624
+2026-12-01T20:32:57.135 INFO [SRV-HEC] start session_id=hs-000062 service=svc-3 start=live client=127.0.0.1:5004 ssrc=2075614236 start_time=1796153577 offset=77437576
+2026-12-01T20:32:59.496 INFO [SRV-HEC] start session_id=hs-000063 service=svc-4 start=live client=127.0.0.1:5004 ssrc=1901130174 start_time=1796153579 offset=78312528
+2026-12-01T20:33:01.826 INFO [SRV-HEC] start session_id=hs-000064 service=svc-3 start=live client=127.0.0.1:5004 ssrc=2103665942 start_time=1796153581 offset=79187668
+2026-12-01T20:33:03.901 INFO [SRV-HEC] start session_id=hs-000065 service=svc-2 start=live client=127.0.0.1:5004 ssrc=206139322 start_time=1796153583 offset=80062620
+2026-12-01T20:33:06.093 INFO [SRV-HEC] start session_id=hs-000066 service=svc-1 start=live client=127.0.0.1:5004 ssrc=3879481365 start_time=1796153586 offset=81375048
+--- DIAG keys (chromium.log)
+DIAG 1796153475507 key UP
+DIAG 1796153477382 key UP
+DIAG 1796153479450 key UP
+DIAG 1796153489831 key DOWN
+DIAG 1796153491385 key DOWN
+DIAG 1796153493261 key DOWN
+DIAG 1796153504054 key UP
+DIAG 1796153504220 key UP
+DIAG 1796153504367 key UP
+DIAG 1796153557241 key UP
+DIAG 1796153557446 key UP
+DIAG 1796153557652 key UP
+DIAG 1796153557892 key UP
+DIAG 1796153558105 key DOWN
+DIAG 1796153558277 key DOWN
+DIAG 1796153558433 key DOWN
+DIAG 1796153561381 key UP
+DIAG 1796153562496 key UP
+DIAG 1796153563783 key UP
+DIAG 1796153564590 key UP
+DIAG 1796153566904 key DOWN
+DIAG 1796153567083 key DOWN
+DIAG 1796153567259 key DOWN
+DIAG 1796153567441 key DOWN
+DIAG 1796153567629 key DOWN
+DIAG 1796153568484 key DOWN
+DIAG 1796153569857 key UP
+DIAG 1796153573056 key UP
+DIAG 1796153575068 key UP
+DIAG 1796153576831 key UP
+DIAG 1796153579192 key UP
+DIAG 1796153581522 key DOWN
+DIAG 1796153583596 key DOWN
+DIAG 1796153585788 key DOWN

@@ -1,0 +1,12 @@
+start,session,case,service_id,effective_start_T,T_mod_600,first_picture_time_code,difference_s,player_started_with_frag_0,limit_s,within_limit
+1,88,"previous event of Demo One",svc-1,1796153400,00:00,00:00,0,yes,1,yes
+2,90,"previous event of Demo Two",svc-2,1796153400,00:00,00:00,0,yes,1,yes
+3,92,"previous event of Premium One",svc-3,1796153400,00:00,00:00,0,yes,1,yes
+4,94,"previous event of Premium Two",svc-4,1796153400,00:00,00:00,0,yes,1,yes
+5,107,"event 1 h back, Demo One",svc-1,1796150400,00:00,00:00,0,yes,1,yes
+6,109,"event 1 h back, Premium One",svc-3,1796150400,00:00,00:00,0,yes,1,yes
+7,103,"left once",svc-1,1796153958,09:18,09:18,0,yes,1,yes
+8,105,"left 4 times (-2:00)",svc-1,1796153878,07:58,07:58,0,yes,1,yes
+9,136,"left from ARCHIVE at now mod 600 = 21, start point before the loop boundary",svc-1,1796155761,09:21,09:21,0,yes,1,yes
+10,111,"oldest available event of Demo Two",svc-2,1796147100,05:00,05:00,0,yes,1,yes
+limit check,,,,,,,,,,10 of 10 within +/- 1 s: PASS

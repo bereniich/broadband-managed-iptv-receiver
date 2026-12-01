@@ -1,0 +1,47 @@
+LOG excerpt of TST-611, main f3ff268e, 2026-12-01, demo laptop (E3), 20:15:00 - 20:17:40
+--- middleware.log (commands, session states)
+2026-12-01T20:15:13.561 INFO [AL-API] recv command id=31 name=get_epg from=1796145313 to=1796159713
+2026-12-01T20:15:37.626 INFO [AL-API] recv command id=32 name=play service_id=svc-2 start=live
+2026-12-01T20:15:37.628 INFO [AL-API] send event session_state session=25 state=stopped reason=null start=live start_time=1796152432
+2026-12-01T20:15:37.628 INFO [AL-API] send event session_state session=26 state=starting reason=null start=live start_time=null
+2026-12-01T20:15:37.629 INFO [AL-API] send event session_state session=26 state=waiting_stream reason=null start=live start_time=1796152537
+2026-12-01T20:15:38.829 INFO [AL-API] send event session_state session=26 state=playing reason=null start=live start_time=1796152537
+2026-12-01T20:15:38.986 INFO [AL-API] recv command id=33 name=play service_id=svc-1 start=live
+2026-12-01T20:15:38.987 INFO [AL-API] send event session_state session=26 state=stopped reason=null start=live start_time=1796152537
+2026-12-01T20:15:38.987 INFO [AL-API] send event session_state session=27 state=starting reason=null start=live start_time=null
+2026-12-01T20:15:38.991 INFO [AL-API] send event session_state session=27 state=waiting_stream reason=null start=live start_time=1796152538
+2026-12-01T20:15:40.191 INFO [AL-API] send event session_state session=27 state=playing reason=null start=live start_time=1796152538
+2026-12-01T20:15:41.502 INFO [AL-API] recv command id=34 name=play service_id=svc-1 start=1796152511
+2026-12-01T20:15:41.503 INFO [AL-API] send event session_state session=27 state=stopped reason=null start=live start_time=1796152538
+2026-12-01T20:15:41.503 INFO [AL-API] send event session_state session=28 state=starting reason=null start=1796152511 start_time=null
+2026-12-01T20:15:41.505 INFO [AL-API] send event session_state session=28 state=waiting_stream reason=null start=1796152511 start_time=1796152511
+2026-12-01T20:15:42.704 INFO [AL-API] send event session_state session=28 state=playing reason=null start=1796152511 start_time=1796152511
+2026-12-01T20:15:47.044 INFO [AL-API] recv command id=35 name=play service_id=svc-1 start=live
+2026-12-01T20:15:47.045 INFO [AL-API] send event session_state session=28 state=stopped reason=null start=1796152511 start_time=1796152511
+2026-12-01T20:15:47.045 INFO [AL-API] send event session_state session=29 state=starting reason=null start=live start_time=null
+2026-12-01T20:15:47.047 INFO [AL-API] send event session_state session=29 state=waiting_stream reason=null start=live start_time=1796152547
+2026-12-01T20:15:48.247 INFO [AL-API] send event session_state session=29 state=playing reason=null start=live start_time=1796152547
+2026-12-01T20:16:08.908 INFO [AL-API] recv command id=36 name=get_epg from=1796145368 to=1796159768
+2026-12-01T20:16:55.669 INFO [AL-API] recv command id=37 name=get_epg from=1796145415 to=1796159815
+2026-12-01T20:16:55.669 INFO [AL-API] send response id=37 ok=false code=MW_UNREACHABLE
+2026-12-01T20:17:22.976 INFO [AL-API] recv command id=38 name=get_epg from=1796145442 to=1796159842
+2026-12-01T20:17:22.976 INFO [AL-API] send response id=38 ok=false code=MW_UNREACHABLE
+--- chromium.log (DIAG key / frame marks)
+DIAG 1796152513560 key E
+DIAG 1796152527779 key ESC
+DIAG 1796152537325 key UP
+DIAG 1796152538685 key DOWN
+DIAG 1796152539031 frame /hls/26/index.m3u8
+DIAG 1796152540393 frame /hls/27/index.m3u8
+DIAG 1796152541000 key LEFT
+DIAG 1796152542911 frame /hls/28/index.m3u8
+DIAG 1796152546543 key RIGHT
+DIAG 1796152548449 frame /hls/29/index.m3u8
+DIAG 1796152568907 key E
+DIAG 1796152573880 key UP
+DIAG 1796152574476 key DOWN
+DIAG 1796152577429 key LEFT
+DIAG 1796152580344 key RIGHT
+DIAG 1796152582178 key ESC
+DIAG 1796152642975 key E
+DIAG 1796152651867 key ESC

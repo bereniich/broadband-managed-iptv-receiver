@@ -1,0 +1,12 @@
+TESTOUT of TST-713 (Section 5.6.2), main f3ff268e, 2026-12-01, demo laptop (E3), fresh clone in an empty directory
+Environment: Ubuntu 24.04.4 LTS, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, cmake version 3.28.3, Python 3.12.3
+
+Step 1: cmake -S middleware -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 4 (flags of middleware/CMakeLists.txt: add_compile_options(-Wall -Wextra))
+build exit code: 0; lines containing 'warning:' in the build log: 0; build log lines: 131
+
+Step 2: imports of all 21 Python files (tests/, webui/mock/, middleware/, server/) compared with sys.stdlib_module_names (Python 3.12.3): no other module
+
+Step 3: webui/: no build configuration (files: css index.html js mock package.json tests ); package.json = {"type": "module"}; no node_modules; script tags of index.html:
+8:  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+9:  <script type="module" src="js/main.js"></script>
+require() in webui/js: none; 24 ES modules loaded from js/main.js
