@@ -67,10 +67,29 @@ On a fresh clone, generate and package the content (next section) before `ctest`
 
 The content files are generated on every machine and are not committed (about 262 MB each). Generate the clear content with `content/generate.sh` (WP-PAL) and package the protected content with `build/bin/package_ts --in <clear.ts> --out <enc.ts>`, which reads the key from standard input (WP-APP): `svc-3.enc.ts`, `svc-4.enc.ts` and `test/svc-4.altpid.enc.ts` (Section 4.7.3). `content/SHA256SUMS` identifies the reference set of the defense laptop (Section 5.2.1).
 
-Generation of the reference set and the test set: 7 clear files, about 4 minutes on 12 cores. Together with the 3 encrypted files they need about 2.5 GB.
+**Films.** The picture and sound of the four services come from four films of the Blender Foundation (Section 4.7.2, specification 1.8). They are not committed; download them once into a directory outside the repository (about 1.6 GB), for example `~/m15-films`. The parentheses keep the shell in the repository root:
 
 ```bash
-content/generate.sh
+(mkdir -p ~/m15-films && cd ~/m15-films && curl -fLO https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_h264.mov.zip && curl -fLO https://download.blender.org/durian/movies/Sintel.2010.720p.mkv.zip && curl -fLO https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov && curl -fLO https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov && unzip -o big_buck_bunny_720p_h264.mov.zip && unzip -o Sintel.2010.720p.mkv.zip)
+```
+
+`content/generate.sh` checks the SHA-256 of the four files it reads and stops if one differs:
+
+| File | SHA-256 |
+|---|---|
+| `big_buck_bunny_720p_h264.mov` | `45c8bafeb9a53df7f491198d2e71529701bcf1cd51805782089fac1d32869f9b` |
+| `Sintel.2010.720p.mkv` | `f12c070e295b38cfc94ebd61ac3357c3bac82d1015985f1e8da93a4c6496c46d` |
+| `tears_of_steel_720p.mov` | `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
+| `elephantsdream-720-h264-st-aac.mov` | `6fc295e0e92835316ec95929ccfc664b05ed2434f673e6f5e684f98f7558a547` |
+
+The downloaded archives have the SHA-256 `b0c9ade80b086179feee41514929de583966eec87c703575d97f051f88b33b67` (`big_buck_bunny_720p_h264.mov.zip`) and `d252f898641b20f51c64206f31063e659c28b152a9d988936736d1b56e6e4db3` (`Sintel.2010.720p.mkv.zip`). A download that stops early can be resumed with `curl -fLO -C - <URL>`.
+
+The films are © Blender Foundation, www.blender.org: Big Buck Bunny, Sintel and Tears of Steel under CC BY 3.0, Elephants Dream under CC BY 2.5.
+
+Generation of the reference set and the test set: 7 clear files, about 6 minutes on 12 cores. Together with the 3 encrypted files they need about 2.5 GB.
+
+```bash
+content/generate.sh ~/m15-films
 ```
 
 Packaging, after `content/generate.sh` and the build; each command asks for the key of the service (K3 for `svc-3`, K4 for both `svc-4` files, Section 5.2.2) without echo:
