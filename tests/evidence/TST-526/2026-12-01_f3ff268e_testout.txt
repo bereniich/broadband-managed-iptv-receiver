@@ -1,0 +1,14 @@
+TESTOUT of TST-526 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 526 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS the last play is svc-2
+PASS the last session 12 reaches playing with service_id svc-2 (['starting', 'waiting_stream', 'playing'])
+PASS after the stopped of a session no further event of it (0 late)
+     sessions [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; stopped: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+PASS the head-end has exactly one session at the end (started 12, ended 12, alive ['hs-000020'])
+PASS /tmp/m15-hls contains only the directory of the last session (['12'])
+PASS middleware log: no ERROR line (0)
+PASS middleware log: discarded / dropped tasks of old generations only at DEBUG (0 other)
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed

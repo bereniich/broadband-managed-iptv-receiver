@@ -1,0 +1,26 @@
+TESTOUT of TST-523 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 523 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: play svc-2 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 1}, 'type': 'response'})
+PASS 1: stream_info program 2, PMT 768, video 1025, audio 1026 (Section 5.2.1, test set) ([{'audio': {'codec': 'AAC', 'pid': 1026, 'stream_type': 15}, 'pcr_pid': 1025, 'pmt_pid': 768, 'program_number': 2, 'service_id': 'svc-2', 'session': 1, 'video': {'codec': 'H.264', 'pid': 1025, 'stream_type': 27}}])
+PASS 1: playing (['starting', 'waiting_stream', 'playing'])
+PASS 1: segments contain PIDs 0 / 768 / 1025 / 1026 only (['0,768,1025,1026'], hls_check exit code 0)
+PASS 2: play svc-4 live -> {"session": n} ({'id': 2, 'ok': True, 'result': {'session': 2}, 'type': 'response'})
+PASS 2: key_required (['starting', 'waiting_stream', 'key_required'])
+PASS 2: set_key svc-4 C04E… -> ok
+PASS 2: then playing with protected true (['starting', 'waiting_stream', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS 3: play svc-1 live -> {"session": n} ({'id': 4, 'ok': True, 'result': {'session': 3}, 'type': 'response'})
+PASS 3: error INVALID_STREAM ({'error': {'code': 'INVALID_STREAM', 'message': 'the PMT lists no video stream (stream_type 0x1B)'}, 'playing_since': None, 'protected': None, 'reason': None, 'service_id': 'svc-1', 'session': 3, 'start': 'live', 'start_time': 1796149826, 'state': 'error'})
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed
+
+--- hls_check session 1 ---
+1796149819185 seg-0.ts duration 1.000 size 312268 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+1796149820194 seg-1.ts duration 1.000 size 333888 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+1796149821193 seg-2.ts duration 1.000 size 341408 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+1796149822195 seg-3.ts duration 1.000 size 348176 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+1796149823191 seg-4.ts duration 1.000 size 321480 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+1796149824192 seg-5.ts duration 1.000 size 328060 PIDs 0,768,1025,1026; program 2 pmt 768, video 1025 h264 High 1280x720, audio 1026 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/1: 120 samples, at most 7 segment files, playlist file seen
+PASS: 12 playlist loads, 6 segments checked, at most 6 listed, 0 discontinuities, discontinuity sequence up to 0, 0 error(s)

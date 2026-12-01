@@ -1,0 +1,10 @@
+TESTOUT of TST-126 (Section 5.1.6)
+Command: build/bin/dtvcore_tests --gtest_filter='Tst126.*' --gtest_color=no
+Commit: f3ff268e (main)  Date: 2026-12-01  Environment: Ubuntu 24.04.4 LTS, GCC 13.3.0, GoogleTest 1.14.0, FFmpeg 6.1.1-3ubuntu5
+
+Test functions of TST-126:
+[==========] Running 1 test from 1 test suite.
+TST-126 measured: #EXTINF 1.000, 1.000 (2 segments, min 1.000, max 1.000, limit at most 2.000)
+[       OK ] Tst126.NoKeyFrameWithin2s (1 ms)
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.

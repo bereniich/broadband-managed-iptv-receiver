@@ -1,0 +1,27 @@
+TESTOUT of TST-521 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 521 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: mw_status reachable false ({'reachable': False})
+PASS 2: get_services -> MW_UNREACHABLE ({'code': 'MW_UNREACHABLE', 'message': 'service list not loaded'})
+     TST-521 measured: mw_status true 4962 ms after P4 opened its port (limit 5 500 ms)
+PASS 3: mw_status true at most 5.5 s after P4 opened its port
+PASS 4: get_services -> the 4 services of Section 5.2.3 ([('svc-1', 1, 'Demo One', False), ('svc-2', 2, 'Demo Two', False), ('svc-3', 3, 'Premium One', True), ('svc-4', 4, 'Premium Two', True)])
+     P4 stopped with SIGTERM, exit code 0
+PASS 5: get_services after the stop of P4 -> the same 4 services (REQ-05)
+PASS 5: get_epg -> MW_UNREACHABLE ({'code': 'MW_UNREACHABLE', 'message': 'EPG not available'}, response after 1 ms)
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed
+
+--- recording ---
+{"t_ms": 1796149747632, "dir": "recv", "kind": "text", "text": "{\"data\":{\"reachable\":false},\"name\":\"mw_status\",\"type\":\"event\"}"}
+{"t_ms": 1796149747632, "dir": "sent", "kind": "text", "text": "{\"type\": \"command\", \"id\": 1, \"name\": \"get_services\", \"params\": {}}"}
+{"t_ms": 1796149747632, "dir": "recv", "kind": "text", "text": "{\"error\":{\"code\":\"MW_UNREACHABLE\",\"message\":\"service list not loaded\"},\"id\":1,\"ok\":false,\"type\":\"response\"}"}
+{"t_ms": 1796149752615, "dir": "recv", "kind": "text", "text": "{\"data\":{\"reachable\":true},\"name\":\"mw_status\",\"type\":\"event\"}"}
+{"t_ms": 1796149754655, "dir": "sent", "kind": "text", "text": "{\"type\": \"command\", \"id\": 2, \"name\": \"get_services\", \"params\": {}}"}
+{"t_ms": 1796149754656, "dir": "recv", "kind": "text", "text": "{\"id\":2,\"ok\":true,\"result\":{\"services\":[{\"name\":\"Demo One\",\"number\":1,\"protected\":false,\"service_id\":\"svc-1\"},{\"name\":\"Demo Two\",\"number\":2,\"protected\":false,\"service_id\":\"svc-2\"},{\"name\":\"Premium One\",\"number\":3,\"protected\":true,\"service_id\":\"svc-3\"},{\"name\":\"Premium Two\",\"number\":4,\"protected\":true,\"service_id\":\"svc-4\"}]},\"type\":\"response\"}"}
+{"t_ms": 1796149754672, "dir": "sent", "kind": "text", "text": "{\"type\": \"command\", \"id\": 3, \"name\": \"get_services\", \"params\": {}}"}
+{"t_ms": 1796149754672, "dir": "recv", "kind": "text", "text": "{\"id\":3,\"ok\":true,\"result\":{\"services\":[{\"name\":\"Demo One\",\"number\":1,\"protected\":false,\"service_id\":\"svc-1\"},{\"name\":\"Demo Two\",\"number\":2,\"protected\":false,\"service_id\":\"svc-2\"},{\"name\":\"Premium One\",\"number\":3,\"protected\":true,\"service_id\":\"svc-3\"},{\"name\":\"Premium Two\",\"number\":4,\"protected\":true,\"service_id\":\"svc-4\"}]},\"type\":\"response\"}"}
+{"t_ms": 1796149754672, "dir": "sent", "kind": "text", "text": "{\"type\": \"command\", \"id\": 4, \"name\": \"get_epg\", \"params\": {\"from\": 1796142554, \"to\": 1796156954}}"}
+{"t_ms": 1796149754673, "dir": "recv", "kind": "text", "text": "{\"data\":{\"reachable\":false},\"name\":\"mw_status\",\"type\":\"event\"}"}
+{"t_ms": 1796149754673, "dir": "recv", "kind": "text", "text": "{\"error\":{\"code\":\"MW_UNREACHABLE\",\"message\":\"EPG not available\"},\"id\":4,\"ok\":false,\"type\":\"response\"}"}

@@ -1,0 +1,16 @@
+--- logs/middleware.log ---
+
+--- logs/headend.log ---
+2026-12-01T19:40:42.171 INFO [SRV-HEC] start session_id=hs-000006 service=svc-1 start=live client=127.0.0.1:45713 ssrc=1180331842 start_time=1796150442 offset=18375120
+2026-12-01T19:40:42.171 INFO [SRV-RTP] send session_id=hs-000006 to 127.0.0.1:45713 from offset=18375120 content time 41.999
+2026-12-01T19:40:42.172 INFO [SRV-HEC] keepalive session_id=hs-000006
+2026-12-01T19:40:42.271 INFO [SRV-RTP] sender ended session_id=hs-000006 datagrams=1
+2026-12-01T19:40:42.272 INFO [SRV-HEC] stop session_id=hs-000006
+2026-12-01T19:40:42.273 WARN [SRV-HEC] POST /api/v1/stream/stop -> 404 SESSION_NOT_FOUND: unknown, stopped or expired session
+--- logs/mw_server.log ---
+2026-12-01T19:40:42.168 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-01T19:40:42.169 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200
+2026-12-01T19:40:42.169 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-01T19:40:42.170 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-01T19:40:42.170 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-01T19:40:42.170 INFO [SRV-MW] GET /api/v1/epg?from=1796143242&to=1796157642 -> 200

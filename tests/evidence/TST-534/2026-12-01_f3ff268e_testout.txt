@@ -1,0 +1,36 @@
+TESTOUT of TST-534 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 534 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: play svc-1 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 3}, 'type': 'response'})
+PASS 1: svc-1 playing (['starting', 'waiting_stream', 'playing'])
+     session 3, head-end session hs-000007, playing_since 1796150443
+PASS 3: mw_status on the new connection ({'reachable': True}, 0 ms after the connection)
+PASS 3: get_status: session 3 playing with playing_since 1796150443 ({'error': None, 'playing_since': 1796150443, 'protected': False, 'reason': None, 'service_id': 'svc-1', 'session': 3, 'start': 'live', 'start_time': 1796150442, 'state': 'playing'})
+     middleware log: 2026-12-01T19:40:43.682 INFO [AL-API] client 367 disconnected
+     TST-534 measured: 2 keepalives of hs-000007 while the UI was away; intervals of the session 5000 - 5001 ms (limit 4 500 - 5 500 ms)
+PASS 2: the head-end log shows the keepalives of hs-000007 every 5 s while the UI was away
+PASS 2: no /stop for hs-000007 (head-end log [], middleware log [])
+     TST-534 measured: 10 new segments of session 3 seen by hls_check.py while the UI was away
+PASS 2: the HLS checker sees new segments of session 3 during the 10 s
+PASS contract_check.py --kind ws (recording of the first connection): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind ws (recording of the second connection): checked 1 input(s), 0 error(s)
+Status: passed
+
+--- hls_check session 3 ---
+1796150443903 seg-0.ts duration 1.000 size 302492 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150444910 seg-1.ts duration 1.000 size 307004 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150445911 seg-2.ts duration 1.000 size 340656 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150446908 seg-3.ts duration 1.000 size 290460 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150447908 seg-4.ts duration 1.000 size 334264 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150448906 seg-5.ts duration 1.000 size 329376 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150449906 seg-6.ts duration 1.000 size 327684 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150450905 seg-7.ts duration 1.000 size 338212 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150451909 seg-8.ts duration 1.000 size 286324 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150452914 seg-9.ts duration 1.000 size 330316 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150453912 seg-10.ts duration 1.000 size 353628 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150454912 seg-11.ts duration 1.000 size 333136 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150455913 seg-12.ts duration 1.000 size 399500 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150456905 seg-13.ts duration 1.000 size 352688 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/3: 279 samples, at most 8 segment files, playlist file seen
+PASS: 28 playlist loads, 14 segments checked, at most 6 listed, 0 discontinuities, discontinuity sequence up to 0, 0 error(s)
