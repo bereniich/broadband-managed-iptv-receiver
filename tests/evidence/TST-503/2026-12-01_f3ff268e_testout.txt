@@ -1,0 +1,26 @@
+TESTOUT of TST-503 (Section 5.1.6)
+Command: tests/integration/run_pal.py --tests 503 --evidence
+Commit: f3ff268e  Date: 2026-12-01
+
+PASS 1: /start svc-1 with T = 1796143800: start_time = 1796143800
+PASS 2: first decodable frame written as PNG
+     PNG for inspection: time code 00:00 +/- 1 s and "News at Nine": /tmp/run_pal-921qb8y5/tst503-first-frame.png
+PASS 3: PID 0: 61 packets, all '00'
+PASS 3: PID 4096: 61 packets, all '00'
+PASS 3: PID 256: 8488 of 8488 packets with >= 16 payload bytes have '10'
+PASS 3: PID 257: 447 of 447 packets with >= 16 payload bytes have '10'
+PASS 3: ffprobe reads PAT and PMT of the encrypted stream (program with PMT PID 4096 and its streams)
+Status: passed pending the PHOTO inspection
+
+--- rtp_capture svc-3 ---
+datagrams=1686
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=2
+first_datagram_pids=0,4096
+first_arrival_ms=1796144383607
+last_arrival_ms=1796144388867
+bitrate_last_10s_mbps=3.370
+ts_sync_errors=0
+ts_bytes=2215956

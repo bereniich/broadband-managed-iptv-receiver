@@ -1,0 +1,21 @@
+LOG of TST-317 (Section 5.1.6), commit f3ff268e, date 2026-12-01: the log lines the test checks
+
+2026-12-01T17:59:10.458 INFO [SRV-HEC] start session_id=hs-000001 service=svc-1 start=live client=127.0.0.1:47552 ssrc=1 start_time=1795000000 offset=175000176
+2026-12-01T17:59:10.458 INFO [SRV-RTP] send session_id=hs-000001 to 127.0.0.1:47552 from offset=175000176 content time 399.999
+2026-12-01T17:59:10.459 INFO [SRV-HEC] start session_id=hs-000002 service=svc-2 start=live client=127.0.0.1:44828 ssrc=2 start_time=1795000000 offset=175000176
+2026-12-01T17:59:10.459 INFO [SRV-RTP] send session_id=hs-000002 to 127.0.0.1:44828 from offset=175000176 content time 399.999
+2026-12-01T17:59:10.459 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.459 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.460 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.559 INFO [SRV-RTP] sender ended session_id=hs-000002 datagrams=1
+2026-12-01T17:59:10.559 WARN [SRV-HEC] session expired session_id=hs-000002 (no start or keepalive for 15.5 s)
+2026-12-01T17:59:10.560 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.560 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.560 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.561 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.561 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.561 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.562 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.562 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.562 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-01T17:59:10.563 WARN [SRV-HEC] POST /api/v1/stream/keepalive -> 404 SESSION_NOT_FOUND: unknown, stopped or expired session

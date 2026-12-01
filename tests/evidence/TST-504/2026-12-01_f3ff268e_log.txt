@@ -1,0 +1,22 @@
+--- headend.log ---
+2026-12-01T17:59:49.334 INFO [SRV-HEC] start session_id=hs-000004 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1180331842 start_time=1796144389 offset=257687652
+2026-12-01T17:59:49.334 INFO [SRV-RTP] send session_id=hs-000004 to 127.0.0.1:5004 from offset=257687652 content time 588.999
+2026-12-01T18:00:05.326 INFO [SRV-RTP] sender ended session_id=hs-000004 datagrams=5249
+2026-12-01T18:00:05.327 WARN [SRV-HEC] session expired session_id=hs-000004 (no start or keepalive for 16.0 s)
+2026-12-01T18:00:09.915 INFO [SRV-HEC] start session_id=hs-000005 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1180331842 start_time=1796144409 offset=3937660
+2026-12-01T18:00:09.916 INFO [SRV-RTP] send session_id=hs-000005 to 127.0.0.1:5004 from offset=3937660 content time 8.999
+2026-12-01T18:00:14.917 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:19.919 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:24.921 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:29.923 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:34.925 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:39.926 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:44.928 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:49.930 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:54.932 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:00:59.934 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:01:04.935 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:01:09.936 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-01T18:01:10.694 INFO [SRV-RTP] sender ended session_id=hs-000005 datagrams=20142
+2026-12-01T18:01:10.694 INFO [SRV-HEC] stop session_id=hs-000005
+--- mw_server.log ---
