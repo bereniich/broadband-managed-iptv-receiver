@@ -1,0 +1,8 @@
+--- headend.log ---
+--- mw_server.log ---
+2026-12-01T17:59:19.353 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-01T17:59:19.355 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200
+2026-12-01T17:59:19.356 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-01T17:59:19.357 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-01T17:59:19.358 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-01T17:59:19.360 INFO [SRV-MW] GET /api/v1/epg?from=1796137159&to=1796151559 -> 200

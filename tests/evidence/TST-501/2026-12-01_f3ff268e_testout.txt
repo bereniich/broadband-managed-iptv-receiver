@@ -1,0 +1,17 @@
+TESTOUT of TST-501 (Section 5.1.6)
+Command: tests/integration/run_pal.py --tests 501 --evidence
+Commit: f3ff268e  Date: 2026-12-01
+
+PASS GET /services: the four services of 5.2.3 in number order (service_id, number, name, protected)
+PASS GET /services/svc-1: fields of 5.2.3
+PASS GET /services/svc-2: fields of 5.2.3
+PASS GET /services/svc-3: fields of 5.2.3
+PASS GET /services/svc-4: fields of 5.2.3
+PASS EPG svc-1: 49 events, event_id, start, duration, title, description and in_archive of 5.2.3 / 5.2.4 (server_time 1796144359)
+PASS EPG svc-2: 49 events, event_id, start, duration, title, description and in_archive of 5.2.3 / 5.2.4 (server_time 1796144359)
+PASS EPG svc-3: 49 events, event_id, start, duration, title, description and in_archive of 5.2.3 / 5.2.4 (server_time 1796144359)
+PASS EPG svc-4: 49 events, event_id, start, duration, title, description and in_archive of 5.2.3 / 5.2.4 (server_time 1796144359)
+PASS contract_check.py --kind mw_services on 1 response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind mw_service_info on 4 response(s): checked 4 input(s), 0 error(s)
+PASS contract_check.py --kind mw_epg on 1 response(s): checked 1 input(s), 0 error(s)
+Status: passed
