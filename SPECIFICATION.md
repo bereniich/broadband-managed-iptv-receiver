@@ -3824,10 +3824,10 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
-| Unit | 101 | 76 | 0 | 25 | 0 |
+| Unit | 101 | 77 | 0 | 24 | 0 |
 | Integration | 23 | 8 | 1 | 14 | 0 |
 | Acceptance | 46 | 3 | 0 | 43 | 0 |
-| **Total** | 170 | 87 | 1 | 82 | 0 |
+| **Total** | 170 | 88 | 1 | 81 | 0 |
 
 Requirements verified: 6 of 70 detailed functional requirements, 0 of 17 non-functional requirements.
 
@@ -3921,8 +3921,8 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-318** | Unit | passed | 2026-12-01 | f3ff268e | 2 test functions passed: IN-01 to `mw_server` and `headend` → 400 / 404 with an error object; both kept answering | `tests/evidence/TST-318/2026-12-01_f3ff268e_testout.txt` |
 | **TST-319** | Unit | passed | 2026-12-01 | f3ff268e | 5 test functions passed: values of Section 5.2.3; worked example of Section 5.2.4 for all 4 services (49 events); at a multiple of 300: 48 events, 25 in the archive; IN-04 → `INVALID_RANGE` / `SERVICE_NOT_FOUND`; cycle formula | `tests/evidence/TST-319/2026-12-01_f3ff268e_testout.txt` |
 | **TST-320** | Unit | passed | 2026-12-01 | f3ff268e | 6 test functions passed: configuration readers (the repository files hold `session_expiry_s` 15 and `watchdog_period_s` 1; missing keys give the defaults; invalid values, among them `session_expiry_s` 0 and `"15"` and `watchdog_period_s` 0.5 and 3601, rejected naming the file); `mw_server` and `headend` exit with code 1 naming the file for invalid configurations; with a valid configuration both start, log in the NFR-13 format and stop on SIGTERM with code 0; `headend` with `session_expiry_s` 2 answers `expires_in_s` 2 and stops the session 2.99 s after the last keepalive (limit 1.9 – 3.5 s), logging `session expired` | `tests/evidence/TST-320/2026-12-01_f3ff268e_testout.txt` |
-| **TST-401** | Unit | passed | 2026-11-26 | 3ca56b53 | 6 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-401/2026-11-26_3ca56b53_testout.txt` |
-| **TST-402** | Unit | passed | 2026-11-26 | 3ca56b53 | 5 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-402/2026-11-26_3ca56b53_testout.txt` |
+| **TST-401** | Unit | passed | 2026-12-01 | f3ff268e | 6 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-401/2026-12-01_f3ff268e_testout.txt` |
+| **TST-402** | Unit | passed | 2026-12-01 | f3ff268e | 5 test functions passed, 0 failed; the rows of `←` / `→` of the context PLAYBACK check the distance from live of REQ-39 (specification 1.7): 600 + 30 and 600 − 30 (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-402/2026-12-01_f3ff268e_testout.txt` |
 | **TST-403** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-403/2026-11-26_3ca56b53_testout.txt` |
 | **TST-404** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-404/2026-11-26_3ca56b53_testout.txt` |
 | **TST-405** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-405/2026-11-26_3ca56b53_testout.txt` |
@@ -3933,7 +3933,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-410** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-410/2026-11-26_3ca56b53_testout.txt` |
 | **TST-411** | Unit | passed | 2026-11-26 | 3ca56b53 | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-411/2026-11-26_3ca56b53_testout.txt` |
 | **TST-412** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-412/2026-11-26_3ca56b53_testout.txt` |
-| **TST-413** | Unit | not executed | — | — | — | — |
+| **TST-413** | Unit | passed | 2026-12-01 | f3ff268e | 7 test functions passed, 0 failed: cases 1 – 6 (`t − 60`, `"live"`, nothing, `"live"`, `"live"`, nothing), case 7 `T − 20`, case 8 `t − 330`, case 9 `t − 7165`, case 10 `"live"`, and two functions for the seek base of an adopted session (Section 4.4.4) (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-413/2026-12-01_f3ff268e_testout.txt` |
 | **TST-414** | Unit | passed | 2026-11-28 | a92fd0d0 | 8 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS); since PR #37 and #43 also the tick of the position update at `firstPictureAt` + k · 1 s and `startTime` until the first picture of the player of the current session | `tests/evidence/TST-414/2026-11-28_a92fd0d0_testout.txt` |
 | **TST-415** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-415/2026-11-26_3ca56b53_testout.txt` |
 | **TST-416** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-416/2026-11-26_3ca56b53_testout.txt` |
