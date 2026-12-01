@@ -29,7 +29,8 @@ Tests:
            K3 after 60 s (playing from T; PNG of seg-0.ts), live without the key dialog, K3 / K4 for svc-4;
            the HLS directory is listed every 50 ms
   TST-526  latest request wins: svc-4 then svc-3 after 50 ms, then 10 plays of svc-1 / svc-2 every 100 ms
-  TST-527  set_key during a start: 20 ms after play, and as soon as validating_key is received
+  TST-527  set_key during a start: 20 ms after play, and as soon as stream_info is received (after EV-PMT,
+           before the key decision; issue #65)
   TST-528  P3 stopped during playing: no_signal after 3 s, error at the third failed keepalive (15 s), a new
            play after the restart of P3; second run: P3 restarted within 5 s (SESSION_NOT_FOUND, no /stop)
   TST-529  P3 suspended for 5 s (SIGSTOP / SIGCONT): no_signal, playing again, #EXT-X-DISCONTINUITY, skip
@@ -810,9 +811,19 @@ def tst527(ctx):
 
         set_key(res, ui, 'svc-3', KX, '2 (KX stored again)')   # 2.
         n2, since = play(res, ui, 'svc-3', label='2')
-        t, _ = ui.wait_state(n2, 'validating_key', 10.0, since)
-        set_key(res, ui, 'svc-3', K3, '2 (as soon as validating_key is received)')
+        # Issue #65: since the head-end repeats PAT / PMT (#36), the key decision follows validating_key at
+        # once; stream_info (EV-PMT, T-12) comes before the protection decision, so set_key there hits T-33.
+        t_info, _ = ui.wait(lambda m: m.get('type') == 'event' and m.get('name') == 'stream_info'
+                            and m.get('data', {}).get('session') == n2, 10.0, since)
+        set_key(res, ui, 'svc-3', K3, '2 (as soon as stream_info is received)')
         t, _ = ui.wait_state(n2, 'playing', 10.0, since)
+        # T-33: the attempt is restarted (a second starting) before it has reached validating_key.
+        states = [(tv, m['data'].get('state')) for tv, m in ui.events('session_state', n2)]
+        restart = [tv for i, (tv, st) in enumerate(states) if st == 'starting' and i > 0]
+        if t_info and restart:
+            first_attempt = [st for tv, st in states if tv < restart[0]]
+            res.measured('2: restart (second starting) %d ms after stream_info; the first attempt reached %s'
+                         % (restart[0] - t_info, first_attempt))
         res.check(t is not None and 'key_required' not in ui.states(n2),
                   '2: the session ends in playing, key_rejected never reported (%s)' % ui.states(n2))
 
