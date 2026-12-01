@@ -1,0 +1,17 @@
+TESTOUT of TST-527 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 527 --evidence
+Commit: feafb377  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS precondition (KX stored for svc-3): set_key svc-3 0011… -> ok
+PASS 1 (20 ms after play): set_key svc-3 3A7F… -> ok
+PASS 1: the session ends in playing, key_rejected never reported (['starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS 2 (KX stored again): set_key svc-3 0011… -> ok
+PASS 2: play svc-3 live -> {"session": n} ({'id': 5, 'ok': True, 'result': {'session': 2}, 'type': 'response'})
+PASS 2 (as soon as stream_info is received): set_key svc-3 3A7F… -> ok
+     TST-527 measured: 2: restart (second starting) 1 ms after stream_info; the first attempt reached ['starting', 'waiting_stream']
+PASS 2: the session ends in playing, key_rejected never reported (['starting', 'waiting_stream', 'starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS K3 stored: play svc-3 live -> {"session": n} ({'id': 7, 'ok': True, 'result': {'session': 3}, 'type': 'response'})
+PASS K3 is the stored key afterwards: a new play svc-3 plays without key_required (['starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS middleware log: no "key rejected" line
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed
