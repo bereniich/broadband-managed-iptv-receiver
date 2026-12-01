@@ -1,0 +1,44 @@
+mock: ../in532/2026-12-01_f3ff268e_mock.jsonl (41 messages)
+real: ../in532/2026-12-01_f3ff268e_real.jsonl (41 messages)
+  event mw_status
+  response ok
+  response ok
+  response ok
+  response ok
+  session_state starting reason=None protected=None
+  session_state waiting_stream reason=None protected=None
+  event stream_info
+  session_state playing reason=None protected=False
+  session_state stopped reason=None protected=False
+  response ok
+  session_state starting reason=None protected=None
+  session_state waiting_stream reason=None protected=None
+  event stream_info
+  session_state playing reason=None protected=False
+  session_state stopped reason=None protected=False
+  response ok
+  session_state starting reason=None protected=None
+  session_state waiting_stream reason=None protected=None
+  event stream_info
+  session_state key_required reason=no_key protected=True
+  response ok
+  session_state starting reason=None protected=None
+  session_state waiting_stream reason=None protected=None
+  session_state validating_key reason=None protected=True
+  session_state playing reason=None protected=True
+  session_state stopped reason=None protected=True
+  response ok
+  session_state starting reason=None protected=None
+  session_state waiting_stream reason=None protected=None
+  event stream_info
+  session_state key_required reason=no_key protected=True
+  response error INVALID_COMMAND
+  response error INVALID_COMMAND
+  response error INVALID_COMMAND
+  response error INVALID_KEY_FORMAT
+  response error SERVICE_NOT_FOUND
+  response ok
+  session_state stopped reason=None protected=True
+  response ok
+  response ok
+PASS: the same sequence of message types and state values
