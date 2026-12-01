@@ -1,0 +1,115 @@
+TESTOUT of TST-531 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 531 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 2 (T mod 600 = 590): play svc-1 1796149790 -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 1}, 'type': 'response'})
+     2 (T mod 600 = 590): PASS: 57 playlist loads, 29 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)
+PASS 2 (T mod 600 = 590): #EXT-X-DISCONTINUITY before the first segment after the loop boundary (1796150020979 seg-10.ts)
+PASS 2 (T mod 600 = 590): later #EXT-X-DISCONTINUITY-SEQUENCE:1 (1 discontinuities, discontinuity sequence up to 1)
+PASS 2 (T mod 600 = 590): all segments probe and decode (hls_check exit code 0)
+PASS 2 (T mod 600 = 590): middleware statistics rtp_lost = 0 (3 stats lines, [0, 0, 0])
+     waiting 340 s for now mod 600 = 580 (step 1)
+PASS 1 (live at now mod 600 = 580): play svc-1 live -> {"session": n} ({'id': 2, 'ok': True, 'result': {'session': 2}, 'type': 'response'})
+     1 (live at now mod 600 = 580): PASS: 117 playlist loads, 59 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)
+PASS 1 (live at now mod 600 = 580): #EXT-X-DISCONTINUITY before the first segment after the loop boundary (1796150402308 seg-20.ts)
+PASS 1 (live at now mod 600 = 580): later #EXT-X-DISCONTINUITY-SEQUENCE:1 (1 discontinuities, discontinuity sequence up to 1)
+PASS 1 (live at now mod 600 = 580): all segments probe and decode (hls_check exit code 0)
+PASS 1 (live at now mod 600 = 580): middleware statistics rtp_lost = 0 (6 stats lines, [0, 0, 0, 0, 0, 0])
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed
+
+--- hls_check 2 (T mod 600 = 590) session 1 ---
+1796150010997 seg-0.ts duration 1.000 size 336332 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150011993 seg-1.ts duration 1.000 size 351372 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150012993 seg-2.ts duration 1.000 size 362840 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150013990 seg-3.ts duration 1.000 size 326556 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150014989 seg-4.ts duration 1.000 size 351184 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150015984 seg-5.ts duration 1.000 size 336896 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150016985 seg-6.ts duration 1.000 size 313396 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150017983 seg-7.ts duration 1.000 size 424316 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150018987 seg-8.ts duration 1.000 size 340092 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150019989 seg-9.ts duration 0.960 size 310388 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150020979 seg-10.ts duration 1.000 after #EXT-X-DISCONTINUITY size 231804 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150021984 seg-11.ts duration 1.009 size 441424 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150022986 seg-12.ts duration 0.990 size 283504 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150023990 seg-13.ts duration 1.000 size 360396 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150024991 seg-14.ts duration 1.000 size 342160 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150025990 seg-15.ts duration 1.000 size 313584 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150026996 seg-16.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150027999 seg-17.ts duration 1.000 size 359832 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150028995 seg-18.ts duration 1.000 size 337084 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150030006 seg-19.ts duration 1.000 size 325240 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150031010 seg-20.ts duration 1.000 size 329000 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150032012 seg-21.ts duration 1.000 size 361900 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150032999 seg-22.ts duration 1.000 size 252108 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150034007 seg-23.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150035007 seg-24.ts duration 1.000 size 320540 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150036011 seg-25.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150036993 seg-26.ts duration 1.000 size 268840 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150037997 seg-27.ts duration 1.000 size 269404 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150038997 seg-28.ts duration 1.000 size 265268 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/1: 598 samples, at most 8 segment files, playlist file seen
+PASS: 57 playlist loads, 29 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)
+
+--- hls_check 1 (live at now mod 600 = 580) session 2 ---
+1796150382308 seg-0.ts duration 0.986 size 75388 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150383315 seg-1.ts duration 1.000 size 222968 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150384318 seg-2.ts duration 1.000 size 306252 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150385316 seg-3.ts duration 1.000 size 330880 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150386318 seg-4.ts duration 1.000 size 338024 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150387314 seg-5.ts duration 1.000 size 255304 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150388314 seg-6.ts duration 1.000 size 253612 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150389315 seg-7.ts duration 1.000 size 263012 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150390320 seg-8.ts duration 1.000 size 350244 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150391318 seg-9.ts duration 1.000 size 367164 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150392318 seg-10.ts duration 1.000 size 336332 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150393316 seg-11.ts duration 1.000 size 351372 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150394317 seg-12.ts duration 1.000 size 362840 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150395317 seg-13.ts duration 1.000 size 326556 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150396318 seg-14.ts duration 1.000 size 351184 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150397316 seg-15.ts duration 1.000 size 336896 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150398314 seg-16.ts duration 1.000 size 313396 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150399312 seg-17.ts duration 1.000 size 424316 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150400317 seg-18.ts duration 1.000 size 340092 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150401318 seg-19.ts duration 0.960 size 310388 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150402308 seg-20.ts duration 1.000 after #EXT-X-DISCONTINUITY size 231804 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150403316 seg-21.ts duration 1.009 size 441424 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150404317 seg-22.ts duration 0.990 size 283504 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150405321 seg-23.ts duration 1.000 size 360396 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150406322 seg-24.ts duration 1.000 size 342160 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150407323 seg-25.ts duration 1.000 size 313584 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150408326 seg-26.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150409328 seg-27.ts duration 1.000 size 359832 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150410326 seg-28.ts duration 1.000 size 337084 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150411327 seg-29.ts duration 1.000 size 325240 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150412332 seg-30.ts duration 1.000 size 329000 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150413335 seg-31.ts duration 1.000 size 361900 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150414325 seg-32.ts duration 1.000 size 252108 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150415332 seg-33.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150416331 seg-34.ts duration 1.000 size 320540 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150417333 seg-35.ts duration 1.000 size 329940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150418318 seg-36.ts duration 1.000 size 268840 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150419321 seg-37.ts duration 1.000 size 269404 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150420320 seg-38.ts duration 1.000 size 265268 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150421328 seg-39.ts duration 1.000 size 278992 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150422323 seg-40.ts duration 1.000 size 348740 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150423320 seg-41.ts duration 1.000 size 208304 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150424322 seg-42.ts duration 1.000 size 191572 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150425318 seg-43.ts duration 1.000 size 285760 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150426325 seg-44.ts duration 1.000 size 306252 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150427327 seg-45.ts duration 1.000 size 317908 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150428329 seg-46.ts duration 1.000 size 302492 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150429331 seg-47.ts duration 1.000 size 316780 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150430330 seg-48.ts duration 1.000 size 312644 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150431332 seg-49.ts duration 1.000 size 331068 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150432326 seg-50.ts duration 1.000 size 293844 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150433333 seg-51.ts duration 1.000 size 357764 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150434326 seg-52.ts duration 1.000 size 331444 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150435325 seg-53.ts duration 1.000 size 278240 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150436332 seg-54.ts duration 1.000 size 257184 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150437330 seg-55.ts duration 1.000 size 268088 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150438330 seg-56.ts duration 1.000 size 278992 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150439331 seg-57.ts duration 1.000 size 282376 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796150440330 seg-58.ts duration 1.000 size 293092 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/2: 1194 samples, at most 8 segment files, playlist file seen
+PASS: 117 playlist loads, 59 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)

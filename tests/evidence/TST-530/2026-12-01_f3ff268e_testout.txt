@@ -1,0 +1,16 @@
+TESTOUT of TST-530 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 530 --evidence
+Commit: f3ff268e  Date: 2026-12-01  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: play svc-1 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 16}, 'type': 'response'})
+PASS 1: svc-1 playing (['starting', 'waiting_stream', 'playing'])
+     TST-530 measured: P2 exited 15 ms after SIGTERM (limit 3 000 ms)
+PASS 1: P2 exits with code 0 within 3 s (exit code 0)
+PASS 1: head-end log /stop for hs-000002 (INFO [SRV-HEC] stop session_id=hs-000002)
+PASS 2: play svc-1 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 1}, 'type': 'response'})
+PASS 2: svc-1 playing (['starting', 'waiting_stream', 'playing'])
+     TST-530 measured: session expired 15357 ms after the last keepalive (limit 15 000 - 16 000 ms)
+PASS 2: head-end log "session expired" for hs-000003 15 - 16 s after the last keepalive
+PASS contract_check.py --kind ws (recording of run a): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind ws (recording of run b): checked 1 input(s), 0 error(s)
+Status: passed

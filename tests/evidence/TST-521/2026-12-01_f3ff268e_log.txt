@@ -1,0 +1,45 @@
+--- logs/middleware.log ---
+2026-12-01T19:29:07.612 INFO [PAL-WS] listening on http://127.0.0.1:8090/ webui_dir=webui hls_dir=/tmp/m15-hls
+2026-12-01T19:29:07.612 INFO [AL-MAIN] started with middleware/main/middleware.json
+2026-12-01T19:29:07.613 WARN [PAL-MG] 5f8e2e 1 mongoose.c:2624:mg_error       3 8 socket error?
+2026-12-01T19:29:07.613 INFO [AL-SVC] mw reachable=false
+2026-12-01T19:29:07.613 INFO [AL-API] send event mw_status reachable=false
+2026-12-01T19:29:07.613 WARN [AL-SVC] GET /services failed: socket error, retry in 5 s
+2026-12-01T19:29:07.632 INFO [PAL-WS] control client 5 connected
+2026-12-01T19:29:07.632 INFO [AL-API] client 5 connected
+2026-12-01T19:29:07.632 INFO [AL-API] recv command id=1 name=get_services
+2026-12-01T19:29:07.632 INFO [AL-API] send response id=1 ok=false code=MW_UNREACHABLE
+2026-12-01T19:29:12.614 INFO [AL-SVC] services loaded count=4
+2026-12-01T19:29:12.614 INFO [AL-SVC] mw reachable=true
+2026-12-01T19:29:12.614 INFO [AL-API] send event mw_status reachable=true
+2026-12-01T19:29:12.615 INFO [AL-SVC] service info cached service=svc-3
+2026-12-01T19:29:12.615 INFO [AL-SVC] service info cached service=svc-4
+2026-12-01T19:29:12.615 INFO [AL-SVC] service info cached service=svc-2
+2026-12-01T19:29:12.615 INFO [AL-SVC] service info cached service=svc-1
+2026-12-01T19:29:14.656 INFO [AL-API] recv command id=2 name=get_services
+2026-12-01T19:29:14.656 DEBUG [AL-API] send response id=2 ok=true
+2026-12-01T19:29:14.672 INFO [AL-API] recv command id=3 name=get_services
+2026-12-01T19:29:14.672 DEBUG [AL-API] send response id=3 ok=true
+2026-12-01T19:29:14.672 INFO [AL-API] recv command id=4 name=get_epg from=1796142554 to=1796156954
+2026-12-01T19:29:14.672 WARN [PAL-MG] 5fa9c2 1 mongoose.c:2624:mg_error       11 9 socket error?
+2026-12-01T19:29:14.672 INFO [AL-SVC] mw reachable=false
+2026-12-01T19:29:14.672 INFO [AL-API] send event mw_status reachable=false
+2026-12-01T19:29:14.673 WARN [AL-SVC] GET /epg failed: socket error
+2026-12-01T19:29:14.673 INFO [AL-API] send response id=4 ok=false code=MW_UNREACHABLE
+2026-12-01T19:29:14.673 INFO [PAL-WS] control client 5 disconnected
+2026-12-01T19:29:14.673 INFO [AL-API] client 5 disconnected
+--- logs/headend.log ---
+2026-12-01T19:29:07.526 INFO [SRV-ARC] loaded service=svc-1 file=content/svc-1.ts pmt_pid=4096 pcr_pid=256 pcr_entries=30019 duration=599.979 s
+2026-12-01T19:29:07.546 INFO [SRV-ARC] loaded service=svc-2 file=content/svc-2.ts pmt_pid=4096 pcr_pid=256 pcr_entries=30020 duration=600.059 s
+2026-12-01T19:29:07.568 INFO [SRV-ARC] loaded service=svc-3 file=content/svc-3.enc.ts pmt_pid=4096 pcr_pid=256 pcr_entries=30018 duration=599.999 s
+2026-12-01T19:29:07.592 INFO [SRV-ARC] loaded service=svc-4 file=content/svc-4.enc.ts pmt_pid=4096 pcr_pid=256 pcr_entries=30027 duration=599.999 s
+2026-12-01T19:29:07.593 INFO [SRV-HEC] listening on 127.0.0.1:8081 config=server/config.json services_file=content/services.json session_expiry_s=15 watchdog_period_s=1
+--- logs/mw_server.log ---
+2026-12-01T19:29:07.634 INFO [SRV-MW] listening on 127.0.0.1:8080 config=server/config.json services_file=content/services.json services=4
+2026-12-01T19:29:12.614 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-01T19:29:12.615 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-01T19:29:12.615 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-01T19:29:12.615 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-01T19:29:12.615 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200
+2026-12-01T19:29:14.670 INFO [SRV-MW] stopped by SIGTERM
+2026-12-01T19:29:14.675 INFO [SRV-MW] listening on 127.0.0.1:8080 config=server/config.json services_file=content/services.json services=4
