@@ -1,0 +1,15 @@
+TESTOUT of TST-406 (Section 5.1.6)
+Command: node --test --test-reporter=tap webui/tests/*.test.js
+Commit: ea425efd (main)  Date: 2026-12-02  Environment: Node.js 22.22.1, Ubuntu 26.04.1 LTS
+
+Test functions of TST-406:
+ok 46 - TST-406 only the response to the last play sets the session; events of other sessions are ignored
+ok 47 - TST-406 every play cancels the timer "Playlist load" (Section 4.4.5)
+
+Summary of the run (all Web application tests):
+# tests 56
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
