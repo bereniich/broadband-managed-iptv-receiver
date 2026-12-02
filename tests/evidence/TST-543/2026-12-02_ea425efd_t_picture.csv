@@ -1,0 +1,8 @@
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_picture,1,2026-12-02T10:51:10.277,2026-12-02T10:51:12.928,2651,6000,yes,session=2 key=UP
+t_picture,2,2026-12-02T10:51:27.119,2026-12-02T10:51:29.777,2658,6000,yes,session=3 key=DOWN
+t_picture,3,2026-12-02T10:51:44.586,2026-12-02T10:51:47.231,2645,6000,yes,session=4 key=UP
+t_picture,4,2026-12-02T10:52:01.029,2026-12-02T10:52:03.663,2634,6000,yes,session=5 key=DOWN
+t_picture,5,2026-12-02T10:52:13.469,2026-12-02T10:52:16.107,2638,6000,yes,session=6 key=UP
+t_picture,6,2026-12-02T10:52:32.645,2026-12-02T10:52:35.289,2644,6000,yes,session=7 key=DOWN
+t_picture,limit check,,,2658,6000,6 of 6,required 6: PASS
