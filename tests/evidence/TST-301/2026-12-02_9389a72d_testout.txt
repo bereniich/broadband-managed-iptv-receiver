@@ -1,0 +1,19 @@
+TESTOUT of TST-301 (Section 5.1.6)
+Command: build/bin/server_tests --gtest_filter='Tst301.*' --gtest_color=no
+Commit: 9389a72d (main)  Date: 2026-12-02  Environment: Ubuntu 24.04.5 LTS, GCC 13.3.0, GoogleTest 1.14.0
+
+Test functions of TST-301:
+TST-301 measured: svc-1.ts duration 600.021 s (600 +/- 0.1), bitrate 3499701 bit/s (3500000 +/- 1 %)
+TST-301 measured: svc-2.ts duration 600.021 s (600 +/- 0.1), bitrate 3500227 bit/s (3500000 +/- 1 %)
+TST-301 measured: svc-3.ts duration 600.021 s (600 +/- 0.1), bitrate 3499763 bit/s (3500000 +/- 1 %)
+TST-301 measured: svc-4.ts duration 600.021 s (600 +/- 0.1), bitrate 3499796 bit/s (3500000 +/- 1 %)
+TST-301 measured: test/novideo.ts duration 600.021 s (600 +/- 0.1), bitrate 3499884 bit/s (3500000 +/- 1 %)
+TST-301 measured: test/svc-2.altpid.ts duration 600.021 s (600 +/- 0.1), bitrate 3500227 bit/s (3500000 +/- 1 %)
+TST-301 measured: test/svc-4.altpid.ts duration 600.021 s (600 +/- 0.1), bitrate 3499796 bit/s (3500000 +/- 1 %)
+[       OK ] Tst301.FfprobePropertiesOfEveryContentFile (712 ms)
+TST-301 measured: svc-3.enc.ts program 1, PMT PID 4096, streams (PID stream_type) 256 0x001b, 257 0x000f, size 262491616 bytes (clear input 262491616 bytes)
+TST-301 measured: svc-4.enc.ts program 1, PMT PID 4096, streams (PID stream_type) 256 0x001b, 257 0x000f, size 262494060 bytes (clear input 262494060 bytes)
+TST-301 measured: test/svc-4.altpid.enc.ts program 2, PMT PID 768, streams (PID stream_type) 1025 0x001b, 1026 0x000f, size 262494060 bytes (clear input 262494060 bytes)
+[       OK ] Tst301.EncryptedFilesProgramPidsStreamTypesAndSize (323 ms)
+[==========] 2 tests from 1 test suite ran. (1036 ms total)
+[  PASSED  ] 2 tests.
