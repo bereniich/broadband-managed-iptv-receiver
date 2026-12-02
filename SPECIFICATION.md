@@ -3826,14 +3826,14 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 
 | Level | Tests | passed | failed | not executed | not verifiable |
 |---|---|---|---|---|---|
-| Unit | 101 | 100 | 0 | 1 | 0 |
+| Unit | 101 | 101 | 0 | 0 | 0 |
 | Integration | 23 | 22 | 1 | 0 | 0 |
 | Acceptance | 46 | 4 | 0 | 42 | 0 |
-| **Total** | 170 | 126 | 1 | 43 | 0 |
+| **Total** | 170 | 127 | 1 | 42 | 0 |
 
-Requirements verified: 19 of 70 detailed functional requirements, 1 of 17 non-functional requirements.
+Requirements verified: 20 of 70 detailed functional requirements, 1 of 17 non-functional requirements.
 
-Verified requirements: REQ-12, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-22, REQ-23, REQ-32, REQ-44, REQ-50, REQ-52, REQ-59, REQ-60, REQ-62, REQ-63, REQ-67, REQ-70, NFR-09.
+Verified requirements: REQ-12, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-22, REQ-23, REQ-26, REQ-32, REQ-44, REQ-50, REQ-52, REQ-59, REQ-60, REQ-62, REQ-63, REQ-67, REQ-70, NFR-09.
 
 #### 5.9.3 Results
 
@@ -3923,25 +3923,25 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-318** | Unit | passed | 2026-12-01 | f3ff268e | 2 test functions passed: IN-01 to `mw_server` and `headend` → 400 / 404 with an error object; both kept answering | `tests/evidence/TST-318/2026-12-01_f3ff268e_testout.txt` |
 | **TST-319** | Unit | passed | 2026-12-01 | f3ff268e | 5 test functions passed: values of Section 5.2.3; worked example of Section 5.2.4 for all 4 services (49 events); at a multiple of 300: 48 events, 25 in the archive; IN-04 → `INVALID_RANGE` / `SERVICE_NOT_FOUND`; cycle formula | `tests/evidence/TST-319/2026-12-01_f3ff268e_testout.txt` |
 | **TST-320** | Unit | passed | 2026-12-01 | f3ff268e | 6 test functions passed: configuration readers (the repository files hold `session_expiry_s` 15 and `watchdog_period_s` 1; missing keys give the defaults; invalid values, among them `session_expiry_s` 0 and `"15"` and `watchdog_period_s` 0.5 and 3601, rejected naming the file); `mw_server` and `headend` exit with code 1 naming the file for invalid configurations; with a valid configuration both start, log in the NFR-13 format and stop on SIGTERM with code 0; `headend` with `session_expiry_s` 2 answers `expires_in_s` 2 and stops the session 2.99 s after the last keepalive (limit 1.9 – 3.5 s), logging `session expired` | `tests/evidence/TST-320/2026-12-01_f3ff268e_testout.txt` |
-| **TST-401** | Unit | passed | 2026-12-01 | f3ff268e | 6 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-401/2026-12-01_f3ff268e_testout.txt` |
-| **TST-402** | Unit | passed | 2026-12-01 | f3ff268e | 5 test functions passed, 0 failed; the rows of `←` / `→` of the context PLAYBACK check the distance from live of REQ-39 (specification 1.7): 600 + 30 and 600 − 30 (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-402/2026-12-01_f3ff268e_testout.txt` |
-| **TST-403** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-403/2026-11-26_3ca56b53_testout.txt` |
-| **TST-404** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-404/2026-11-26_3ca56b53_testout.txt` |
-| **TST-405** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-405/2026-11-26_3ca56b53_testout.txt` |
-| **TST-406** | Unit | not executed | — | — | — | — |
-| **TST-407** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-407/2026-11-26_3ca56b53_testout.txt` |
-| **TST-408** | Unit | passed | 2026-11-26 | 3ca56b53 | 5 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-408/2026-11-26_3ca56b53_testout.txt` |
-| **TST-409** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-409/2026-11-26_3ca56b53_testout.txt` |
-| **TST-410** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-410/2026-11-26_3ca56b53_testout.txt` |
-| **TST-411** | Unit | passed | 2026-11-26 | 3ca56b53 | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-411/2026-11-26_3ca56b53_testout.txt` |
-| **TST-412** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-412/2026-11-26_3ca56b53_testout.txt` |
-| **TST-413** | Unit | passed | 2026-12-01 | f3ff268e | 7 test functions passed, 0 failed: cases 1 – 6 (`t − 60`, `"live"`, nothing, `"live"`, `"live"`, nothing), case 7 `T − 20`, case 8 `t − 330`, case 9 `t − 7165`, case 10 `"live"`, and two functions for the seek base of an adopted session (Section 4.4.4) (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-413/2026-12-01_f3ff268e_testout.txt` |
-| **TST-414** | Unit | passed | 2026-11-28 | a92fd0d0 | 8 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS); since PR #37 and #43 also the tick of the position update at `firstPictureAt` + k · 1 s and `startTime` until the first picture of the player of the current session | `tests/evidence/TST-414/2026-11-28_a92fd0d0_testout.txt` |
-| **TST-415** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-415/2026-11-26_3ca56b53_testout.txt` |
-| **TST-416** | Unit | passed | 2026-11-26 | 3ca56b53 | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-416/2026-11-26_3ca56b53_testout.txt` |
-| **TST-417** | Unit | passed | 2026-11-26 | 3ca56b53 | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-417/2026-11-26_3ca56b53_testout.txt` |
-| **TST-418** | Unit | passed | 2026-11-26 | 3ca56b53 | 4 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-418/2026-11-26_3ca56b53_testout.txt` |
-| **TST-419** | Unit | passed | 2026-11-26 | 3ca56b53 | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04) | `tests/evidence/TST-419/2026-11-26_3ca56b53_testout.txt` |
+| **TST-401** | Unit | passed | 2026-12-02 | ea425efd | 6 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-401/2026-12-02_ea425efd_testout.txt` |
+| **TST-402** | Unit | passed | 2026-12-02 | ea425efd | 5 test functions passed, 0 failed; the rows of `←` / `→` of the context PLAYBACK check the distance from live of REQ-39 (specification 1.7): 600 + 30 and 600 − 30 (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-402/2026-12-02_ea425efd_testout.txt` |
+| **TST-403** | Unit | passed | 2026-12-02 | ea425efd | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-403/2026-12-02_ea425efd_testout.txt` |
+| **TST-404** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-404/2026-12-02_ea425efd_testout.txt` |
+| **TST-405** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-405/2026-12-02_ea425efd_testout.txt` |
+| **TST-406** | Unit | passed | 2026-12-02 | ea425efd | 2 test functions passed, 0 failed (specification 1.9): 1 and 2: only the response of 8 sets the session, the events of 7 are ignored; 3: player created with `startPosition: 0` and the old one destroyed at `playing`, `/hls/12/index.m3u8` loaded at 1 000 ms and not at 999 ms; 4: player kept; 5: player destroyed; 6: `key_required` 500 ms after `playing` of C destroys its player, whose playlist is never loaded; a second function: every `play` cancels the timer "Playlist load" (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-406/2026-12-02_ea425efd_testout.txt` |
+| **TST-407** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-407/2026-12-02_ea425efd_testout.txt` |
+| **TST-408** | Unit | passed | 2026-12-02 | ea425efd | 5 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-408/2026-12-02_ea425efd_testout.txt` |
+| **TST-409** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-409/2026-12-02_ea425efd_testout.txt` |
+| **TST-410** | Unit | passed | 2026-12-02 | ea425efd | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-410/2026-12-02_ea425efd_testout.txt` |
+| **TST-411** | Unit | passed | 2026-12-02 | ea425efd | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-411/2026-12-02_ea425efd_testout.txt` |
+| **TST-412** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-412/2026-12-02_ea425efd_testout.txt` |
+| **TST-413** | Unit | passed | 2026-12-02 | ea425efd | 7 test functions passed, 0 failed: cases 1 – 6 (`t − 60`, `"live"`, nothing, `"live"`, `"live"`, nothing), case 7 `T − 20`, case 8 `t − 330`, case 9 `t − 7165`, case 10 `"live"`, and two functions for the seek base of an adopted session (Section 4.4.4) (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-413/2026-12-02_ea425efd_testout.txt` |
+| **TST-414** | Unit | passed | 2026-12-02 | ea425efd | 8 test functions passed, 0 failed; also the tick of the position update at `firstPictureAt` + k · 1 s and `startTime` until the first picture of the player of the current session (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-414/2026-12-02_ea425efd_testout.txt` |
+| **TST-415** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-415/2026-12-02_ea425efd_testout.txt` |
+| **TST-416** | Unit | passed | 2026-12-02 | ea425efd | 2 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-416/2026-12-02_ea425efd_testout.txt` |
+| **TST-417** | Unit | passed | 2026-12-02 | ea425efd | 1 test function passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-417/2026-12-02_ea425efd_testout.txt` |
+| **TST-418** | Unit | passed | 2026-12-02 | ea425efd | 4 test functions passed, 0 failed; the playlist is loaded only at the expiry of the timer "Playlist load" (Section 4.4.5), the re-creation of ER-35 loads at once (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-418/2026-12-02_ea425efd_testout.txt` |
+| **TST-419** | Unit | passed | 2026-12-02 | ea425efd | 3 test functions passed, 0 failed (Node.js 22.22.1, Ubuntu 26.04.1 LTS) | `tests/evidence/TST-419/2026-12-02_ea425efd_testout.txt` |
 | **TST-501** | Integration | passed | 2026-12-01 | f3ff268e | `GET /services` and `/services/svc-1` … `svc-4`: the values of Section 5.2.3; `GET /epg` over ±7200 s: 49 events per service with `event_id`, `start`, `duration`, `title`, `description` and `in_archive` of Section 5.2.4 for `server_time` 1796144359; `contract_check.py` on all 6 responses: 0 errors | `tests/evidence/TST-501/2026-12-01_f3ff268e_log.txt`, `tests/evidence/TST-501/2026-12-01_f3ff268e_testout.txt` |
 | **TST-502** | Integration | passed | 2026-12-01 | f3ff268e | 1: response of 3.3.1, `start_time` = time of the request; 2: 0 invalid headers, 0 sequence gaps, first datagram with 2 TS packets (PAT, PMT), bitrate of the last 10 s 3.501 Mbit/s (3.5 ± 5 %); 4: last datagram 3 ms before the `/stop` response (limit 100 ms after it); 5: one program, PMT PID 4096, H.264 1280×720 on PID 256, AAC on PID 257 | `tests/evidence/TST-502/2026-12-01_f3ff268e_ffprobe.json`, `tests/evidence/TST-502/2026-12-01_f3ff268e_testout.txt` |
 | **TST-503** | Integration | passed | 2026-12-01 | f3ff268e | 1: `/start` svc-1 with T = 1796143800 (`T mod 600` = 0), `start_time` = T; 2: inspection of the first decodable frame: "Demo One", "News at Nine", `00:00`; 3 (svc-3): PIDs 0 and 4096 61 of 61 packets `'00'`, PID 256 8 488 of 8 488 and PID 257 447 of 447 packets with ≥ 16 payload bytes `'10'`, `ffprobe` reads PAT and PMT | `tests/evidence/TST-503/2026-12-01_f3ff268e_ffprobe.json`, `tests/evidence/TST-503/2026-12-01_f3ff268e_photo.png`, `tests/evidence/TST-503/2026-12-01_f3ff268e_testout.txt` |

@@ -1,0 +1,20 @@
+TESTOUT of TST-413 (Section 5.1.6)
+Command: node --test --test-reporter=tap webui/tests/*.test.js
+Commit: ea425efd (main)  Date: 2026-12-02  Environment: Node.js 22.22.1, Ubuntu 26.04.1 LTS
+
+Test functions of TST-413:
+ok 38 - TST-413 seek steps accumulate into one play; forward to live; B only in ARCHIVE
+ok 39 - TST-413 step 7: the base of a session restarted by set_key is the starting of the restart
+ok 40 - TST-413 step 8: before its starting, the base is the distance of the play just sent
+ok 41 - TST-413 step 9: the base of the own play uses the clamped start point of session_state.start (REQ-41)
+ok 42 - TST-413 step 10: the base of the own play is playAt − start, not the arrival time of starting
+ok 43 - TST-413 seek base of an adopted session (Section 4.4.4): playing_since, or now() before playing
+ok 44 - TST-413 seek base of an adopted session restarted by set_key (Section 4.4.4)
+
+Summary of the run (all Web application tests):
+# tests 56
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

@@ -1,0 +1,14 @@
+TESTOUT of TST-417 (Section 5.1.6)
+Command: node --test --test-reporter=tap webui/tests/*.test.js
+Commit: ea425efd (main)  Date: 2026-12-02  Environment: Node.js 22.22.1, Ubuntu 26.04.1 LTS
+
+Test functions of TST-417:
+ok 25 - TST-417 persistent status message by priority (Section 4.4.2)
+
+Summary of the run (all Web application tests):
+# tests 56
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
