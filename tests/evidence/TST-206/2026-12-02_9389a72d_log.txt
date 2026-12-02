@@ -1,0 +1,4 @@
+LOG of TST-206 (Section 5.1.6), commit 9389a72d, date 2026-12-02: the log lines the test checks
+
+[HAL-TUN] cannot open UDP port 127.0.0.1:60351: Address already in use
+[HAL-TUN] tuned 127.0.0.1:33171 ssrc=1180331842 SO_RCVBUF requested 1048576 effective 2097152
