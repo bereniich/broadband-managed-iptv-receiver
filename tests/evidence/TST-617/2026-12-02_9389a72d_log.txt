@@ -1,0 +1,40 @@
+LOG of TST-617 (Section 5.5.2), after TST-616 in the same run
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk), started fresh (no key stored, PRE-2); reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files.
+
+--- logs/middleware.log (excerpt)
+2026-12-02T12:57:07.003 INFO [AL-API] recv command id=8 name=play service_id=svc-2 start=live
+2026-12-02T12:57:07.005 INFO [AL-API] send event session_state session=2 state=stopped reason=null start=1796211900 start_time=1796211900
+2026-12-02T12:57:07.005 INFO [AL-API] send event session_state session=3 state=starting reason=null start=live start_time=null
+2026-12-02T12:57:07.007 INFO [AL-HEC] start ok session=3 headend_session=hs-000004 ssrc=785789157 start_time=1796212627
+2026-12-02T12:57:07.008 INFO [AL-API] send event session_state session=3 state=waiting_stream reason=null start=live start_time=1796212627
+2026-12-02T12:57:07.208 INFO [AL-DSC] protection clear session=3 generation=4
+2026-12-02T12:57:08.207 INFO [AL-API] send event session_state session=3 state=playing reason=null start=live start_time=1796212627
+2026-12-02T12:57:10.583 INFO [AL-API] recv command id=9 name=play service_id=svc-3 start=live
+2026-12-02T12:57:10.584 INFO [AL-API] send event session_state session=3 state=stopped reason=null start=live start_time=1796212627
+2026-12-02T12:57:10.584 INFO [AL-API] send event session_state session=4 state=starting reason=null start=live start_time=null
+2026-12-02T12:57:10.586 INFO [AL-HEC] start ok session=4 headend_session=hs-000005 ssrc=3222468155 start_time=1796212630
+2026-12-02T12:57:10.586 INFO [AL-API] send event session_state session=4 state=waiting_stream reason=null start=live start_time=1796212630
+2026-12-02T12:57:10.787 INFO [AL-DSC] protection protected key_set=true session=4 generation=5
+2026-12-02T12:57:10.787 INFO [AL-API] send event session_state session=4 state=validating_key reason=null start=live start_time=1796212630
+2026-12-02T12:57:11.051 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=4 generation=5
+2026-12-02T12:57:11.787 INFO [AL-API] send event session_state session=4 state=playing reason=null start=live start_time=1796212630
+2026-12-02T12:57:29.818 INFO [AL-API] recv command id=10 name=play service_id=svc-3 start=1796212619
+2026-12-02T12:57:29.820 INFO [AL-API] send event session_state session=4 state=stopped reason=null start=live start_time=1796212630
+2026-12-02T12:57:29.820 INFO [AL-API] send event session_state session=5 state=starting reason=null start=1796212619 start_time=null
+2026-12-02T12:57:29.822 INFO [AL-HEC] start ok session=5 headend_session=hs-000006 ssrc=2398073485 start_time=1796212619
+2026-12-02T12:57:29.822 INFO [AL-API] send event session_state session=5 state=waiting_stream reason=null start=1796212619 start_time=1796212619
+2026-12-02T12:57:30.022 INFO [AL-DSC] protection protected key_set=true session=5 generation=6
+2026-12-02T12:57:30.022 INFO [AL-API] send event session_state session=5 state=validating_key reason=null start=1796212619 start_time=1796212619
+2026-12-02T12:57:30.218 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=5 generation=6
+2026-12-02T12:57:31.022 INFO [AL-API] send event session_state session=5 state=playing reason=null start=1796212619 start_time=1796212619
+2026-12-02T12:57:58.009 INFO [AL-API] send event session_state session=5 state=stopped reason=null start=1796212619 start_time=1796212619
+
+--- logs/chromium.log (DIAG key and frame marks)
+DIAG 1796212618579 12:56:58.579 key I
+DIAG 1796212626701 12:57:06.701 key DOWN
+DIAG 1796212629344 12:57:09.344 frame /hls/3/index.m3u8
+DIAG 1796212630281 12:57:10.281 key UP
+DIAG 1796212632914 12:57:12.914 frame /hls/4/index.m3u8
+DIAG 1796212649316 12:57:29.316 key LEFT
+DIAG 1796212652163 12:57:32.163 frame /hls/5/index.m3u8

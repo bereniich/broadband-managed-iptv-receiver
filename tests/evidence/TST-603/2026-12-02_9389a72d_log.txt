@@ -1,0 +1,29 @@
+LOG of TST-603 (US-01 AC3, REQ-02, ER-03; Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; reference set of E3 copied, sha256sum -c OK for all 10 files. PRE-1 with the MW stub instead of P4: tests/tools/mw_stub.py on port 8080 serving ..._stub_services_in05.json (the 4 services of 5.2.3 as answered by mw_server of 9389a72d, followed by the 6 invalid entries of IN-05: empty service_id, number 0, number 1000, duplicate number 3, name missing, protected "yes"), the service info of svc-1 - svc-4 and an EPG as answered by mw_server; headend and dtv-middleware started with the commands of scripts/start.sh; Chromium in kiosk mode with ?diag=1.
+
+--- step 1: logs/middleware.log, AL-SVC (one line per discarded entry)
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 4: service_id missing or empty
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 5: number out of range
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 6: number out of range
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 7: duplicate number
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 8: name missing or empty
+2026-12-02T13:54:20.669 WARN [AL-SVC] discarded service entry 9: protected missing or not a boolean
+2026-12-02T13:54:20.669 INFO [AL-SVC] services loaded count=4
+2026-12-02T13:54:20.669 INFO [AL-SVC] mw reachable=true
+2026-12-02T13:54:20.672 INFO [AL-SVC] service info cached service=svc-1
+2026-12-02T13:54:20.672 INFO [AL-SVC] service info cached service=svc-2
+2026-12-02T13:54:20.673 INFO [AL-SVC] service info cached service=svc-3
+2026-12-02T13:54:20.674 INFO [AL-SVC] service info cached service=svc-4
+
+--- MW stub requests (logs/mw_stub.out)
+mw_stub listening on http://127.0.0.1:8080/api/v1
+2026-12-02T13:54:20.668 INFO [MW-STUB] "GET /api/v1/services HTTP/1.1" 200 -
+2026-12-02T13:54:20.671 INFO [MW-STUB] "GET /api/v1/services/svc-1 HTTP/1.1" 200 -
+2026-12-02T13:54:20.671 INFO [MW-STUB] "GET /api/v1/services/svc-2 HTTP/1.1" 200 -
+2026-12-02T13:54:20.673 INFO [MW-STUB] "GET /api/v1/services/svc-3 HTTP/1.1" 200 -
+2026-12-02T13:54:20.673 INFO [MW-STUB] "GET /api/v1/services/svc-4 HTTP/1.1" 200 -
+2026-12-02T13:55:19.628 INFO [MW-STUB] "GET /api/v1/epg?from=1796208919&to=1796223319 HTTP/1.1" 200 -
+
+--- step 2: L -> list with exactly the 4 valid services, lock symbol on 3 and 4 (photo 1)
+DIAG 1796216123899 key L

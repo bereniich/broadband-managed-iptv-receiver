@@ -1,0 +1,6 @@
+NOTE of TST-607 (Section 5.1.6), 2026-12-02, main 9389a72d, development machine (not E3), reference set of E3
+(films of specification 1.8) copied, sha256sum -c OK. Kiosk mode, laptop speakers.
+Observation: each of the four services, selected by number (1, 2, 3, 4), played live with picture and sound;
+each service played the soundtrack of its own film, and the four sounds were clearly distinct.
+Services 1 and 2 never opened the key dialog.
+Signed: Smilja Krulj, 2026-12-02

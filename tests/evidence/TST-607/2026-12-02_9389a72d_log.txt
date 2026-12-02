@@ -1,0 +1,47 @@
+LOG of TST-607 (Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk), started fresh; reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files. K3 and K4 entered once (13:10:54, 13:11:40), then services 1 - 4 selected by number (sessions 4 - 7).
+
+Expected time code of the first picture = start_time mod 600: session 4 (svc-1) 1796213520 -> 02:00; session 5 (svc-2) 1796213536 -> 02:16; session 6 (svc-3) 1796213552 -> 02:32; session 7 (svc-4) 1796213563 -> 02:43. Screenshots at the first picture show exactly these time codes.
+
+--- logs/middleware.log (excerpt)
+2026-12-02T13:10:13.233 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:10:13.435 INFO [AL-DSC] protection clear session=1 generation=1
+2026-12-02T13:10:14.435 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796213413
+2026-12-02T13:10:19.570 INFO [AL-API] recv command id=5 name=play service_id=svc-3 start=live
+2026-12-02T13:10:19.775 INFO [AL-DSC] protection protected key_set=false session=2 generation=2
+2026-12-02T13:10:19.776 INFO [AL-API] send event session_state session=2 state=key_required reason=no_key start=live start_time=1796213419
+2026-12-02T13:10:54.579 INFO [AL-API] recv command id=6 name=set_key key=3A7F… service_id=svc-3
+2026-12-02T13:10:54.781 INFO [AL-DSC] protection protected key_set=true session=2 generation=3
+2026-12-02T13:10:55.043 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=2 generation=3
+2026-12-02T13:10:55.781 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796213454
+2026-12-02T13:11:03.177 INFO [AL-API] recv command id=7 name=play service_id=svc-4 start=live
+2026-12-02T13:11:03.384 INFO [AL-DSC] protection protected key_set=false session=3 generation=4
+2026-12-02T13:11:03.385 INFO [AL-API] send event session_state session=3 state=key_required reason=no_key start=live start_time=1796213463
+2026-12-02T13:11:40.185 INFO [AL-API] recv command id=8 name=set_key key=C04E… service_id=svc-4
+2026-12-02T13:11:40.386 INFO [AL-DSC] protection protected key_set=true session=3 generation=5
+2026-12-02T13:11:40.551 INFO [AL-DSC] key accepted service=svc-4 key=C04E… session=3 generation=5
+2026-12-02T13:11:41.386 INFO [AL-API] send event session_state session=3 state=playing reason=null start=live start_time=1796213500
+2026-12-02T13:12:00.049 INFO [AL-API] recv command id=9 name=play service_id=svc-1 start=live
+2026-12-02T13:12:00.254 INFO [AL-DSC] protection clear session=4 generation=6
+2026-12-02T13:12:01.253 INFO [AL-API] send event session_state session=4 state=playing reason=null start=live start_time=1796213520
+2026-12-02T13:12:16.594 INFO [AL-API] recv command id=10 name=play service_id=svc-2 start=live
+2026-12-02T13:12:16.797 INFO [AL-DSC] protection clear session=5 generation=7
+2026-12-02T13:12:17.796 INFO [AL-API] send event session_state session=5 state=playing reason=null start=live start_time=1796213536
+2026-12-02T13:12:32.093 INFO [AL-API] recv command id=11 name=play service_id=svc-3 start=live
+2026-12-02T13:12:32.297 INFO [AL-DSC] protection protected key_set=true session=6 generation=8
+2026-12-02T13:12:32.576 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=6 generation=8
+2026-12-02T13:12:33.296 INFO [AL-API] send event session_state session=6 state=playing reason=null start=live start_time=1796213552
+2026-12-02T13:12:43.620 INFO [AL-API] recv command id=12 name=play service_id=svc-4 start=live
+2026-12-02T13:12:43.826 INFO [AL-DSC] protection protected key_set=true session=7 generation=9
+2026-12-02T13:12:44.061 INFO [AL-DSC] key accepted service=svc-4 key=C04E… session=7 generation=9
+2026-12-02T13:12:44.825 INFO [AL-API] send event session_state session=7 state=playing reason=null start=live start_time=1796213563
+
+--- logs/chromium.log (DIAG frame marks)
+DIAG 1796213415675 13:10:15.675 /hls/1/index.m3u8
+DIAG 1796213456913 13:10:56.913 /hls/2/index.m3u8
+DIAG 1796213502515 13:11:42.515 /hls/3/index.m3u8
+DIAG 1796213522384 13:12:02.384 /hls/4/index.m3u8
+DIAG 1796213538933 13:12:18.933 /hls/5/index.m3u8
+DIAG 1796213554420 13:12:34.420 /hls/6/index.m3u8
+DIAG 1796213565949 13:12:45.949 /hls/7/index.m3u8

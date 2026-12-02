@@ -1,0 +1,106 @@
+LOG of TST-703 (NFR-03, REQ-51; Section 5.5.2 / 5.6)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3 (measured on the development machine; Section 5.1.2 asks for E3); scripts/start.sh --diag (Chromium snap 158, kiosk, ?diag=1, PRE-3), started fresh (no key stored, PRE-2); reference set of E3 copied, sha256sum -c OK for all 10 files. 10 attempts alternately for svc-3 'Premium One' and svc-4 'Premium Two', each: select by number, enter KX (shown in the log only as 0011…), ENTER.
+
+--- tests/acceptance/log_timing.py t_reject --limit-ms 3000 --expect 10 (first tuner Locked of the attempt -> session_state key_required key_rejected)
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_reject,1,2026-12-02T13:44:48.426,2026-12-02T13:44:48.628,202,3000,yes,session=2 generation=3
+t_reject,2,2026-12-02T13:45:04.012,2026-12-02T13:45:04.213,201,3000,yes,session=3 generation=5
+t_reject,3,2026-12-02T13:45:22.698,2026-12-02T13:45:22.898,200,3000,yes,session=4 generation=7
+t_reject,4,2026-12-02T13:45:41.815,2026-12-02T13:45:42.034,219,3000,yes,session=5 generation=9
+t_reject,5,2026-12-02T13:45:58.834,2026-12-02T13:45:59.035,201,3000,yes,session=6 generation=11
+t_reject,6,2026-12-02T13:46:16.437,2026-12-02T13:46:16.638,201,3000,yes,session=7 generation=13
+t_reject,7,2026-12-02T13:46:35.046,2026-12-02T13:46:35.247,201,3000,yes,session=8 generation=15
+t_reject,8,2026-12-02T13:46:56.830,2026-12-02T13:46:57.031,201,3000,yes,session=9 generation=17
+t_reject,9,2026-12-02T13:47:22.191,2026-12-02T13:47:22.392,201,3000,yes,session=10 generation=19
+t_reject,10,2026-12-02T13:47:34.841,2026-12-02T13:47:35.043,202,3000,yes,session=11 generation=21
+t_reject,limit check,,,219,3000,10 of 10,required 10 of exactly 10: PASS
+
+--- logs/middleware.log (play, set_key, key rejected, key_required key_rejected, tuner Locked)
+2026-12-02T13:44:12.495 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:44:30.391 INFO [AL-API] recv command id=5 name=play service_id=svc-3 start=live
+2026-12-02T13:44:30.396 INFO [AL-SES] tuner Locked session=2 generation=2
+2026-12-02T13:44:48.421 INFO [AL-API] recv command id=6 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:44:48.426 INFO [AL-SES] tuner Locked session=2 generation=3
+2026-12-02T13:44:48.626 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=2 generation=3
+2026-12-02T13:44:48.628 INFO [AL-API] send event session_state session=2 state=key_required reason=key_rejected start=live start_time=1796215488
+2026-12-02T13:44:51.657 INFO [AL-API] recv command id=7 name=play service_id=svc-4 start=live
+2026-12-02T13:44:51.660 INFO [AL-SES] tuner Locked session=3 generation=4
+2026-12-02T13:45:04.009 INFO [AL-API] recv command id=8 name=set_key key=0011… service_id=svc-4
+2026-12-02T13:45:04.012 INFO [AL-SES] tuner Locked session=3 generation=5
+2026-12-02T13:45:04.212 INFO [AL-DSC] key rejected service=svc-4 key=0011… session=3 generation=5
+2026-12-02T13:45:04.213 INFO [AL-API] send event session_state session=3 state=key_required reason=key_rejected start=live start_time=1796215504
+2026-12-02T13:45:07.415 INFO [AL-API] recv command id=9 name=play service_id=svc-3 start=live
+2026-12-02T13:45:07.417 INFO [AL-SES] tuner Locked session=4 generation=6
+2026-12-02T13:45:22.696 INFO [AL-API] recv command id=10 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:45:22.698 INFO [AL-SES] tuner Locked session=4 generation=7
+2026-12-02T13:45:22.898 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=4 generation=7
+2026-12-02T13:45:22.898 INFO [AL-API] send event session_state session=4 state=key_required reason=key_rejected start=live start_time=1796215522
+2026-12-02T13:45:26.350 INFO [AL-API] recv command id=11 name=play service_id=svc-4 start=live
+2026-12-02T13:45:26.352 INFO [AL-SES] tuner Locked session=5 generation=8
+2026-12-02T13:45:41.813 INFO [AL-API] recv command id=12 name=set_key key=0011… service_id=svc-4
+2026-12-02T13:45:41.815 INFO [AL-SES] tuner Locked session=5 generation=9
+2026-12-02T13:45:42.033 INFO [AL-DSC] key rejected service=svc-4 key=0011… session=5 generation=9
+2026-12-02T13:45:42.034 INFO [AL-API] send event session_state session=5 state=key_required reason=key_rejected start=live start_time=1796215541
+2026-12-02T13:45:47.163 INFO [AL-API] recv command id=13 name=play service_id=svc-3 start=live
+2026-12-02T13:45:47.165 INFO [AL-SES] tuner Locked session=6 generation=10
+2026-12-02T13:45:58.833 INFO [AL-API] recv command id=14 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:45:58.834 INFO [AL-SES] tuner Locked session=6 generation=11
+2026-12-02T13:45:59.035 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=6 generation=11
+2026-12-02T13:45:59.035 INFO [AL-API] send event session_state session=6 state=key_required reason=key_rejected start=live start_time=1796215558
+2026-12-02T13:46:05.641 INFO [AL-API] recv command id=15 name=play service_id=svc-4 start=live
+2026-12-02T13:46:05.642 INFO [AL-SES] tuner Locked session=7 generation=12
+2026-12-02T13:46:16.435 INFO [AL-API] recv command id=16 name=set_key key=0011… service_id=svc-4
+2026-12-02T13:46:16.437 INFO [AL-SES] tuner Locked session=7 generation=13
+2026-12-02T13:46:16.637 INFO [AL-DSC] key rejected service=svc-4 key=0011… session=7 generation=13
+2026-12-02T13:46:16.638 INFO [AL-API] send event session_state session=7 state=key_required reason=key_rejected start=live start_time=1796215576
+2026-12-02T13:46:19.940 INFO [AL-API] recv command id=17 name=play service_id=svc-3 start=live
+2026-12-02T13:46:19.942 INFO [AL-SES] tuner Locked session=8 generation=14
+2026-12-02T13:46:35.044 INFO [AL-API] recv command id=18 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:46:35.046 INFO [AL-SES] tuner Locked session=8 generation=15
+2026-12-02T13:46:35.246 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=8 generation=15
+2026-12-02T13:46:35.247 INFO [AL-API] send event session_state session=8 state=key_required reason=key_rejected start=live start_time=1796215595
+2026-12-02T13:46:45.521 INFO [AL-API] recv command id=19 name=play service_id=svc-4 start=live
+2026-12-02T13:46:45.524 INFO [AL-SES] tuner Locked session=9 generation=16
+2026-12-02T13:46:56.827 INFO [AL-API] recv command id=20 name=set_key key=0011… service_id=svc-4
+2026-12-02T13:46:56.830 INFO [AL-SES] tuner Locked session=9 generation=17
+2026-12-02T13:46:57.030 INFO [AL-DSC] key rejected service=svc-4 key=0011… session=9 generation=17
+2026-12-02T13:46:57.031 INFO [AL-API] send event session_state session=9 state=key_required reason=key_rejected start=live start_time=1796215616
+2026-12-02T13:47:00.622 INFO [AL-API] recv command id=21 name=play service_id=svc-3 start=live
+2026-12-02T13:47:00.630 INFO [AL-SES] tuner Locked session=10 generation=18
+2026-12-02T13:47:22.189 INFO [AL-API] recv command id=22 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:47:22.191 INFO [AL-SES] tuner Locked session=10 generation=19
+2026-12-02T13:47:22.391 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=10 generation=19
+2026-12-02T13:47:22.392 INFO [AL-API] send event session_state session=10 state=key_required reason=key_rejected start=live start_time=1796215642
+2026-12-02T13:47:25.348 INFO [AL-API] recv command id=23 name=play service_id=svc-4 start=live
+2026-12-02T13:47:25.350 INFO [AL-SES] tuner Locked session=11 generation=20
+2026-12-02T13:47:34.839 INFO [AL-API] recv command id=24 name=set_key key=0011… service_id=svc-4
+2026-12-02T13:47:34.841 INFO [AL-SES] tuner Locked session=11 generation=21
+2026-12-02T13:47:35.042 INFO [AL-DSC] key rejected service=svc-4 key=0011… session=11 generation=21
+2026-12-02T13:47:35.043 INFO [AL-API] send event session_state session=11 state=key_required reason=key_rejected start=live start_time=1796215654
+
+--- logs/chromium.log: DIAG key ENTER and osd marks after each KX (the dialog title 'Incorrect decryption key' follows key_rejected, Section 4.4.3; TST-412)
+DIAG 1796215547162 key ENTER
+DIAG 1796215547164 osd ENTER
+DIAG 1796215558831 key ENTER
+DIAG 1796215558833 osd ENTER
+DIAG 1796215565640 key ENTER
+DIAG 1796215565641 osd ENTER
+DIAG 1796215576434 key ENTER
+DIAG 1796215576435 osd ENTER
+DIAG 1796215579939 key ENTER
+DIAG 1796215579939 osd ENTER
+DIAG 1796215595043 key ENTER
+DIAG 1796215595044 osd ENTER
+DIAG 1796215605520 key ENTER
+DIAG 1796215605521 osd ENTER
+DIAG 1796215616826 key ENTER
+DIAG 1796215616827 osd ENTER
+DIAG 1796215620620 key ENTER
+DIAG 1796215620623 osd ENTER
+DIAG 1796215642188 key ENTER
+DIAG 1796215642189 osd ENTER
+DIAG 1796215645347 key ENTER
+DIAG 1796215645348 osd ENTER
+DIAG 1796215654838 key ENTER
+DIAG 1796215654840 osd ENTER

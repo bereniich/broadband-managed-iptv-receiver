@@ -1,0 +1,60 @@
+TESTOUT of TST-708 (NFR-07, REQ-58; Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk, ?diag=1); reference set of E3 copied, sha256sum -c OK for all 10 files. 'Demo One' live (session 1 playing 13:49:22.808); the invalid inputs of Section 5.2.5 sent with tests/tools/junk_send.py at 13:49:33 - 13:49:35 (IN-01, IN-04 to port 8080; IN-01 - IN-03 to port 8081; IN-07 to /ws/control as a second WebSocket client); zap UP at 13:49:56.
+
+--- step 1: tests/tools/junk_send.py --target mw, --target headend, --target ws
+PASS IN-01 truncated JSON body: 400 {"error":{"code":"INVALID_REQUEST","message":"method not allowed, only GET"}}
+PASS IN-01 4 096 random bytes: 400 {"error":{"code":"INVALID_REQUEST","message":"method not allowed, only GET"}}
+PASS IN-01 unknown path /api/v1/xyz: 404 {"error":{"code":"INVALID_REQUEST","message":"unknown path"}}
+PASS IN-01 method DELETE: 400 {"error":{"code":"INVALID_REQUEST","message":"method not allowed, only GET"}}
+PASS IN-04 /epg without to: 400 {"error":{"code":"INVALID_RANGE","message":"from and to are required"}}
+PASS IN-04 from = to: 400 {"error":{"code":"INVALID_RANGE","message":"from must be less than to"}}
+PASS IN-04 to - from = 86 401: 400 {"error":{"code":"INVALID_RANGE","message":"to - from must not exceed 86400"}}
+PASS IN-04 from = abc: 400 {"error":{"code":"INVALID_RANGE","message":"from and to must be integers"}}
+PASS IN-04 service_id = svc-9: 404 {"error":{"code":"SERVICE_NOT_FOUND","message":"unknown service_id"}}
+PASS server still answers: GET /api/v1/services -> 200
+10 of 10 inputs handled as expected
+exit code 0
+PASS IN-01 truncated JSON body: 400 {"error":{"code":"INVALID_REQUEST","message":"body is not valid JSON"}}
+PASS IN-01 4 096 random bytes: 400 {"error":{"code":"INVALID_REQUEST","message":"body is not valid JSON"}}
+PASS IN-01 unknown path /api/v1/xyz: 404 {"error":{"code":"INVALID_REQUEST","message":"unknown path"}}
+PASS IN-01 method DELETE: 400 {"error":{"code":"INVALID_REQUEST","message":"method not allowed, only POST"}}
+PASS IN-02 without ssrc: 400 {"error":{"code":"INVALID_REQUEST","message":"ssrc missing or not an unsigned 32-bit integer"}}
+PASS IN-02 ssrc = -1: 400 {"error":{"code":"INVALID_REQUEST","message":"ssrc missing or not an unsigned 32-bit integer"}}
+PASS IN-02 ssrc = 4294967296: 400 {"error":{"code":"INVALID_REQUEST","message":"ssrc missing or not an unsigned 32-bit integer"}}
+PASS IN-02 ssrc = "abc": 400 {"error":{"code":"INVALID_REQUEST","message":"ssrc missing or not an unsigned 32-bit integer"}}
+PASS IN-02 start = "yesterday": 400 {"error":{"code":"INVALID_REQUEST","message":"start must be \"live\" or an integer UNIX time"}}
+PASS IN-02 client_port = 70000: 400 {"error":{"code":"INVALID_REQUEST","message":"client_port missing or not an integer 1 - 65535"}}
+PASS IN-03 T = now - 7201: 400 {"error":{"code":"OUT_OF_ARCHIVE","message":"start is before the archive window"}}
+PASS IN-03 T = now: 400 {"error":{"code":"FUTURE_TIME","message":"start is not in the past, use \"live\""}}
+PASS IN-03 service_id = svc-9: 404 {"error":{"code":"SERVICE_NOT_FOUND","message":"unknown service_id"}}
+PASS server still answers: POST /keepalive hs-999999 -> 404 {"error":{"code":"SESSION_NOT_FOUND","message":"unknown, sto
+14 of 14 inputs handled as expected
+exit code 0
+PASS IN-07 unknown command "fly": {"error": {"code": "INVALID_COMMAND", "message": "unknown command fly"}, "id": 5, "ok": false, "type": "response"}
+PASS IN-07 play without service_id: {"error": {"code": "INVALID_COMMAND", "message": "play needs service_id and start (\"live\" or an integer)"}, "id": 6, "
+PASS IN-07 play with start = -5.5: {"error": {"code": "INVALID_COMMAND", "message": "play needs service_id and start (\"live\" or an integer)"}, "id": 7, "
+PASS IN-07 "not json" and the binary frame ignored: responses to other ids: none
+PASS middleware still answers: get_status -> {"id": 8, "ok": true, "result": {"error": null, "playing_since": 1796215762, "pr
+5 of 5 inputs handled as expected
+exit code 0
+
+--- step 1: playback continuity, tests/acceptance/log_timing.py t_gap --limit-ms 1000 (13:49:00 - 13:49:55; the first interval is the start of playback)
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_gap,1,2026-12-02T13:49:23.825,2026-12-02T13:49:24.044,219,1000,yes,wait
+t_gap,2,2026-12-02T13:49:41.825,2026-12-02T13:49:41.837,12,1000,yes,wait
+t_gap,3,2026-12-02T13:49:43.725,2026-12-02T13:49:43.830,105,1000,yes,wait
+t_gap,limit check,,,219,1000,3 of 3,required 3: PASS
+
+--- step 2: zap UP -> 'Demo Two' plays (photo 1); no process terminated (all four stopped only by scripts/stop.sh at 13:50:17)
+2026-12-02T13:49:21.607 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:49:22.808 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796215761
+2026-12-02T13:49:33.438 INFO [AL-API] recv command id=6 name=play start=live
+2026-12-02T13:49:33.438 INFO [AL-API] recv command id=7 name=play service_id=svc-1 start=-5.5
+2026-12-02T13:49:56.321 INFO [AL-API] recv command id=5 name=play service_id=svc-2 start=live
+2026-12-02T13:49:56.323 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796215761
+2026-12-02T13:49:57.526 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796215796
+2026-12-02T13:50:17.235 INFO [AL-API] send event session_state session=2 state=stopped reason=null start=live start_time=1796215796
+DIAG 1796215764043 frame /hls/1/index.m3u8
+DIAG 1796215796018 key UP
+DIAG 1796215798681 frame /hls/2/index.m3u8

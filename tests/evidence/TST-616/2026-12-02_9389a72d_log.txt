@@ -1,0 +1,79 @@
+LOG of TST-616 (Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk), started fresh (no key stored, PRE-2); reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files.
+T = start of the previous event of svc-3 = 1796211900 (12:45:00 local, T mod 600 = 300, "Premium Evening").
+Key characters appear only as the mask "•" in the DIAG lines and only as "3A7F…" in the middleware log (NFR-08).
+
+--- logs/middleware.log (excerpt)
+2026-12-02T12:53:19.823 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T12:53:19.823 INFO [AL-API] send event session_state session=1 state=starting reason=null start=live start_time=null
+2026-12-02T12:53:19.823 INFO [AL-HEC] start ok session=1 headend_session=hs-000001 ssrc=3186637973 start_time=1796212399
+2026-12-02T12:53:19.824 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=live start_time=1796212399
+2026-12-02T12:53:20.024 INFO [AL-DSC] protection clear session=1 generation=1
+2026-12-02T12:53:21.041 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796212399
+2026-12-02T12:53:35.422 INFO [AL-API] recv command id=6 name=play service_id=svc-3 start=1796211900
+2026-12-02T12:53:35.424 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796212399
+2026-12-02T12:53:35.424 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796211900 start_time=null
+2026-12-02T12:53:35.426 INFO [AL-HEC] start ok session=2 headend_session=hs-000002 ssrc=708741017 start_time=1796211900
+2026-12-02T12:53:35.426 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796211900 start_time=1796211900
+2026-12-02T12:53:35.626 INFO [AL-DSC] protection protected key_set=false session=2 generation=2
+2026-12-02T12:53:35.627 INFO [AL-API] send event session_state session=2 state=key_required reason=no_key start=1796211900 start_time=1796211900
+2026-12-02T12:56:24.168 INFO [AL-API] recv command id=7 name=set_key key=3A7F… service_id=svc-3
+2026-12-02T12:56:24.169 INFO [AL-DSC] key stored service=svc-3 key=3A7F…
+2026-12-02T12:56:24.169 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796211900 start_time=null
+2026-12-02T12:56:24.171 INFO [AL-HEC] start ok session=2 headend_session=hs-000003 ssrc=873839769 start_time=1796211900
+2026-12-02T12:56:24.171 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796211900 start_time=1796211900
+2026-12-02T12:56:24.371 INFO [AL-DSC] protection protected key_set=true session=2 generation=3
+2026-12-02T12:56:24.371 INFO [AL-API] send event session_state session=2 state=validating_key reason=null start=1796211900 start_time=1796211900
+2026-12-02T12:56:24.642 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=2 generation=3
+2026-12-02T12:56:25.410 INFO [AL-API] send event session_state session=2 state=playing reason=null start=1796211900 start_time=1796211900
+
+--- logs/chromium.log (DIAG key and frame marks)
+DIAG 1796212402268 12:53:22.268 frame /hls/1/index.m3u8
+DIAG 1796212405992 12:53:25.992 key E
+DIAG 1796212407727 12:53:27.727 key DOWN
+DIAG 1796212408280 12:53:28.280 key DOWN
+DIAG 1796212411472 12:53:31.472 key LEFT
+DIAG 1796212415421 12:53:35.421 key ENTER
+DIAG 1796212421168 12:53:41.168 key •
+DIAG 1796212421390 12:53:41.390 key •
+DIAG 1796212421696 12:53:41.696 key •
+DIAG 1796212421990 12:53:41.990 key •
+DIAG 1796212422300 12:53:42.300 key •
+DIAG 1796212429785 12:53:49.785 key BACKSPACE
+DIAG 1796212437426 12:53:57.426 key ESC
+DIAG 1796212491062 12:54:51.062 key K
+DIAG 1796212535351 12:55:35.351 key •
+DIAG 1796212535950 12:55:35.950 key •
+DIAG 1796212537885 12:55:37.885 key •
+DIAG 1796212538448 12:55:38.448 key •
+DIAG 1796212539643 12:55:39.643 key •
+DIAG 1796212541945 12:55:41.945 key •
+DIAG 1796212543237 12:55:43.237 key •
+DIAG 1796212544493 12:55:44.493 key •
+DIAG 1796212545456 12:55:45.456 key •
+DIAG 1796212546831 12:55:46.831 key •
+DIAG 1796212547783 12:55:47.783 key •
+DIAG 1796212548941 12:55:48.941 key •
+DIAG 1796212549893 12:55:49.893 key •
+DIAG 1796212551046 12:55:51.046 key •
+DIAG 1796212552060 12:55:52.060 key •
+DIAG 1796212552655 12:55:52.655 key •
+DIAG 1796212553969 12:55:53.969 key •
+DIAG 1796212555003 12:55:55.003 key •
+DIAG 1796212556307 12:55:56.307 key •
+DIAG 1796212557082 12:55:57.082 key •
+DIAG 1796212557951 12:55:57.951 key •
+DIAG 1796212558737 12:55:58.737 key •
+DIAG 1796212560274 12:56:00.274 key •
+DIAG 1796212560796 12:56:00.796 key •
+DIAG 1796212562203 12:56:02.203 key •
+DIAG 1796212563449 12:56:03.449 key •
+DIAG 1796212564655 12:56:04.655 key •
+DIAG 1796212565746 12:56:05.746 key •
+DIAG 1796212567024 12:56:07.024 key •
+DIAG 1796212568006 12:56:08.006 key •
+DIAG 1796212569170 12:56:09.170 key •
+DIAG 1796212570634 12:56:10.634 key •
+DIAG 1796212584166 12:56:24.166 key ENTER
+DIAG 1796212586547 12:56:26.547 frame /hls/2/index.m3u8

@@ -1,0 +1,50 @@
+TESTOUT of TST-710 (NFR-07; REQ-69, REQ-68; Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk); reference set of E3 copied, sha256sum -c OK for all 10 files. 'Demo One' live; P4 and P3 stopped with SIGTERM and started again with the command of scripts/start.sh; P2 killed with SIGKILL.
+
+--- steps 1, 2 and 4 (commands run from the repository root)
+13:51:53.712 step 1: SIGTERM mw_server pid 1007379
+13:51:53.877 mw_server stopped: yes; others: headend 1007395, dtv-middleware 1007421
+13:52:04.572 mw_server started again pid 1008151, port 8080: 1
+13:52:07.693 step 2: SIGTERM headend pid 1007395
+13:52:07.873 headend stopped: yes; others: mw_server 1008151, dtv-middleware 1007421
+13:52:18.564 headend started again pid 1008238, port 8081: 1
+13:52:20.682 running: mw_server 1008151 headend 1008238 dtv-middleware 1007421 chromium-kiosk 13
+13:52:55.989 step 4: SIGKILL dtv-middleware pid 1007421
+13:53:07.335 head-end log: 2026-12-02T13:53:07.237 WARN [SRV-HEC] session expired session_id=hs-000001 (no start or keepalive for 15.0 s)
+poll stopped 11.2 s after the kill
+running: mw_server 1008151 headend 1008238 dtv-middleware none
+
+--- step 3: zap UP after both restarts (photo 1: 'Demo Two', 'Science Hour 13:50 - 13:55', LIVE), no restart of the receiver
+2026-12-02T13:51:32.456 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:51:33.657 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796215892
+2026-12-02T13:52:10.832 INFO [AL-API] send event session_state session=1 state=no_signal reason=data_lost start=live start_time=1796215892
+2026-12-02T13:52:22.469 INFO [AL-API] send event session_state session=1 state=error reason=null start=live start_time=1796215892
+2026-12-02T13:52:42.198 INFO [AL-API] recv command id=5 name=play service_id=svc-2 start=live
+2026-12-02T13:52:42.198 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796215892
+2026-12-02T13:52:43.399 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796215962
+
+--- logs/headend.log: start, keepalive, stop and expiry (step 4: expiry 11.2 s after the SIGKILL of P2 at 13:52:55.989, limit 16 s)
+2026-12-02T13:51:30.557 INFO [SRV-HEC] listening on 127.0.0.1:8081 config=server/config.json services_file=content/services.json session_expiry_s=15 watchdog_period_s=1
+2026-12-02T13:51:32.457 INFO [SRV-HEC] start session_id=hs-000001 service=svc-1 start=live client=127.0.0.1:5004 ssrc=387918247 start_time=1796215892 offset=40250048
+2026-12-02T13:51:37.460 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:51:42.460 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:51:47.461 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:51:52.462 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:51:57.462 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:52:02.464 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:52:07.464 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:52:07.830 INFO [SRV-HEC] stop session_id=hs-000001 reason=shutdown
+2026-12-02T13:52:07.830 INFO [SRV-HEC] stopped by SIGTERM
+2026-12-02T13:52:18.228 INFO [SRV-HEC] listening on 127.0.0.1:8081 config=server/config.json services_file=content/services.json session_expiry_s=15 watchdog_period_s=1
+2026-12-02T13:52:42.199 INFO [SRV-HEC] start session_id=hs-000001 service=svc-2 start=live client=127.0.0.1:5004 ssrc=1877682115 start_time=1796215962 offset=70875060
+2026-12-02T13:52:47.200 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:52:52.201 INFO [SRV-HEC] keepalive session_id=hs-000001
+2026-12-02T13:53:07.237 WARN [SRV-HEC] session expired session_id=hs-000001 (no start or keepalive for 15.0 s)
+2026-12-02T13:53:31.231 INFO [SRV-HEC] stopped by SIGTERM
+
+--- logs/mw_server.log: stop and start (step 1)
+2026-12-02T13:51:30.226 INFO [SRV-MW] listening on 127.0.0.1:8080 config=server/config.json services_file=content/services.json services=4
+2026-12-02T13:51:53.833 INFO [SRV-MW] stopped by SIGTERM
+2026-12-02T13:52:04.068 INFO [SRV-MW] listening on 127.0.0.1:8080 config=server/config.json services_file=content/services.json services=4
+2026-12-02T13:53:31.398 INFO [SRV-MW] stopped by SIGTERM

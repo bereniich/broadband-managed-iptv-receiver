@@ -1,0 +1,29 @@
+TESTOUT of TST-712 (NFR-10; Section 5.1.6)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj  Environment: Ubuntu 26.04.1 LTS, GCC 15, CMake 4.2.3, Node.js v22.22.1
+Fresh clone: git clone https://github.com/bereniich/broadband-managed-iptv-receiver.git, git checkout 9389a72d; build directory absent before the build; content of the reference set linked into content/ (sha256sum -c content/SHA256SUMS OK for all 10 files).
+
+--- step 1
+=== cmake -S middleware -B build -DCMAKE_BUILD_TYPE=Release
+-- Configuring done (1.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: <clone>/build
+=== cmake --build build -j 8: 0 warnings, 0 errors (grep -iE 'warning|error' on the build output: no line)
+=== ctest --test-dir build
+100% tests passed, 0 tests failed out of 240
+Total Test time (real) = 207.36 sec
+=== node --test webui/tests/*.test.js
+# tests 56
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+--- step 2: modules of TST-712 and their test functions named with a TST ID (TEST(TstNNN, ...) in middleware/ and server/; Section 5.3)
+AL-PSI: TST-101 - 106; AL-DSC: TST-111 - 116; AL-OUT: TST-121 - 127; AL-SES: TST-131 - 148 (Section 5.3.2 headings)
+HAL-TUN: TST-201 - 206 (hal::IpTuner); HAL-DMX: TST-211 - 214 (hal::Demux); HAL-DSC: TST-215 - 217 (hal::Descrambler)
+PAL-SDK: TST-221; PAL-HTTP: TST-222; PAL-WS: TST-223; PAL-FS: TST-224; PAL-CLK and PAL-LOG: TST-225; PAL life cycle: TST-226; PAL-CA: TST-227
+SRV-PKG: TST-304 - 306; SRV-ARC: TST-311 - 312
+Test functions found in the sources (count per ID):
+Tst101=7 Tst102=5 Tst103=4 Tst104=5 Tst105=13 Tst106=2 Tst111=3 Tst112=3 Tst113=8 Tst114=3 Tst115=1 Tst116=2 Tst121=4 Tst122=2 Tst123=4 Tst124=4 Tst125=1 Tst126=1 Tst127=3 Tst131=5 Tst132=5 Tst133=2 Tst134=5 Tst135=1 Tst136=1 Tst137=1 Tst138=3 Tst139=2 Tst140=3 Tst141=1 Tst142=5 Tst143=1 Tst144=2 Tst145=4 Tst146=4 Tst147=1 Tst148=5 Tst151=2 Tst152=2 Tst153=1 Tst154=2 Tst155=3 Tst156=5 Tst157=7 Tst158=4 Tst201=1 Tst202=1 Tst203=1 Tst204=1 Tst205=2 Tst206=1 Tst211=2 Tst212=1 Tst213=3 Tst214=2 Tst215=2 Tst216=1 Tst217=2 Tst221=6 Tst222=5 Tst223=5 Tst224=4 Tst225=5 Tst226=3 Tst227=2 Tst301=2 Tst302=1 Tst303=1 Tst304=3 Tst305=1 Tst306=2 Tst311=1 Tst312=1 Tst313=2 Tst314=1 Tst315=1 Tst316=4 Tst317=3 Tst318=2 Tst319=5 Tst320=6 
+Result: every listed module has at least one test function named with a TST ID; ctest 240 / 240 and node 56 / 56 passed, 0 failures.

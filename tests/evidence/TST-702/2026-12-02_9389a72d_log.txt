@@ -1,0 +1,63 @@
+LOG of TST-702 (NFR-02; Section 5.5.2 / 5.6)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3 (measured on the development machine; Section 5.1.2 asks for E3); scripts/start.sh --diag (Chromium snap 158, kiosk, ?diag=1, logs/chromium.log, PRE-3); reference set of E3 copied, sha256sum -c OK for all 10 files. K3 and K4 entered once (13:25:27, 13:26:18), then 10 zaps by number entry alternately 3 / 4 from 13:26:56 to 13:30:10, about every 20 s; zaps 8 and 9 were committed by the 2 s number-entry timer instead of ENTER, so their t_picture starts at the digit and includes the 2 s.
+
+--- tests/acceptance/log_timing.py t_play --limit-ms 4000 --expect 10
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_play,1,2026-12-02T13:26:56.811,2026-12-02T13:26:58.017,1206,4000,yes,session=4
+t_play,2,2026-12-02T13:27:16.542,2026-12-02T13:27:17.746,1204,4000,yes,session=5
+t_play,3,2026-12-02T13:27:37.401,2026-12-02T13:27:38.606,1205,4000,yes,session=6
+t_play,4,2026-12-02T13:27:56.647,2026-12-02T13:27:57.850,1203,4000,yes,session=7
+t_play,5,2026-12-02T13:28:17.461,2026-12-02T13:28:18.665,1204,4000,yes,session=8
+t_play,6,2026-12-02T13:28:45.760,2026-12-02T13:28:46.964,1204,4000,yes,session=9
+t_play,7,2026-12-02T13:29:06.202,2026-12-02T13:29:07.406,1204,4000,yes,session=10
+t_play,8,2026-12-02T13:29:27.355,2026-12-02T13:29:28.557,1202,4000,yes,session=11
+t_play,9,2026-12-02T13:29:51.828,2026-12-02T13:29:53.033,1205,4000,yes,session=12
+t_play,10,2026-12-02T13:30:10.725,2026-12-02T13:30:11.928,1203,4000,yes,session=13
+t_play,limit check,,,1206,4000,10 of 10,required 10 of exactly 10: PASS
+
+--- tests/acceptance/log_timing.py t_picture --limit-ms 7000 --expect 10
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_picture,1,2026-12-02T13:26:56.810,2026-12-02T13:26:59.166,2356,7000,yes,session=4 key=ENTER
+t_picture,2,2026-12-02T13:27:16.541,2026-12-02T13:27:18.881,2340,7000,yes,session=5 key=ENTER
+t_picture,3,2026-12-02T13:27:37.399,2026-12-02T13:27:39.747,2348,7000,yes,session=6 key=ENTER
+t_picture,4,2026-12-02T13:27:56.647,2026-12-02T13:27:58.982,2335,7000,yes,session=7 key=ENTER
+t_picture,5,2026-12-02T13:28:17.460,2026-12-02T13:28:19.795,2335,7000,yes,session=8 key=ENTER
+t_picture,6,2026-12-02T13:28:45.759,2026-12-02T13:28:48.091,2332,7000,yes,session=9 key=ENTER
+t_picture,7,2026-12-02T13:29:06.201,2026-12-02T13:29:08.538,2337,7000,yes,session=10 key=ENTER
+t_picture,8,2026-12-02T13:29:25.354,2026-12-02T13:29:29.689,4335,7000,yes,session=11 key=4
+t_picture,9,2026-12-02T13:29:49.826,2026-12-02T13:29:54.169,4343,7000,yes,session=12 key=3
+t_picture,10,2026-12-02T13:30:10.724,2026-12-02T13:30:13.068,2344,7000,yes,session=13 key=ENTER
+t_picture,limit check,,,4343,7000,10 of 10,required 10 of exactly 10: PASS
+
+--- logs/middleware.log (play, set_key and key_required; no key_required after the keys were entered)
+2026-12-02T13:24:45.066 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:24:46.267 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796214285
+2026-12-02T13:24:54.617 INFO [AL-API] recv command id=5 name=play service_id=svc-3 start=live
+2026-12-02T13:24:54.825 INFO [AL-API] send event session_state session=2 state=key_required reason=no_key start=live start_time=1796214294
+2026-12-02T13:25:27.357 INFO [AL-API] recv command id=6 name=set_key key=3A7F… service_id=svc-3
+2026-12-02T13:25:28.558 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796214327
+2026-12-02T13:25:33.054 INFO [AL-API] recv command id=7 name=play service_id=svc-4 start=live
+2026-12-02T13:25:33.258 INFO [AL-API] send event session_state session=3 state=key_required reason=no_key start=live start_time=1796214333
+2026-12-02T13:26:18.347 INFO [AL-API] recv command id=8 name=set_key key=C04E… service_id=svc-4
+2026-12-02T13:26:20.569 INFO [AL-API] send event session_state session=3 state=playing reason=null start=live start_time=1796214378
+2026-12-02T13:26:56.811 INFO [AL-API] recv command id=9 name=play service_id=svc-3 start=live
+2026-12-02T13:26:58.017 INFO [AL-API] send event session_state session=4 state=playing reason=null start=live start_time=1796214416
+2026-12-02T13:27:16.542 INFO [AL-API] recv command id=10 name=play service_id=svc-4 start=live
+2026-12-02T13:27:17.746 INFO [AL-API] send event session_state session=5 state=playing reason=null start=live start_time=1796214436
+2026-12-02T13:27:37.401 INFO [AL-API] recv command id=11 name=play service_id=svc-3 start=live
+2026-12-02T13:27:38.606 INFO [AL-API] send event session_state session=6 state=playing reason=null start=live start_time=1796214457
+2026-12-02T13:27:56.647 INFO [AL-API] recv command id=12 name=play service_id=svc-4 start=live
+2026-12-02T13:27:57.850 INFO [AL-API] send event session_state session=7 state=playing reason=null start=live start_time=1796214476
+2026-12-02T13:28:17.461 INFO [AL-API] recv command id=13 name=play service_id=svc-3 start=live
+2026-12-02T13:28:18.665 INFO [AL-API] send event session_state session=8 state=playing reason=null start=live start_time=1796214497
+2026-12-02T13:28:45.760 INFO [AL-API] recv command id=14 name=play service_id=svc-4 start=live
+2026-12-02T13:28:46.964 INFO [AL-API] send event session_state session=9 state=playing reason=null start=live start_time=1796214525
+2026-12-02T13:29:06.202 INFO [AL-API] recv command id=15 name=play service_id=svc-3 start=live
+2026-12-02T13:29:07.406 INFO [AL-API] send event session_state session=10 state=playing reason=null start=live start_time=1796214546
+2026-12-02T13:29:27.355 INFO [AL-API] recv command id=16 name=play service_id=svc-4 start=live
+2026-12-02T13:29:28.557 INFO [AL-API] send event session_state session=11 state=playing reason=null start=live start_time=1796214567
+2026-12-02T13:29:51.828 INFO [AL-API] recv command id=18 name=play service_id=svc-3 start=live
+2026-12-02T13:29:53.033 INFO [AL-API] send event session_state session=12 state=playing reason=null start=live start_time=1796214591
+2026-12-02T13:30:10.725 INFO [AL-API] recv command id=19 name=play service_id=svc-4 start=live
+2026-12-02T13:30:11.928 INFO [AL-API] send event session_state session=13 state=playing reason=null start=live start_time=1796214610

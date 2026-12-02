@@ -1,0 +1,12 @@
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_picture,1,2026-12-02T13:26:56.810,2026-12-02T13:26:59.166,2356,7000,yes,session=4 key=ENTER
+t_picture,2,2026-12-02T13:27:16.541,2026-12-02T13:27:18.881,2340,7000,yes,session=5 key=ENTER
+t_picture,3,2026-12-02T13:27:37.399,2026-12-02T13:27:39.747,2348,7000,yes,session=6 key=ENTER
+t_picture,4,2026-12-02T13:27:56.647,2026-12-02T13:27:58.982,2335,7000,yes,session=7 key=ENTER
+t_picture,5,2026-12-02T13:28:17.460,2026-12-02T13:28:19.795,2335,7000,yes,session=8 key=ENTER
+t_picture,6,2026-12-02T13:28:45.759,2026-12-02T13:28:48.091,2332,7000,yes,session=9 key=ENTER
+t_picture,7,2026-12-02T13:29:06.201,2026-12-02T13:29:08.538,2337,7000,yes,session=10 key=ENTER
+t_picture,8,2026-12-02T13:29:25.354,2026-12-02T13:29:29.689,4335,7000,yes,session=11 key=4
+t_picture,9,2026-12-02T13:29:49.826,2026-12-02T13:29:54.169,4343,7000,yes,session=12 key=3
+t_picture,10,2026-12-02T13:30:10.724,2026-12-02T13:30:13.068,2344,7000,yes,session=13 key=ENTER
+t_picture,limit check,,,4343,7000,10 of 10,required 10 of exactly 10: PASS
