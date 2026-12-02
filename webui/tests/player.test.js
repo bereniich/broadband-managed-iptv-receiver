@@ -10,6 +10,7 @@ import { createPlayerView } from '../js/views/player.js';
 import { createDiag, createKeyMarker, diagEnabled } from '../js/views/diag.js';
 import { FakeHls, FakeVideo } from './fakes.js';
 import { createFixture, sessionState, T0 } from './fixture.js';
+import { PLAYLIST_LOAD_MS } from '../js/presenters/session.js';
 
 beforeEach(() => FakeHls.reset());
 
@@ -26,18 +27,24 @@ function withPlayer({ search = '', lines = [] } = {}) {
   return { fx, video, lines, diag: () => diag };
 }
 
-// svc-1 started and `playing` as session `n`.
-async function playing(fx, n = 1, extra = {}) {
+// svc-1 started and `playing` as session `n`; with `load`, the timer "Playlist load" (Section 4.4.5)
+// has expired and the playlist is loaded.
+async function playing(fx, n = 1, extra = {}, { load = true } = {}) {
   await fx.start();
   await fx.answerPlay(n, { playing: true, extra });
+  if (load) await fx.advance(PLAYLIST_LOAD_MS);
 }
 
 test('TST-418 the player is created on /hls/<n>/index.m3u8 with startPosition 0 and plays on MANIFEST_PARSED', async () => {
   const { fx, video } = withPlayer();
-  await playing(fx, 3);
+  await playing(fx, 3, {}, { load: false });
   const hls = FakeHls.last();
   assert.deepEqual(hls.config, { startPosition: 0 });
   assert.equal(hls.media, video);
+  assert.equal(hls.source, null, 'the playlist is loaded only by the timer "Playlist load"');
+  await fx.advance(PLAYLIST_LOAD_MS - 1);
+  assert.equal(hls.source, null);
+  await fx.advance(1);
   assert.equal(hls.source, '/hls/3/index.m3u8');
   assert.equal(video.plays, 0);
   hls.emit(FakeHls.Events.MANIFEST_PARSED);
@@ -79,6 +86,7 @@ test('TST-418 fatal errors: recoverMediaError once, then re-created once, the th
   assert.equal(statusMessage(fx.state), null);
   await fx.answerPlay(4, { playing: true });
   assert.equal(FakeHls.instances.length, 3);
+  await fx.advance(PLAYLIST_LOAD_MS);
   assert.equal(FakeHls.last().source, '/hls/4/index.m3u8');
 });
 
@@ -177,6 +185,7 @@ test('TST-419 with ?diag=1: DIAG <epoch_ms> key, osd, frame in this order; frag,
   nextFrame();                                                   // render → osd
   await fx.advance(300);
   await fx.answerPlay(2, { playing: true });                     // new player
+  await fx.advance(PLAYLIST_LOAD_MS);                            // playlist loaded (Section 4.4.5)
   video.presentFrame();                                          // first frame
   FakeHls.last().emit(FakeHls.Events.FRAG_CHANGED, { frag: { sn: 0 } });
   video.dispatch('waiting');

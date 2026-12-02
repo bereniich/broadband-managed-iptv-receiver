@@ -36,6 +36,11 @@ test('TST-406 only the response to the last play sets the session; events of oth
     ['create', '/hls/12/index.m3u8', { startPosition: 0 }],
   ]);
   assert.equal(fx.state.playerSession, 12);
+  await fx.advance(999);                                         // timer "Playlist load" (4.4.5)
+  assert.equal(fx.player.count('load'), 0, 'not loaded at 999 ms');
+  await fx.advance(1);
+  assert.equal(fx.player.count('load'), 1, 'loaded at 1 000 ms');
+  assert.equal(fx.player.loadedUrl, '/hls/12/index.m3u8');
 
   fx.player.log.length = 0;                                      // step 4
   await fx.emit('session_state', sessionState(12, 'svc-2', 'no_signal', { reason: 'data_lost' }));
@@ -51,6 +56,29 @@ test('TST-406 only the response to the last play sets the session; events of oth
     assert.equal(fx.state.playerSession, null, state);
     if (state === 'key_required') fx.press('ESC');
   }
+
+  fx.app.session.play('svc-3', 'live');                          // step 6: play C
+  fx.mwc.respond(fx.state.lastPlayId, { session: 13 });
+  await fx.advance(0);
+  await fx.emit('session_state', sessionState(13, 'svc-3', 'playing', { protected: true }));
+  assert.equal(fx.state.playerSession, 13);
+  fx.player.log.length = 0;
+  await fx.advance(500);
+  await fx.emit('session_state', sessionState(13, 'svc-3', 'key_required', { reason: 'key_rejected', protected: true }));
+  assert.deepEqual(fx.player.log, [['destroy']]);
+  await fx.advance(1000);
+  assert.equal(fx.player.count('load'), 0, 'playlist of C never loaded');
+});
+
+test('TST-406 every play cancels the timer "Playlist load" (Section 4.4.5)', async () => {
+  const fx = createFixture();
+  await fx.start();
+  await fx.answerPlay(20, { playing: true });
+  fx.player.log.length = 0;
+  await fx.advance(400);
+  fx.app.session.play('svc-2', 'live');
+  await fx.advance(1000);
+  assert.equal(fx.player.count('load'), 0);
 });
 
 test('TST-407 Server not reachable while the list is missing; keys are processed; play of number 1 when the list arrives', async () => {

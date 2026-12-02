@@ -3,6 +3,7 @@
 import { Context, Text, nowSeconds } from '../model.js';
 
 export const POSITION_UPDATE_MS = 1000;   // Section 4.4.5
+export const PLAYLIST_LOAD_MS = 1000;     // Section 4.4.5, REQ-25 (#66)
 
 export function hlsUrl(session) {
   return `/hls/${session}/index.m3u8`;
@@ -26,6 +27,7 @@ function sessionFromData(d) {
 export function createSessionPresenter(app) {
   const { model, mwc, clock } = app;
   let positionTimer = null;
+  let playlistTimer = null;
   let servicesPending = false;
   let epgStarted = false;
   // Set when get_status reported `idle`: service number 1 is started once the list is known.
@@ -106,6 +108,7 @@ export function createSessionPresenter(app) {
   function play(serviceId, startPoint) {
     app.playback.cancelTimers();
     stopPositionTimer();               // the new play ends the session of the position indicator
+    stopPlaylistTimer();               // every play cancels the timer "Playlist load" (Section 4.4.5)
     const call = mwc.call('play', { service_id: serviceId, start: startPoint });
     startings = 0;
     model.update({
@@ -194,15 +197,19 @@ export function createSessionPresenter(app) {
   }
 
   // ------------------------------------------------------------ player (REQ-25, REQ-31)
+  // The player is created at the first playing of the session and loads its playlist 1 000 ms later,
+  // so that about one more segment is listed and it does not start at the live edge (Section 3.7, #66).
   function createPlayer(session) {
     if (model.state.playerSession !== null) app.player.destroy();
     app.player.create(hlsUrl(session), { startPosition: 0 });
     app.player.setVolume(model.state.volume, model.state.muted);
     model.update({ playerSession: session, firstPictureAt: null });
+    startPlaylistTimer();
     startPositionTimer();
   }
 
   function destroyPlayer() {
+    stopPlaylistTimer();
     stopPositionTimer();
     if (model.state.playerSession === null) return;
     app.player.destroy();
@@ -232,6 +239,19 @@ export function createSessionPresenter(app) {
   function stopPositionTimer() {
     if (positionTimer !== null) clock.clearTimeout(positionTimer);
     positionTimer = null;
+  }
+
+  function startPlaylistTimer() {
+    stopPlaylistTimer();
+    playlistTimer = clock.setTimeout(() => {
+      playlistTimer = null;
+      app.player.load();
+    }, PLAYLIST_LOAD_MS);
+  }
+
+  function stopPlaylistTimer() {
+    if (playlistTimer !== null) clock.clearTimeout(playlistTimer);
+    playlistTimer = null;
   }
 
   return { start, play };
