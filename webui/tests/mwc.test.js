@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createModel, statusMessage, Text } from '../js/model.js';
 import { createMiddlewareClient, RECONNECT_MS } from '../js/mwc.js';
 import { createPresenters } from '../js/presenters/index.js';
+import { PLAYLIST_LOAD_MS } from '../js/presenters/session.js';
 import { FakeClock, FakePlayer, FakeWebSocket, flush } from './fakes.js';
 import { SERVICES, T0, epgResult, sessionState } from './fixture.js';
 
@@ -103,6 +104,8 @@ test('TST-408 reconnect: No signal while disconnected, then get_status and get_s
   await flush();
   ws.receive({ type: 'event', name: 'session_state', data: sessionState(5, 'svc-2', 'playing', { start_time: T0, playing_since: T0 }) });
   assert.equal(model.state.playerSession, 5);
+  clock.advance(PLAYLIST_LOAD_MS);                     // the player of session 5 has loaded its playlist
+  assert.deepEqual(player.log.slice(-1), [['load']]);
   const plays = ws.sent.filter((m) => m.name === 'play').length;
   player.log.length = 0;
 
