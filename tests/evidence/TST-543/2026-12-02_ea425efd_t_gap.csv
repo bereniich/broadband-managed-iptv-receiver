@@ -1,3 +1,0 @@
-interval,interval_row,start,end,value_ms,limit_ms,within,detail
-t_gap,1,2026-12-02T10:49:33.012,2026-12-02T10:49:33.240,228,1000,yes,wait
-t_gap,limit check,,,228,1000,1 of 1,required 1: PASS

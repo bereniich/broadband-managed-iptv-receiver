@@ -1,7 +1,0 @@
-NOTE of TST-543 (Section 5.1.6), 2026-12-02, main ea425efd, development machine (not E3).
-svc-1 "Demo One" live across the content loop boundary at 10:50:00 (local time), kiosk mode, laptop speakers.
-Observation: the sound played on without any interruption across the boundary (09:59 -> 00:00); the
-transition could not be told apart from the rest of the playback. The picture did not stop either.
-For comparison, the run of 2026-11-30 (85d98e20): the sound stopped for up to about 1 s at the boundary
-and once more shortly after it.
-Signed: Smilja Krulj, 2026-12-02

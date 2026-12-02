@@ -1,0 +1,55 @@
+LOG of TST-541 (Section 5.4.3, CFG-MOCK; evidence type LOG, Section 5.1.6)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: Ubuntu 26.04.1 LTS, Chromium 158.0.8127.36 snap (--autoplay-policy=no-user-gesture-required --enable-logging=stderr),
+             page http://127.0.0.1:8090/?diag=1, mock from a clean checkout of 9389a72d: python3 webui/mock/mock_middleware.py --content content/svc-1.ts
+             (CFG-MOCK: the mock serves any clear content file; the content does not change the test)
+
+Steps (keyboard): page loaded; 3 ENTER (Premium One, key_required); ESC; 1 ENTER (new session of Demo One).
+
+--- mock middleware log (complete) ---
+2026-12-02T11:09:03.336 INFO [MOCK] listening on http://127.0.0.1:8090/ content=content/svc-1.ts duration=600 s
+2026-12-02T11:10:38.296 INFO [MOCK] UI client connected
+2026-12-02T11:10:38.298 INFO [MOCK] recv command id=1 name=get_status 
+2026-12-02T11:10:38.299 INFO [MOCK] recv command id=2 name=get_services 
+2026-12-02T11:10:38.341 INFO [MOCK] recv command id=3 name=get_epg from=1796199038 to=1796213438
+2026-12-02T11:10:38.342 INFO [MOCK] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T11:10:38.343 INFO [MOCK] send event session_state session=1 state=starting reason=None start=live
+2026-12-02T11:10:38.543 INFO [MOCK] send event session_state session=1 state=waiting_stream reason=None start=live
+2026-12-02T11:10:39.047 INFO [MOCK] stream session=1 start=live content offset=39
+2026-12-02T11:10:40.451 INFO [MOCK] send event session_state session=1 state=playing reason=None start=live
+2026-12-02T11:10:49.344 INFO [MOCK] recv command id=5 name=play service_id=svc-3 start=live
+2026-12-02T11:10:49.357 INFO [MOCK] send event session_state session=1 state=stopped reason=None start=live
+2026-12-02T11:10:49.357 INFO [MOCK] send event session_state session=2 state=starting reason=None start=live
+2026-12-02T11:10:49.558 INFO [MOCK] send event session_state session=2 state=waiting_stream reason=None start=live
+2026-12-02T11:10:50.060 INFO [MOCK] send event session_state session=2 state=key_required reason=no_key start=live
+2026-12-02T11:11:01.095 INFO [MOCK] recv command id=6 name=play service_id=svc-1 start=live
+2026-12-02T11:11:01.095 INFO [MOCK] send event session_state session=2 state=stopped reason=None start=live
+2026-12-02T11:11:01.096 INFO [MOCK] send event session_state session=3 state=starting reason=None start=live
+2026-12-02T11:11:01.296 INFO [MOCK] send event session_state session=3 state=waiting_stream reason=None start=live
+2026-12-02T11:11:01.799 INFO [MOCK] stream session=3 start=live content offset=61
+2026-12-02T11:11:03.203 INFO [MOCK] send event session_state session=3 state=playing reason=None start=live
+2026-12-02T11:11:11.140 INFO [MOCK] UI client disconnected
+2026-12-02T11:11:43.770 INFO [MOCK] stopped
+
+--- DIAG lines of logs/chromium.log (all marks except frag; the first 2 frag marks after each frame mark) ---
+DIAG 1796206241467 wait
+DIAG 1796206241683 frame /hls/1/index.m3u8
+DIAG 1796206241686 resume
+DIAG 1796206248712 key 3
+DIAG 1796206248713 osd 3
+DIAG 1796206249343 key ENTER
+DIAG 1796206249344 osd ENTER
+DIAG 1796206259719 key ESC
+DIAG 1796206259720 osd ESC
+DIAG 1796206260385 key 1
+DIAG 1796206260386 osd 1
+DIAG 1796206261094 key ENTER
+DIAG 1796206261095 osd ENTER
+DIAG 1796206264215 wait
+DIAG 1796206264339 resume
+DIAG 1796206264345 frame /hls/3/index.m3u8
+
+DIAG 1796206241686 frag 0
+DIAG 1796206242865 frag 1
+DIAG 1796206264339 frag 0
+DIAG 1796206265513 frag 1
