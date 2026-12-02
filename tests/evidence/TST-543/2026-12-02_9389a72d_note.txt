@@ -1,0 +1,8 @@
+NOTE of TST-543 (Section 5.1.6), 2026-12-02, main 9389a72d, development machine (not E3), reference set of E3
+(films of specification 1.8) copied, sha256sum -c OK.
+svc-1 "Demo One" live across the content loop boundary at 12:40:00 (local time), kiosk mode, laptop speakers.
+Observation: the soundtrack of the film played on across the boundary (09:59 -> 00:00) practically without
+any interruption; no difference could be heard at the transition, and no break. The picture did not stop either.
+For comparison, the run of 2026-11-30 (85d98e20, before #66): the sound stopped for up to about 1 s at the
+boundary and once more shortly after it.
+Signed: Smilja Krulj, 2026-12-02
