@@ -1,0 +1,50 @@
+TESTOUT of TST-714 (Section 5.6.2), main f3ff268e, 2026-12-01, demo laptop (E3), PRE-1 (sha256sum -c OK for all 10 files)
+
+== 1: time scripts/start.sh --diag (start at 21:12:38.815)
+start.sh: OTT MW server (mw_server, server/config.json) started (pid 107450, TCP port 8080, 176 ms)
+start.sh: head-end (headend, server/config.json) started (pid 107468, TCP port 8081, 561 ms)
+start.sh: DTV middleware (dtv-middleware, middleware/main/middleware.json) started (pid 107501, TCP port 8090, 626 ms)
+start.sh: Chromium started (kiosk, http://127.0.0.1:8090/?diag=1, logs/chromium.log)
+start.sh: system started in 1637 ms; stop it with scripts/stop.sh
+
+real	0m1.643s
+user	0m0.071s
+sys	0m0.413s
+first picture (DIAG frame of Demo One) 3 701 ms after the start of start.sh (limit 15 000 ms); session_state playing 21:12:42.284
+
+== 2: scripts/stop.sh
+stop.sh: Chromium stopped
+stop.sh: DTV middleware (dtv-middleware) stopped
+stop.sh: head-end (headend) stopped
+stop.sh: OTT MW server (mw_server) stopped
+stop.sh: all components stopped
+afterwards: 0 processes dtv-middleware / headend / mw_server, 0 Chromium of the kiosk profile, no port 8080 / 8081 / 8090 / 5004 open
+
+== 3: port 8081 occupied by another process (python3 listening on 127.0.0.1:8081), scripts/start.sh --diag
+start.sh: OTT MW server (mw_server, server/config.json) started (pid 108640, TCP port 8080, 104 ms)
+start.sh: FAILED: head-end (headend, server/config.json): TCP port 8081 is already in use (run scripts/stop.sh)
+start.sh: stopped the components started by this run
+afterwards: 0 servers, 0 Chromium
+
+== 4: webui/ renamed, scripts/start.sh --diag
+start.sh: OTT MW server (mw_server, server/config.json) started (pid 108893, TCP port 8080, 107 ms)
+start.sh: head-end (headend, server/config.json) started (pid 108912, TCP port 8081, 317 ms)
+start.sh: DTV middleware (dtv-middleware, middleware/main/middleware.json) started (pid 108937, TCP port 8090, 385 ms)
+start.sh: FAILED: Web application files: GET http://127.0.0.1:8090/ answered 404 (check webui_dir in middleware/main/middleware.json)
+--- last lines of logs/middleware.out:
+2026-12-01T21:13:09.174 INFO [AL-API] send event mw_status reachable=true
+2026-12-01T21:13:09.174 INFO [AL-SVC] service info cached service=svc-2
+2026-12-01T21:13:09.174 INFO [AL-SVC] service info cached service=svc-4
+2026-12-01T21:13:09.174 INFO [AL-SVC] service info cached service=svc-3
+2026-12-01T21:13:09.174 INFO [AL-SVC] service info cached service=svc-1
+start.sh: stopped the components started by this run
+afterwards: 0 servers, 0 Chromium; webui/ renamed back (git status clean)
+
+== 5: middleware/main/middleware.json broken (truncated JSON), scripts/start.sh --diag
+start.sh: OTT MW server (mw_server, server/config.json) started (pid 109005, TCP port 8080, 110 ms)
+start.sh: head-end (headend, server/config.json) started (pid 109021, TCP port 8081, 317 ms)
+start.sh: FAILED: DTV middleware (dtv-middleware, middleware/main/middleware.json) exited with code 1 before opening TCP port 8090
+--- last lines of logs/middleware.out:
+dtv-middleware: invalid JSON in the configuration file middleware/main/middleware.json
+start.sh: stopped the components started by this run
+afterwards: 0 servers, 0 Chromium; middleware.json restored with git checkout (git status clean)

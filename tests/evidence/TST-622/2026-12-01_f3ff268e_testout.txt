@@ -1,0 +1,62 @@
+TESTOUT of TST-622 (Section 5.5.2), main f3ff268e, 2026-12-01, demo laptop (E3), system started with scripts/start.sh --diag
+
+== step 1 21:11:23.416
+start svc-1 T=now-7300:
+{"error":{"code":"OUT_OF_ARCHIVE","message":"start is before the archive window"}} HTTP 400
+start svc-9 live:
+{"error":{"code":"SERVICE_NOT_FOUND","message":"unknown service_id"}} HTTP 404
+[1]+  Done                    python3 tests/tools/rtp_capture.py --port 5005 --seconds 3 > $S/cap1.txt 2>&1
+rtp_capture 5005 (3 s):
+datagrams=0
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=-
+first_datagram_pids=-
+first_arrival_ms=-
+last_arrival_ms=-
+bitrate_last_10s_mbps=0.000
+ts_sync_errors=0
+ts_bytes=0
+
+== step 2: SIGKILL to P2 (dtv-middleware) at 21:11:36.448, tests/tools/rtp_capture.py --port 5004 --seconds 20
+datagrams=3460
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=7
+first_datagram_pids=257
+first_arrival_ms=1796155896481
+last_arrival_ms=1796155906884
+bitrate_last_10s_mbps=3.501
+ts_sync_errors=0
+ts_bytes=4553360
+last datagram 10 436 ms after the kill (limit 16 000 ms); head-end: last keepalive 21:11:31.723, session expired 21:11:46.886
+
+== step 3: /start svc-3 live, client_port 5005, rtp_capture.py --seconds 5, then /stop
+datagrams=1506
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=2
+first_datagram_pids=0,4096
+first_arrival_ms=1796155926421
+last_arrival_ms=1796155931139
+bitrate_last_10s_mbps=3.356
+ts_sync_errors=0
+ts_bytes=1979076
+ffprobe -show_entries program=program_num,pmt_pid:stream=id,codec_tag_string:
+program|program_num=1|pmt_pid=4096|stream|index=0|codec_type=video|codec_tag_string=[27][0][0][0]|id=0x100
+stream|index=1|codec_type=audio|codec_tag_string=[15][0][0][0]|id=0x101
+
+stream|index=0|codec_type=video|codec_tag_string=[27][0][0][0]|id=0x100
+stream|index=1|codec_type=audio|codec_tag_string=[15][0][0][0]|id=0x101
+packet scan (PID, payload size class, transport_scrambling_control): every packet of PIDs 256 and 257 with >= 16 payload bytes has '10' (7 377 and 426), PAT/PMT '00':
+(0, 'payload>=16', '00') 55
+(17, 'payload>=16', '00') 9
+(256, 'payload<16', '00') 48
+(256, 'payload>=16', '10') 7377
+(257, 'payload<16', '00') 2
+(257, 'payload>=16', '10') 426
+(4096, 'payload>=16', '00') 55
+(8191, 'payload>=16', '00') 2555
