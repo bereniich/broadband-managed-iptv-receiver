@@ -1,9 +1,0 @@
-NOTE of TST-604 (Section 5.1.6), executed by Ivan Berenić, 2026-12-01, demo laptop (E3), main f3ff268e,
-started with scripts/start.sh --diag at 20:06:52, K3 and K4 entered once (20:29:14, 20:30:47).
-
-Observed on the screen: with ↑ the services Demo One → Demo Two → Premium One → Premium Two → Demo One
-played live in this order, with ↓ Demo One → Premium Two → Premium One → Demo Two → Demo One, each
-with its burned-in service name; three quick ↑ from Demo One started only Premium Two.
-No screenshot was taken; the order is recorded in the middleware and head-end log excerpt of this run.
-
-Signed: Ivan Berenić, 2026-12-01

@@ -1,8 +1,0 @@
-TESTOUT of TST-709 (Section 5.6.2), main f3ff268e, 2026-12-01, demo laptop (E3), system started with scripts/start.sh --diag
-Command: tests/tools/rtp_send.py --mode random --port 5004 --rate 1000 --seconds 60
-start 21:01:58.680
-exit=0
-end 21:02:58.719
-random_datagrams=60000
-
-[exited with code 0]

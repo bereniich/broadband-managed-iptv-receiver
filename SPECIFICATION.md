@@ -3828,12 +3828,12 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 |---|---|---|---|---|---|
 | Unit | 101 | 101 | 0 | 0 | 0 |
 | Integration | 23 | 22 | 1 | 0 | 0 |
-| Acceptance | 46 | 16 | 1 | 29 | 0 |
-| **Total** | 170 | 139 | 2 | 29 | 0 |
+| Acceptance | 46 | 14 | 1 | 31 | 0 |
+| **Total** | 170 | 137 | 2 | 31 | 0 |
 
-Requirements verified: 23 of 70 detailed functional requirements, 3 of 17 non-functional requirements.
+Requirements verified: 22 of 70 detailed functional requirements, 3 of 17 non-functional requirements.
 
-Verified requirements: REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-22, REQ-23, REQ-26, REQ-32, REQ-42, REQ-44, REQ-50, REQ-52, REQ-59, REQ-60, REQ-62, REQ-63, REQ-65, REQ-67, REQ-70, NFR-05, NFR-09, NFR-11.
+Verified requirements: REQ-12, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-22, REQ-23, REQ-26, REQ-32, REQ-42, REQ-44, REQ-50, REQ-52, REQ-59, REQ-60, REQ-62, REQ-63, REQ-65, REQ-67, REQ-70, NFR-05, NFR-09, NFR-11.
 
 #### 5.9.3 Results
 
@@ -3968,7 +3968,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-601** | Acceptance | not executed | — | — | — | — |
 | **TST-602** | Acceptance | not executed | — | — | — | — |
 | **TST-603** | Acceptance | not executed | — | — | — | — |
-| **TST-604** | Acceptance | passed | 2026-12-01 | f3ff268e | E3 (demo laptop, Ubuntu 24.04.4, film content of 1.8, `sha256sum -c` OK for all 10 files), `scripts/start.sh --diag`, executed by Ivan. K3 and K4 entered once. 1: `↑` ×4 → `svc-2`, `svc-3`, `svc-4`, `svc-1` live (wrap 4 → 1); 2: `↓` ×4 → `svc-4` (wrap 1 → 4), `svc-3`, `svc-2`, `svc-1`; 3: `↑` ×3 within 313 ms from `svc-1` → one `/start`, for `svc-4` only, none for 2 and 3 (head-end log). The burned-in names were observed by Ivan (NOTE); no screenshot was taken, the order is in the log | `tests/evidence/TST-604/2026-12-01_f3ff268e_log.txt`, `tests/evidence/TST-604/2026-12-01_f3ff268e_note.txt` |
+| **TST-604** | Acceptance | not executed | — | — | — | — |
 | **TST-605** | Acceptance | passed | 2026-12-01 | f3ff268e | E3 (demo laptop, Ubuntu 24.04.4, film content of 1.8, `sha256sum -c` OK for all 10 files), `scripts/start.sh --diag`, executed by Ivan. 1: `2` shown, `ENTER` → "Demo Two" (photo 1, 2; the `ENTER` commit sends `play` 1 ms after the key); 2: `1` → `play svc-1` 2.00 s after the digit; 3: `9`, `ENTER` → "Invalid service number", "Demo One" continues, no `play` (photo 3); 4: `1`, `2`, `ENTER` → no `play`; 5: `2`, `BACKSPACE` and 6: `2`, `ESC` → no `play` | `tests/evidence/TST-605/2026-12-01_f3ff268e_log.txt`, `tests/evidence/TST-605/2026-12-01_f3ff268e_photo1_typed_2.png`, `tests/evidence/TST-605/2026-12-01_f3ff268e_photo2_demo_two.png`, `tests/evidence/TST-605/2026-12-01_f3ff268e_photo3_invalid_service_number.png` |
 | **TST-606** | Acceptance | passed | 2026-12-01 | f3ff268e | E3 (demo laptop, Ubuntu 24.04.4, film content of 1.8, `sha256sum -c` OK for all 10 files), `scripts/start.sh --diag`, executed by Ivan with step 2 of specification 1.9 (`↑`, #80). 1: "Demo Two" playing, `ENTER` → list "1 Demo One", "2 Demo Two", "3 Premium One", "4 Premium Two", lock symbol on 3 and 4, highlight on 2 (photo 1); 2: `↑`, `ENTER` → "Demo One" plays live, list closed, info dialog "1 Demo One / Weather Today 20:05 – 20:10 / LIVE / Clear" (photo 2); 3: `L`, `↑`, `ESC` → list closed, "Demo One" unchanged, burned-in time code continuing (09:49, 13 s after photo 2) (photo 3). Photo 4 is a control taken before the run, not a step of the definition: with "Demo One" playing, `L`, `↓` highlights 2, so the list is ordered 1 – 4 from the top and `↑` reaches "Demo One" from "Demo Two" (#80) | `tests/evidence/TST-606/2026-12-01_f3ff268e_photo1_list_highlight_2.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo2_up_enter_demo_one.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo3_l_up_esc_unchanged.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo4_control_down_from_1_highlights_2.png` |
 | **TST-607** | Acceptance | not executed | — | — | — | — |
@@ -3999,7 +3999,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-706** | Acceptance | not executed | — | — | — | — |
 | **TST-707** | Acceptance | not executed | — | — | — | — |
 | **TST-708** | Acceptance | not executed | — | — | — | — |
-| **TST-709** | Acceptance | passed | 2026-12-01 | f3ff268e | E3 (demo laptop, film content of 1.8), run by Ivan's coding agent on his laptop. `rtp_send.py --mode random --rate 1000 --seconds 60` to UDP 5004 (21:01:58 – 21:02:58) while "Premium One" (protected) played live — the precondition names "Demo One"; the service was not switched in time: `rtp_invalid` 60 000 (limit ≥ 59 000), `rtp_lost` 0, no `no_signal`, no `wait` / `resume` of the player in the window, 0 `ERROR` lines, all processes running | `tests/evidence/TST-709/2026-12-01_f3ff268e_log.txt`, `tests/evidence/TST-709/2026-12-01_f3ff268e_testout.txt` |
+| **TST-709** | Acceptance | not executed | — | — | — | — |
 | **TST-710** | Acceptance | not executed | — | — | — | — |
 | **TST-711** | Acceptance | not executed | — | — | — | — |
 | **TST-712** | Acceptance | not executed | — | — | — | — |
