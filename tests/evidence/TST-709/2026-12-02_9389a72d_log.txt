@@ -1,0 +1,46 @@
+LOG excerpt of TST-709 (Section 5.6), main 9389a72d, 2026-12-02, demo laptop (E3), logs/middleware.log
+(stats lines every 10 s and every AL-OUT warning / segment of irregular duration, 11:26:21 - 11:27:41)
+2026-12-02T11:26:21.560 INFO [AL-SES] stats rtp_packets=23210 rtp_lost=0 rtp_invalid=0 ts_packets=162455 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:26:31.561 INFO [AL-SES] stats rtp_packets=26535 rtp_lost=0 rtp_invalid=0 ts_packets=185730 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:26:41.561 INFO [AL-SES] stats rtp_packets=29859 rtp_lost=0 rtp_invalid=6626 ts_packets=208998 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:26:44.767 INFO [AL-OUT] segment seg-92.ts duration=1.010 session=1 generation=1
+2026-12-02T11:26:45.943 INFO [AL-OUT] segment seg-93.ts duration=1.178 session=1 generation=1
+2026-12-02T11:26:47.754 INFO [AL-OUT] segment seg-94.ts duration=1.812 session=1 generation=1
+2026-12-02T11:26:51.562 INFO [AL-SES] stats rtp_packets=33184 rtp_lost=0 rtp_invalid=16626 ts_packets=232273 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:26:51.769 INFO [AL-OUT] segment seg-98.ts duration=1.015 session=1 generation=1
+2026-12-02T11:26:52.756 INFO [AL-OUT] segment seg-99.ts duration=0.984 session=1 generation=1
+2026-12-02T11:26:57.770 INFO [AL-OUT] segment seg-104.ts duration=1.014 session=1 generation=1
+2026-12-02T11:26:58.754 INFO [AL-OUT] segment seg-105.ts duration=0.986 session=1 generation=1
+2026-12-02T11:27:01.563 INFO [AL-SES] stats rtp_packets=36509 rtp_lost=0 rtp_invalid=26627 ts_packets=255548 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:27:01.777 INFO [AL-OUT] segment seg-108.ts duration=1.021 session=1 generation=1
+2026-12-02T11:27:03.756 INFO [AL-OUT] segment seg-109.ts duration=1.979 session=1 generation=1
+2026-12-02T11:27:11.564 INFO [AL-SES] stats rtp_packets=39833 rtp_lost=0 rtp_invalid=36628 ts_packets=278816 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:27:11.776 INFO [AL-OUT] segment seg-117.ts duration=1.021 session=1 generation=1
+2026-12-02T11:27:13.756 INFO [AL-OUT] segment seg-118.ts duration=1.980 session=1 generation=1
+2026-12-02T11:27:21.564 INFO [AL-SES] stats rtp_packets=43158 rtp_lost=0 rtp_invalid=46629 ts_packets=302091 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:27:23.781 INFO [AL-OUT] segment seg-128.ts duration=1.027 session=1 generation=1
+2026-12-02T11:27:25.795 WARN [AL-OUT] segment discarded: no key-frame start within 2 s of content session=1 generation=1
+2026-12-02T11:27:27.754 INFO [AL-OUT] segment seg-129.ts duration=1.899 session=1 generation=1
+2026-12-02T11:27:31.565 INFO [AL-SES] stats rtp_packets=46483 rtp_lost=0 rtp_invalid=56630 ts_packets=325366 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=1 session=1 generation=1
+2026-12-02T11:27:41.566 INFO [AL-SES] stats rtp_packets=49807 rtp_lost=0 rtp_invalid=60000 ts_packets=348634 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=1 session=1 generation=1
+
+Sender: python3 tests/tools/rtp_send.py --mode random --rate 1000 --seconds 60 -> UDP 5004, 11:26:34.906 - 11:27:34.944, output: random_datagrams=60000
+Player (logs/chromium.log, DIAG wait/resume in the window): wait 11:26:45.704 resume 11:26:45.775; wait 11:26:47.838 resume 11:26:47.967; wait 11:27:25.985 resume 11:27:27.803
+
+== Control: the same content positions of svc-1 600 s later (11:36:30 - 11:37:45), WITHOUT any datagrams of the sender:
+2026-12-02T11:36:44.767 INFO [AL-OUT] segment seg-678.ts duration=1.010 session=1 generation=1
+2026-12-02T11:36:45.943 INFO [AL-OUT] segment seg-679.ts duration=1.178 session=1 generation=1
+2026-12-02T11:36:47.754 INFO [AL-OUT] segment seg-680.ts duration=1.812 session=1 generation=1
+2026-12-02T11:36:51.769 INFO [AL-OUT] segment seg-684.ts duration=1.015 session=1 generation=1
+2026-12-02T11:36:52.756 INFO [AL-OUT] segment seg-685.ts duration=0.984 session=1 generation=1
+2026-12-02T11:36:57.770 INFO [AL-OUT] segment seg-690.ts duration=1.014 session=1 generation=1
+2026-12-02T11:36:58.754 INFO [AL-OUT] segment seg-691.ts duration=0.986 session=1 generation=1
+2026-12-02T11:37:01.777 INFO [AL-OUT] segment seg-694.ts duration=1.021 session=1 generation=1
+2026-12-02T11:37:03.756 INFO [AL-OUT] segment seg-695.ts duration=1.979 session=1 generation=1
+2026-12-02T11:37:11.775 INFO [AL-OUT] segment seg-703.ts duration=1.021 session=1 generation=1
+2026-12-02T11:37:13.755 INFO [AL-OUT] segment seg-704.ts duration=1.980 session=1 generation=1
+2026-12-02T11:37:23.780 INFO [AL-OUT] segment seg-714.ts duration=1.027 session=1 generation=1
+2026-12-02T11:37:25.795 WARN [AL-OUT] segment discarded: no key-frame start within 2 s of content session=1 generation=1
+2026-12-02T11:37:27.754 INFO [AL-OUT] segment seg-715.ts duration=1.899 session=1 generation=1
+Player: wait 11:37:27.750 resume 11:37:28.691
+-> the irregular segments, the discarded segment and the stall come from the content (key-frame packets of svc-1 up to 0.187 s after their PCR position, discarded segment at content position 443.7 - 445.8 s), not from the datagrams of the test.

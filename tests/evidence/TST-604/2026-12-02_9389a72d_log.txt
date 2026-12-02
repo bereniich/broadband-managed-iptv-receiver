@@ -1,0 +1,70 @@
+LOG excerpt of TST-604 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan
+System started with scripts/start.sh --diag at 11:43:04 (PRE-2, fresh middleware); film content of 1.8, sha256sum -c OK for all 10 files (PRE-1).
+Earlier key presses of the same system run (12:03:38 - 12:06:39) did not follow the timing of the steps and are not part of this run.
+
+== K3 and K4 entered once (logs/middleware.log; key values removed)
+2026-12-02T12:00:22.175 INFO [AL-API] send event session_state session=2 state=key_required reason=no_key start=live start_time=1796209221
+2026-12-02T12:02:31.018 INFO [AL-API] recv command id=9 name=set_key service_id=svc-3
+2026-12-02T12:02:31.220 INFO [AL-API] send event session_state session=2 state=validating_key reason=null start=live start_time=1796209351
+2026-12-02T12:02:35.103 INFO [AL-API] send event session_state session=3 state=key_required reason=no_key start=live start_time=1796209354
+2026-12-02T12:03:24.821 INFO [AL-API] recv command id=12 name=set_key service_id=svc-4
+2026-12-02T12:03:25.023 INFO [AL-API] send event session_state session=3 state=validating_key reason=null start=live start_time=1796209404
+
+== Keys and first pictures (logs/chromium.log, DIAG marks, local time)
+12:09:38.636 key 1
+12:09:39.107 key ENTER
+12:09:41.427 frame /hls/24/index.m3u8
+12:09:47.636 key UP
+12:09:50.238 frame /hls/25/index.m3u8
+12:09:56.548 key UP
+12:09:59.158 frame /hls/26/index.m3u8
+12:10:01.534 key UP
+12:10:04.145 frame /hls/27/index.m3u8
+12:10:07.560 key UP
+12:10:10.166 frame /hls/28/index.m3u8
+12:10:17.518 key DOWN
+12:10:20.124 frame /hls/29/index.m3u8
+12:10:23.659 key DOWN
+12:10:26.262 frame /hls/30/index.m3u8
+12:10:28.226 key DOWN
+12:10:30.832 frame /hls/31/index.m3u8
+12:10:37.083 key DOWN
+12:10:39.689 frame /hls/32/index.m3u8
+12:15:10.702 key UP
+12:15:10.855 key UP
+12:15:10.990 key UP
+12:15:13.601 frame /hls/33/index.m3u8
+
+== play commands and session_state playing (logs/middleware.log)
+2026-12-02T12:09:39.108 INFO [AL-API] recv command id=34 name=play service_id=svc-1 start=live
+2026-12-02T12:09:40.327 INFO [AL-API] send event session_state session=24 state=playing reason=null start=live start_time=1796209779
+2026-12-02T12:09:47.938 INFO [AL-API] recv command id=35 name=play service_id=svc-2 start=live
+2026-12-02T12:09:49.140 INFO [AL-API] send event session_state session=25 state=playing reason=null start=live start_time=1796209787
+2026-12-02T12:09:56.849 INFO [AL-API] recv command id=36 name=play service_id=svc-3 start=live
+2026-12-02T12:09:58.052 INFO [AL-API] send event session_state session=26 state=playing reason=null start=live start_time=1796209796
+2026-12-02T12:10:01.835 INFO [AL-API] recv command id=37 name=play service_id=svc-4 start=live
+2026-12-02T12:10:03.037 INFO [AL-API] send event session_state session=27 state=playing reason=null start=live start_time=1796209801
+2026-12-02T12:10:07.861 INFO [AL-API] recv command id=38 name=play service_id=svc-1 start=live
+2026-12-02T12:10:09.064 INFO [AL-API] send event session_state session=28 state=playing reason=null start=live start_time=1796209807
+2026-12-02T12:10:17.819 INFO [AL-API] recv command id=39 name=play service_id=svc-4 start=live
+2026-12-02T12:10:19.024 INFO [AL-API] send event session_state session=29 state=playing reason=null start=live start_time=1796209817
+2026-12-02T12:10:23.961 INFO [AL-API] recv command id=40 name=play service_id=svc-3 start=live
+2026-12-02T12:10:25.165 INFO [AL-API] send event session_state session=30 state=playing reason=null start=live start_time=1796209823
+2026-12-02T12:10:28.528 INFO [AL-API] recv command id=41 name=play service_id=svc-2 start=live
+2026-12-02T12:10:29.730 INFO [AL-API] send event session_state session=31 state=playing reason=null start=live start_time=1796209828
+2026-12-02T12:10:37.384 INFO [AL-API] recv command id=42 name=play service_id=svc-1 start=live
+2026-12-02T12:10:38.588 INFO [AL-API] send event session_state session=32 state=playing reason=null start=live start_time=1796209837
+2026-12-02T12:15:11.292 INFO [AL-API] recv command id=44 name=play service_id=svc-4 start=live
+2026-12-02T12:15:12.496 INFO [AL-API] send event session_state session=33 state=playing reason=null start=live start_time=1796210111
+
+== /start requests of the head-end (logs/headend.log)
+2026-12-02T12:09:39.112 INFO [SRV-HEC] start session_id=hs-000026 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1165157709 start_time=1796209779 offset=253312516
+2026-12-02T12:09:47.940 INFO [SRV-HEC] start session_id=hs-000027 service=svc-2 start=live client=127.0.0.1:5004 ssrc=460443552 start_time=1796209787 offset=256812512
+2026-12-02T12:09:56.852 INFO [SRV-HEC] start session_id=hs-000028 service=svc-3 start=live client=127.0.0.1:5004 ssrc=1834314744 start_time=1796209796 offset=260750172
+2026-12-02T12:10:01.837 INFO [SRV-HEC] start session_id=hs-000029 service=svc-4 start=live client=127.0.0.1:5004 ssrc=168457444 start_time=1796209801 offset=437852
+2026-12-02T12:10:07.864 INFO [SRV-HEC] start session_id=hs-000030 service=svc-1 start=live client=127.0.0.1:5004 ssrc=2721656064 start_time=1796209807 offset=3062520
+2026-12-02T12:10:17.823 INFO [SRV-HEC] start session_id=hs-000031 service=svc-4 start=live client=127.0.0.1:5004 ssrc=3840594449 start_time=1796209817 offset=7437656
+2026-12-02T12:10:23.965 INFO [SRV-HEC] start session_id=hs-000032 service=svc-3 start=live client=127.0.0.1:5004 ssrc=3421891492 start_time=1796209823 offset=10062512
+2026-12-02T12:10:28.530 INFO [SRV-HEC] start session_id=hs-000033 service=svc-2 start=live client=127.0.0.1:5004 ssrc=2696369269 start_time=1796209828 offset=12250080
+2026-12-02T12:10:37.388 INFO [SRV-HEC] start session_id=hs-000034 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1455106324 start_time=1796209837 offset=16187552
+2026-12-02T12:15:11.296 INFO [SRV-HEC] start session_id=hs-000035 service=svc-4 start=live client=127.0.0.1:5004 ssrc=1500380207 start_time=1796210111 offset=136062556

@@ -1,0 +1,23 @@
+TESTOUT of TST-625 (Section 5.5.2), main 9389a72d (code of I-5, with #88), 2026-12-02, demo laptop (E3),
+system started with scripts/start.sh --diag at 11:25:10 (PRE-2), "Demo One" playing live
+(session 1 playing at 11:25:12.756, DIAG frame /hls/1/index.m3u8 at 11:25:13.902)
+
+Step 1. Command: ss -tulpn (processes of the system only)
+Time: 2026-12-02T11:25:19
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0          127.0.0.1:38636      0.0.0.0:*    users:(("headend",pid=30166,fd=8))
+udp   UNCONN 0      0          127.0.0.1:5004       0.0.0.0:*    users:(("dtv-middleware",pid=30191,fd=11))
+tcp   LISTEN 0      128        127.0.0.1:8090       0.0.0.0:*    users:(("dtv-middleware",pid=30191,fd=7))
+tcp   LISTEN 0      128        127.0.0.1:8080       0.0.0.0:*    users:(("mw_server",pid=30150,fd=5))
+tcp   LISTEN 0      128        127.0.0.1:8081       0.0.0.0:*    users:(("headend",pid=30166,fd=10))
+-> every socket of the system is bound to 127.0.0.1 (8080, 8081, 8090, UDP 5004, and the RTP sending
+   socket of the head-end, which was 0.0.0.0 in #83); no socket of the system outside 127.0.0.1.
+
+Step 2. Page source of http://127.0.0.1:8090/ read in a normal (non-kiosk) Chromium-based window
+(built-in browser of the Claude desktop app, Chrome/152, fetch('/') from a static file of the same server,
+so that no second UI client connected), HTTP 200, script tags:
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+-> hls.js loaded from https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js (expected value of step 2).
+
+Result: passed (HLR-20, HLR-21).

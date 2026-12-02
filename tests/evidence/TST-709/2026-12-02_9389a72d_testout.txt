@@ -1,0 +1,11 @@
+TESTOUT of TST-709 (Section 5.6), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), "Demo One" playing live
+Command: python3 tests/tools/rtp_send.py --mode random --rate 1000 --seconds 60   (to UDP 5004, IN-08 random part)
+Start: 11:26:34.906  End: 11:27:34.944
+Output: random_datagrams=60000
+
+Middleware statistics before and after (logs/middleware.log):
+2026-12-02T11:26:31.561 INFO [AL-SES] stats rtp_packets=26535 rtp_lost=0 rtp_invalid=0 ts_packets=185730 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T11:27:41.566 INFO [AL-SES] stats rtp_packets=49807 rtp_lost=0 rtp_invalid=60000 ts_packets=348634 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=1 session=1 generation=1
+
+Processes after the run: mw_server, headend, dtv-middleware running (same PIDs as at the start); no no_signal; 0 ERROR lines.
+Result: rtp_invalid 60000 (limit >= 59000), playback continued: passed. Stall from the content of svc-1 in the window: see the LOG file.
