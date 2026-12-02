@@ -261,17 +261,24 @@ export class FakeVideo {
   }
 }
 
-// Fake player view (Section 5.3.1): records create / destroy / URL / options / volume.
+// Fake player view (Section 5.3.1): records create / load / destroy / URL / options / volume.
 export class FakePlayer {
   constructor() {
-    this.log = [];               // ['create', url, options] | ['destroy'] | ['volume', v, muted]
+    this.log = [];               // ['create', url, options] | ['load'] | ['destroy'] | ['volume', v, muted]
     this.current = null;         // {url, options} of the existing player
     this.volume = null;          // last {volume, muted} applied to the <video> element
+    this.loadedUrl = null;       // playlist loaded into the existing player, or null
   }
 
   create(url, options) {
     this.log.push(['create', url, options]);
     this.current = { url, options };
+    this.loadedUrl = null;
+  }
+
+  load() {
+    this.log.push(['load']);
+    this.loadedUrl = this.current === null ? null : this.current.url;
   }
 
   destroy() {

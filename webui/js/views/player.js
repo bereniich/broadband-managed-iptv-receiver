@@ -1,7 +1,7 @@
 // APP-VIEW player: <video> element with hls.js on IF-INT-02 (Sections 3.7, 4.4.4), error policy
 // ER-35, volume and mute (REQ-29 – REQ-31), first picture for the playback position (Section 4.4.2)
 // and the DIAG marks frame, frag, wait and resume (Section 5.1.8).
-// Interface used by the session presenter: create(url, options), destroy(), setVolume(volume, muted).
+// Interface used by the session presenter: create(url, options), load(), destroy(), setVolume(volume, muted).
 
 export function createPlayerView({ video, Hls, model, clock, diag }) {
   let hls = null;             // current hls.js instance
@@ -34,6 +34,10 @@ export function createPlayerView({ video, Hls, model, clock, diag }) {
       if (hls === instance && data.fatal) onFatalError(data);
     });
     instance.attachMedia(video);
+  }
+
+  function loadPlaylist() {
+    const instance = hls;
     instance.loadSource(url);
     if (typeof video.requestVideoFrameCallback === 'function') {
       video.requestVideoFrameCallback(() => {
@@ -61,6 +65,7 @@ export function createPlayerView({ video, Hls, model, clock, diag }) {
     } else if (fatalErrors <= 2) {
       detach();
       attach();
+      loadPlaylist();                       // the session is already playing: load at once (4.4.4)
     } else {
       detach();
       model.update({ playerFailed: true });
@@ -68,7 +73,8 @@ export function createPlayerView({ video, Hls, model, clock, diag }) {
   }
 
   return {
-    // Destroys the previous player and creates a new one on `playlistUrl` (REQ-25).
+    // Destroys the previous player and creates a new one for `playlistUrl`, attached to the <video>
+    // element; the playlist is loaded by load() (REQ-25).
     create(playlistUrl, playerOptions) {
       detach();
       url = playlistUrl;
@@ -80,6 +86,11 @@ export function createPlayerView({ video, Hls, model, clock, diag }) {
         return;
       }
       attach();
+    },
+
+    // Loads the playlist into the player, at the expiry of the timer "Playlist load" (Section 4.4.5).
+    load() {
+      if (hls !== null) loadPlaylist();
     },
 
     destroy() {
