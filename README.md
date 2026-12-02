@@ -43,6 +43,12 @@ sudo snap install chromium
 - The demo laptop runs the "Ubuntu on Xorg" session: `xdotool` does not work reliably under Wayland.
 - `fonts-dejavu-core` provides `/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf` for the burned-in text of the content.
 
+**All in one step:** `scripts/install.sh` installs the packages above, builds Release, downloads and checks the films, generates and packages the content (the keys are typed on standard input) and runs `sha256sum -c content/SHA256SUMS`. With `--content-from DIR` it copies the reference set of E3 instead of generating it. It can be run again; finished steps are skipped.
+
+```bash
+scripts/install.sh
+```
+
 ## Build and test
 
 All commands run from the repository root.
