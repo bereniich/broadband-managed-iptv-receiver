@@ -1,0 +1,559 @@
+--- logs/middleware.log ---
+2026-12-02T13:04:59.319 INFO [PAL-WS] control client 9 connected
+2026-12-02T13:04:59.320 INFO [AL-API] client 9 connected
+2026-12-02T13:04:59.320 INFO [AL-API] recv command id=1 name=play service_id=svc-1 start=1796212790
+2026-12-02T13:04:59.320 INFO [AL-SES] play service=svc-1 start=1796212790 session=1 generation=1
+2026-12-02T13:04:59.320 DEBUG [AL-API] send response id=1 ok=true
+2026-12-02T13:04:59.320 INFO [AL-SES] state starting session=1 generation=1
+2026-12-02T13:04:59.320 INFO [AL-API] send event session_state session=1 state=starting reason=null start=1796212790 start_time=null
+2026-12-02T13:04:59.320 INFO [HAL-TUN] tuned 127.0.0.1:5004 ssrc=983117063 SO_RCVBUF requested 1048576 effective 2097152
+2026-12-02T13:04:59.322 INFO [AL-HEC] start ok session=1 headend_session=hs-000004 ssrc=983117063 start_time=1796212790
+2026-12-02T13:04:59.322 INFO [AL-SES] state starting -> waiting_stream session=1 generation=1
+2026-12-02T13:04:59.322 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=1796212790 start_time=1796212790
+2026-12-02T13:04:59.322 INFO [AL-SES] tuner Locked session=1 generation=1
+2026-12-02T13:04:59.322 INFO [AL-PSI] PAT program=1 pmt_pid=4096 session=1 generation=1
+2026-12-02T13:04:59.422 INFO [AL-PSI] PMT pcr_pid=256 video=256/0x1B audio=257/0x0F session=1 generation=1
+2026-12-02T13:04:59.422 INFO [AL-API] send event stream_info session=1 program=1 pmt_pid=4096 pcr_pid=256 video=256 audio=257
+2026-12-02T13:04:59.522 INFO [AL-DSC] protection clear session=1 generation=1
+2026-12-02T13:05:00.521 INFO [AL-OUT] segment seg-0.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:00.521 INFO [AL-SES] state waiting_stream -> playing session=1 generation=1
+2026-12-02T13:05:00.521 INFO [AL-API] send event session_state session=1 state=playing reason=null start=1796212790 start_time=1796212790
+2026-12-02T13:05:01.520 INFO [AL-OUT] segment seg-1.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:02.522 INFO [AL-OUT] segment seg-2.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:03.520 INFO [AL-OUT] segment seg-3.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:04.324 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:04.522 INFO [AL-OUT] segment seg-4.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:05.521 INFO [AL-OUT] segment seg-5.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:06.522 INFO [AL-OUT] segment seg-6.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:07.522 INFO [AL-OUT] segment seg-7.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:08.523 INFO [AL-OUT] segment seg-8.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:09.321 INFO [AL-SES] stats rtp_packets=3261 rtp_lost=0 rtp_invalid=0 ts_packets=22812 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:09.324 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:09.524 INFO [AL-OUT] segment seg-9.ts duration=0.960 session=1 generation=1
+2026-12-02T13:05:10.521 INFO [AL-OUT] #EXT-X-DISCONTINUITY before seg-10.ts session=1 generation=1
+2026-12-02T13:05:10.521 INFO [AL-OUT] segment seg-10.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:11.532 INFO [AL-OUT] segment seg-11.ts duration=1.009 session=1 generation=1
+2026-12-02T13:05:12.522 INFO [AL-OUT] segment seg-12.ts duration=0.990 session=1 generation=1
+2026-12-02T13:05:13.521 INFO [AL-OUT] segment seg-13.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:14.325 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:14.522 INFO [AL-OUT] segment seg-14.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:15.521 INFO [AL-OUT] segment seg-15.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:16.522 INFO [AL-OUT] segment seg-16.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:17.521 INFO [AL-OUT] segment seg-17.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:18.523 INFO [AL-OUT] segment seg-18.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:19.322 INFO [AL-SES] stats rtp_packets=6577 rtp_lost=0 rtp_invalid=0 ts_packets=46020 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:19.326 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:19.521 INFO [AL-OUT] segment seg-19.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:20.523 INFO [AL-OUT] segment seg-20.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:21.521 INFO [AL-OUT] segment seg-21.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:22.520 INFO [AL-OUT] segment seg-22.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:23.522 INFO [AL-OUT] segment seg-23.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:24.327 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:24.520 INFO [AL-OUT] segment seg-24.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:25.522 INFO [AL-OUT] segment seg-25.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:26.521 INFO [AL-OUT] segment seg-26.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:27.522 INFO [AL-OUT] segment seg-27.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:28.521 INFO [AL-OUT] segment seg-28.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:29.323 INFO [AL-SES] stats rtp_packets=9901 rtp_lost=0 rtp_invalid=0 ts_packets=69288 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:29.327 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:29.523 INFO [AL-OUT] segment seg-29.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:30.521 INFO [AL-OUT] segment seg-30.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:31.520 INFO [AL-OUT] segment seg-31.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:32.522 INFO [AL-OUT] segment seg-32.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:33.521 INFO [AL-OUT] segment seg-33.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:34.329 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:34.522 INFO [AL-OUT] segment seg-34.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:35.521 INFO [AL-OUT] segment seg-35.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:36.522 INFO [AL-OUT] segment seg-36.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:37.521 INFO [AL-OUT] segment seg-37.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:38.523 INFO [AL-OUT] segment seg-38.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:39.324 INFO [AL-SES] stats rtp_packets=13226 rtp_lost=0 rtp_invalid=0 ts_packets=92563 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:39.329 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:39.521 INFO [AL-OUT] segment seg-39.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:40.520 INFO [AL-OUT] segment seg-40.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:41.522 INFO [AL-OUT] segment seg-41.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:42.520 INFO [AL-OUT] segment seg-42.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:43.522 INFO [AL-OUT] segment seg-43.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:44.330 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:44.520 INFO [AL-OUT] segment seg-44.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:45.522 INFO [AL-OUT] segment seg-45.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:46.521 INFO [AL-OUT] segment seg-46.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:47.523 INFO [AL-OUT] segment seg-47.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:48.521 INFO [AL-OUT] segment seg-48.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:49.325 INFO [AL-SES] stats rtp_packets=16551 rtp_lost=0 rtp_invalid=0 ts_packets=115838 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:49.330 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:49.523 INFO [AL-OUT] segment seg-49.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:50.523 INFO [AL-OUT] segment seg-50.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:51.521 INFO [AL-OUT] segment seg-51.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:52.522 INFO [AL-OUT] segment seg-52.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:53.520 INFO [AL-OUT] segment seg-53.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:54.331 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:54.522 INFO [AL-OUT] segment seg-54.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:55.523 INFO [AL-OUT] segment seg-55.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:56.523 INFO [AL-OUT] segment seg-56.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:57.521 INFO [AL-OUT] segment seg-57.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:58.523 INFO [AL-OUT] segment seg-58.ts duration=1.000 session=1 generation=1
+2026-12-02T13:05:59.326 INFO [AL-SES] stats rtp_packets=19876 rtp_lost=0 rtp_invalid=0 ts_packets=139113 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:05:59.332 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:05:59.521 INFO [AL-OUT] segment seg-59.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:00.522 INFO [AL-OUT] segment seg-60.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:01.522 INFO [AL-OUT] segment seg-61.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:02.521 INFO [AL-OUT] segment seg-62.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:03.522 INFO [AL-OUT] segment seg-63.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:04.333 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:04.521 INFO [AL-OUT] segment seg-64.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:05.523 INFO [AL-OUT] segment seg-65.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:06.523 INFO [AL-OUT] segment seg-66.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:07.523 INFO [AL-OUT] segment seg-67.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:08.521 INFO [AL-OUT] segment seg-68.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:09.327 INFO [AL-SES] stats rtp_packets=23200 rtp_lost=0 rtp_invalid=0 ts_packets=162381 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:09.333 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:09.520 INFO [AL-OUT] segment seg-69.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:10.522 INFO [AL-OUT] segment seg-70.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:11.520 INFO [AL-OUT] segment seg-71.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:12.522 INFO [AL-OUT] segment seg-72.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:13.596 INFO [AL-OUT] segment seg-73.ts duration=1.074 session=1 generation=1
+2026-12-02T13:06:14.334 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:15.523 INFO [AL-OUT] segment seg-74.ts duration=1.926 session=1 generation=1
+2026-12-02T13:06:16.523 INFO [AL-OUT] segment seg-75.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:17.521 INFO [AL-OUT] segment seg-76.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:18.520 INFO [AL-OUT] segment seg-77.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:19.328 INFO [AL-SES] stats rtp_packets=26525 rtp_lost=0 rtp_invalid=0 ts_packets=185656 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:19.335 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:19.522 INFO [AL-OUT] segment seg-78.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:20.521 INFO [AL-OUT] segment seg-79.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:21.524 INFO [AL-OUT] segment seg-80.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:22.521 INFO [AL-OUT] segment seg-81.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:23.522 INFO [AL-OUT] segment seg-82.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:24.336 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:24.521 INFO [AL-OUT] segment seg-83.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:25.523 INFO [AL-OUT] segment seg-84.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:26.521 INFO [AL-OUT] segment seg-85.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:27.520 INFO [AL-OUT] segment seg-86.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:28.523 INFO [AL-OUT] segment seg-87.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:29.329 INFO [AL-SES] stats rtp_packets=29850 rtp_lost=0 rtp_invalid=0 ts_packets=208931 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:29.337 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:29.520 INFO [AL-OUT] segment seg-88.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:30.522 INFO [AL-OUT] segment seg-89.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:31.521 INFO [AL-OUT] segment seg-90.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:32.522 INFO [AL-OUT] segment seg-91.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:33.523 INFO [AL-OUT] segment seg-92.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:34.337 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:34.523 INFO [AL-OUT] segment seg-93.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:35.521 INFO [AL-OUT] segment seg-94.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:36.523 INFO [AL-OUT] segment seg-95.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:37.522 INFO [AL-OUT] segment seg-96.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:38.520 INFO [AL-OUT] segment seg-97.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:39.330 INFO [AL-SES] stats rtp_packets=33175 rtp_lost=0 rtp_invalid=0 ts_packets=232206 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:39.338 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:39.522 INFO [AL-OUT] segment seg-98.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:40.520 INFO [AL-OUT] segment seg-99.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:41.523 INFO [AL-OUT] segment seg-100.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:42.523 INFO [AL-OUT] segment seg-101.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:43.523 INFO [AL-OUT] segment seg-102.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:44.339 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:44.521 INFO [AL-OUT] segment seg-103.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:45.523 INFO [AL-OUT] segment seg-104.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:46.522 INFO [AL-OUT] segment seg-105.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:47.520 INFO [AL-OUT] segment seg-106.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:48.522 INFO [AL-OUT] segment seg-107.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:49.332 INFO [AL-SES] stats rtp_packets=36500 rtp_lost=0 rtp_invalid=0 ts_packets=255481 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:49.339 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:49.520 INFO [AL-OUT] segment seg-108.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:50.522 INFO [AL-OUT] segment seg-109.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:51.521 INFO [AL-OUT] segment seg-110.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:52.522 INFO [AL-OUT] segment seg-111.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:53.523 INFO [AL-OUT] segment seg-112.ts duration=1.001 session=1 generation=1
+2026-12-02T13:06:54.339 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:54.523 INFO [AL-OUT] segment seg-113.ts duration=0.999 session=1 generation=1
+2026-12-02T13:06:55.521 INFO [AL-OUT] segment seg-114.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:56.520 INFO [AL-OUT] segment seg-115.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:57.522 INFO [AL-OUT] segment seg-116.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:58.520 INFO [AL-OUT] segment seg-117.ts duration=1.000 session=1 generation=1
+2026-12-02T13:06:59.333 INFO [AL-SES] stats rtp_packets=39825 rtp_lost=0 rtp_invalid=0 ts_packets=278756 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:06:59.340 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:06:59.522 INFO [AL-OUT] segment seg-118.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:00.521 INFO [AL-OUT] segment seg-119.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:01.523 INFO [AL-OUT] segment seg-120.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:02.522 INFO [AL-OUT] segment seg-121.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:03.523 INFO [AL-OUT] segment seg-122.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:04.341 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:04.522 INFO [AL-OUT] segment seg-123.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:05.520 INFO [AL-OUT] segment seg-124.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:06.522 INFO [AL-OUT] segment seg-125.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:07.593 INFO [AL-OUT] segment seg-126.ts duration=1.073 session=1 generation=1
+2026-12-02T13:07:09.334 INFO [AL-SES] stats rtp_packets=43150 rtp_lost=0 rtp_invalid=0 ts_packets=302031 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:09.342 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:09.522 INFO [AL-OUT] segment seg-127.ts duration=1.928 session=1 generation=1
+2026-12-02T13:07:10.522 INFO [AL-OUT] segment seg-128.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:11.521 INFO [AL-OUT] segment seg-129.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:12.523 INFO [AL-OUT] segment seg-130.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:13.521 INFO [AL-OUT] segment seg-131.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:14.343 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:14.520 INFO [AL-OUT] segment seg-132.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:15.521 INFO [AL-OUT] segment seg-133.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:16.551 INFO [AL-OUT] segment seg-134.ts duration=1.028 session=1 generation=1
+2026-12-02T13:07:18.523 INFO [AL-OUT] segment seg-135.ts duration=1.972 session=1 generation=1
+2026-12-02T13:07:19.335 INFO [AL-SES] stats rtp_packets=46474 rtp_lost=0 rtp_invalid=0 ts_packets=325299 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:19.343 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:19.523 INFO [AL-OUT] segment seg-136.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:20.522 INFO [AL-OUT] segment seg-137.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:21.523 INFO [AL-OUT] segment seg-138.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:22.521 INFO [AL-OUT] segment seg-139.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:23.525 INFO [AL-OUT] segment seg-140.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:24.344 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:24.522 INFO [AL-OUT] segment seg-141.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:25.521 INFO [AL-OUT] segment seg-142.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:26.522 INFO [AL-OUT] segment seg-143.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:27.521 INFO [AL-OUT] segment seg-144.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:28.524 INFO [AL-OUT] segment seg-145.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:29.336 INFO [AL-SES] stats rtp_packets=49799 rtp_lost=0 rtp_invalid=0 ts_packets=348574 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:29.344 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:29.521 INFO [AL-OUT] segment seg-146.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:30.523 INFO [AL-OUT] segment seg-147.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:31.521 INFO [AL-OUT] segment seg-148.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:32.523 INFO [AL-OUT] segment seg-149.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:33.521 INFO [AL-OUT] segment seg-150.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:34.345 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:34.520 INFO [AL-OUT] segment seg-151.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:35.522 INFO [AL-OUT] segment seg-152.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:36.521 INFO [AL-OUT] segment seg-153.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:37.524 INFO [AL-OUT] segment seg-154.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:38.521 INFO [AL-OUT] segment seg-155.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:39.336 INFO [AL-SES] stats rtp_packets=53124 rtp_lost=0 rtp_invalid=0 ts_packets=371849 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:39.346 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:39.523 INFO [AL-OUT] segment seg-156.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:40.521 INFO [AL-OUT] segment seg-157.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:41.523 INFO [AL-OUT] segment seg-158.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:42.521 INFO [AL-OUT] segment seg-159.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:43.520 INFO [AL-OUT] segment seg-160.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:44.346 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:44.522 INFO [AL-OUT] segment seg-161.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:45.521 INFO [AL-OUT] segment seg-162.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:46.522 INFO [AL-OUT] segment seg-163.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:47.521 INFO [AL-OUT] segment seg-164.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:48.522 INFO [AL-OUT] segment seg-165.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:49.337 INFO [AL-SES] stats rtp_packets=56449 rtp_lost=0 rtp_invalid=0 ts_packets=395124 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:49.347 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:49.521 INFO [AL-OUT] segment seg-166.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:50.610 INFO [AL-OUT] segment seg-167.ts duration=1.090 session=1 generation=1
+2026-12-02T13:07:52.522 INFO [AL-OUT] segment seg-168.ts duration=1.910 session=1 generation=1
+2026-12-02T13:07:53.522 INFO [AL-OUT] segment seg-169.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:54.348 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:54.520 INFO [AL-OUT] segment seg-170.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:55.522 INFO [AL-OUT] segment seg-171.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:56.521 INFO [AL-OUT] segment seg-172.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:57.522 INFO [AL-OUT] segment seg-173.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:58.522 INFO [AL-OUT] segment seg-174.ts duration=1.000 session=1 generation=1
+2026-12-02T13:07:59.338 INFO [AL-SES] stats rtp_packets=59773 rtp_lost=0 rtp_invalid=0 ts_packets=418392 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:07:59.348 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:07:59.523 INFO [AL-OUT] segment seg-175.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:00.521 INFO [AL-OUT] segment seg-176.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:01.520 INFO [AL-OUT] segment seg-177.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:02.522 INFO [AL-OUT] segment seg-178.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:03.520 INFO [AL-OUT] segment seg-179.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:04.349 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:04.522 INFO [AL-OUT] segment seg-180.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:05.521 INFO [AL-OUT] segment seg-181.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:06.523 INFO [AL-OUT] segment seg-182.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:07.521 INFO [AL-OUT] segment seg-183.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:08.523 INFO [AL-OUT] segment seg-184.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:09.339 INFO [AL-SES] stats rtp_packets=63098 rtp_lost=0 rtp_invalid=0 ts_packets=441667 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:09.349 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:09.521 INFO [AL-OUT] segment seg-185.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:10.523 INFO [AL-OUT] segment seg-186.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:11.521 INFO [AL-OUT] segment seg-187.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:12.520 INFO [AL-OUT] segment seg-188.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:13.522 INFO [AL-OUT] segment seg-189.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:14.351 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:14.520 INFO [AL-OUT] segment seg-190.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:15.522 INFO [AL-OUT] segment seg-191.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:16.521 INFO [AL-OUT] segment seg-192.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:17.523 INFO [AL-OUT] segment seg-193.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:18.521 INFO [AL-OUT] segment seg-194.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:19.340 INFO [AL-SES] stats rtp_packets=66423 rtp_lost=0 rtp_invalid=0 ts_packets=464942 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:19.351 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:19.523 INFO [AL-OUT] segment seg-195.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:20.521 INFO [AL-OUT] segment seg-196.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:21.520 INFO [AL-OUT] segment seg-197.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:22.522 INFO [AL-OUT] segment seg-198.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:23.521 INFO [AL-OUT] segment seg-199.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:24.351 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:24.522 INFO [AL-OUT] segment seg-200.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:25.554 INFO [AL-OUT] segment seg-201.ts duration=1.032 session=1 generation=1
+2026-12-02T13:08:27.521 INFO [AL-OUT] segment seg-202.ts duration=1.969 session=1 generation=1
+2026-12-02T13:08:28.523 INFO [AL-OUT] segment seg-203.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:29.341 INFO [AL-SES] stats rtp_packets=69748 rtp_lost=0 rtp_invalid=0 ts_packets=488217 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:29.353 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:29.539 INFO [AL-OUT] segment seg-204.ts duration=1.019 session=1 generation=1
+2026-12-02T13:08:30.520 INFO [AL-OUT] segment seg-205.ts duration=0.981 session=1 generation=1
+2026-12-02T13:08:31.522 INFO [AL-OUT] segment seg-206.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:32.520 INFO [AL-OUT] segment seg-207.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:33.522 INFO [AL-OUT] segment seg-208.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:34.353 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:34.521 INFO [AL-OUT] segment seg-209.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:35.580 INFO [AL-OUT] segment seg-210.ts duration=1.057 session=1 generation=1
+2026-12-02T13:08:37.523 INFO [AL-OUT] segment seg-211.ts duration=1.943 session=1 generation=1
+2026-12-02T13:08:38.618 INFO [AL-OUT] segment seg-212.ts duration=1.095 session=1 generation=1
+2026-12-02T13:08:39.342 INFO [AL-SES] stats rtp_packets=73073 rtp_lost=0 rtp_invalid=0 ts_packets=511492 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:39.354 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:40.523 INFO [AL-OUT] segment seg-213.ts duration=1.905 session=1 generation=1
+2026-12-02T13:08:41.521 INFO [AL-OUT] segment seg-214.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:42.522 INFO [AL-OUT] segment seg-215.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:43.521 INFO [AL-OUT] segment seg-216.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:44.354 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:44.522 INFO [AL-OUT] segment seg-217.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:45.522 INFO [AL-OUT] segment seg-218.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:46.523 INFO [AL-OUT] segment seg-219.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:47.521 INFO [AL-OUT] segment seg-220.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:48.520 INFO [AL-OUT] segment seg-221.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:49.343 INFO [AL-SES] stats rtp_packets=76398 rtp_lost=0 rtp_invalid=0 ts_packets=534767 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:49.355 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:49.522 INFO [AL-OUT] segment seg-222.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:50.522 INFO [AL-OUT] segment seg-223.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:51.522 INFO [AL-OUT] segment seg-224.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:52.520 INFO [AL-OUT] segment seg-225.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:53.522 INFO [AL-OUT] segment seg-226.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:54.356 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:54.521 INFO [AL-OUT] segment seg-227.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:55.524 INFO [AL-OUT] segment seg-228.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:56.521 INFO [AL-OUT] segment seg-229.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:57.523 INFO [AL-OUT] segment seg-230.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:58.521 INFO [AL-OUT] segment seg-231.ts duration=1.000 session=1 generation=1
+2026-12-02T13:08:59.345 INFO [AL-SES] stats rtp_packets=79722 rtp_lost=0 rtp_invalid=0 ts_packets=558035 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:08:59.356 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:08:59.523 INFO [AL-OUT] segment seg-232.ts duration=1.001 session=1 generation=1
+2026-12-02T13:09:00.522 INFO [AL-OUT] segment seg-233.ts duration=0.999 session=1 generation=1
+2026-12-02T13:09:01.521 INFO [AL-OUT] segment seg-234.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:02.523 INFO [AL-OUT] segment seg-235.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:03.521 INFO [AL-OUT] segment seg-236.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:04.357 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:04.523 INFO [AL-OUT] segment seg-237.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:05.521 INFO [AL-OUT] segment seg-238.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:06.523 INFO [AL-OUT] segment seg-239.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:07.521 INFO [AL-OUT] segment seg-240.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:08.520 INFO [AL-OUT] segment seg-241.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:09.346 INFO [AL-SES] stats rtp_packets=83047 rtp_lost=0 rtp_invalid=0 ts_packets=581310 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:09:09.357 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:09.522 INFO [AL-OUT] segment seg-242.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:10.522 INFO [AL-OUT] segment seg-243.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:11.522 INFO [AL-OUT] segment seg-244.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:12.521 INFO [AL-OUT] segment seg-245.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:13.522 INFO [AL-OUT] segment seg-246.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:14.358 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:14.521 INFO [AL-OUT] segment seg-247.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:15.523 INFO [AL-OUT] segment seg-248.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:16.522 INFO [AL-OUT] segment seg-249.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:17.522 INFO [AL-OUT] segment seg-250.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:18.522 INFO [AL-OUT] segment seg-251.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:19.347 INFO [AL-SES] stats rtp_packets=86372 rtp_lost=0 rtp_invalid=0 ts_packets=604585 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:09:19.359 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:19.521 INFO [AL-OUT] segment seg-252.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:20.522 INFO [AL-OUT] segment seg-253.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:21.521 INFO [AL-OUT] segment seg-254.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:22.524 INFO [AL-OUT] segment seg-255.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:23.521 INFO [AL-OUT] segment seg-256.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:24.359 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:24.523 INFO [AL-OUT] segment seg-257.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:25.521 INFO [AL-OUT] segment seg-258.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:26.520 INFO [AL-OUT] segment seg-259.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:27.522 INFO [AL-OUT] segment seg-260.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:28.521 INFO [AL-OUT] segment seg-261.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:29.348 INFO [AL-SES] stats rtp_packets=89697 rtp_lost=0 rtp_invalid=0 ts_packets=627860 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:09:29.360 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:29.522 INFO [AL-OUT] segment seg-262.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:30.521 INFO [AL-OUT] segment seg-263.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:31.523 INFO [AL-OUT] segment seg-264.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:32.521 INFO [AL-OUT] segment seg-265.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:33.523 INFO [AL-OUT] segment seg-266.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:34.361 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:34.521 INFO [AL-OUT] segment seg-267.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:35.520 INFO [AL-OUT] segment seg-268.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:36.521 INFO [AL-OUT] segment seg-269.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:37.520 INFO [AL-OUT] segment seg-270.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:38.522 INFO [AL-OUT] segment seg-271.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:39.349 INFO [AL-SES] stats rtp_packets=93022 rtp_lost=0 rtp_invalid=0 ts_packets=651135 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=1 generation=1
+2026-12-02T13:09:39.362 DEBUG [AL-HEC] keepalive ok headend_session=hs-000004
+2026-12-02T13:09:39.521 INFO [AL-OUT] segment seg-272.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:40.522 INFO [AL-OUT] segment seg-273.ts duration=1.000 session=1 generation=1
+2026-12-02T13:09:40.614 INFO [AL-API] recv command id=2 name=play service_id=svc-1 start=live
+2026-12-02T13:09:40.615 DEBUG [PAL-SDK] descrambler keys cleared
+2026-12-02T13:09:40.615 INFO [PAL-CA] descrambling stopped
+2026-12-02T13:09:40.616 INFO [AL-HEC] stop headend_session=hs-000004
+2026-12-02T13:09:40.616 INFO [AL-SES] state playing -> stopped session=1 generation=1
+2026-12-02T13:09:40.617 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=1796212790 start_time=1796212790
+2026-12-02T13:09:40.617 INFO [AL-SES] play service=svc-1 start=live session=2 generation=2
+2026-12-02T13:09:40.617 DEBUG [AL-API] send response id=2 ok=true
+2026-12-02T13:09:40.617 INFO [AL-SES] state starting session=2 generation=2
+2026-12-02T13:09:40.617 INFO [AL-API] send event session_state session=2 state=starting reason=null start=live start_time=null
+2026-12-02T13:09:40.617 INFO [HAL-TUN] tuned 127.0.0.1:5004 ssrc=1355794075 SO_RCVBUF requested 1048576 effective 2097152
+2026-12-02T13:09:40.618 INFO [AL-HEC] stop ok headend_session=hs-000004
+2026-12-02T13:09:40.618 INFO [AL-SES] tuner Locked session=2 generation=2
+2026-12-02T13:09:40.618 INFO [AL-PSI] PAT program=1 pmt_pid=4096 session=2 generation=2
+2026-12-02T13:09:40.618 INFO [AL-HEC] start ok session=2 headend_session=hs-000005 ssrc=1355794075 start_time=1796213380
+2026-12-02T13:09:40.618 INFO [AL-SES] state starting -> waiting_stream session=2 generation=2
+2026-12-02T13:09:40.618 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=live start_time=1796213380
+2026-12-02T13:09:40.718 INFO [AL-PSI] PMT pcr_pid=256 video=256/0x1B audio=257/0x0F session=2 generation=2
+2026-12-02T13:09:40.719 INFO [AL-API] send event stream_info session=2 program=1 pmt_pid=4096 pcr_pid=256 video=256 audio=257
+2026-12-02T13:09:40.818 INFO [AL-DSC] protection clear session=2 generation=2
+2026-12-02T13:09:41.817 INFO [AL-OUT] segment seg-0.ts duration=0.986 session=2 generation=2
+2026-12-02T13:09:41.818 INFO [AL-SES] state waiting_stream -> playing session=2 generation=2
+2026-12-02T13:09:41.818 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796213380
+2026-12-02T13:09:42.819 INFO [AL-OUT] segment seg-1.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:43.818 INFO [AL-OUT] segment seg-2.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:44.817 INFO [AL-OUT] segment seg-3.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:45.620 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:09:45.819 INFO [AL-OUT] segment seg-4.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:46.817 INFO [AL-OUT] segment seg-5.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:47.819 INFO [AL-OUT] segment seg-6.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:48.817 INFO [AL-OUT] segment seg-7.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:49.820 INFO [AL-OUT] segment seg-8.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:50.618 INFO [AL-SES] stats rtp_packets=3261 rtp_lost=0 rtp_invalid=0 ts_packets=22812 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:09:50.621 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:09:50.818 INFO [AL-OUT] segment seg-9.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:51.820 INFO [AL-OUT] segment seg-10.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:52.818 INFO [AL-OUT] segment seg-11.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:53.817 INFO [AL-OUT] segment seg-12.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:54.818 INFO [AL-OUT] segment seg-13.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:55.622 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:09:55.817 INFO [AL-OUT] segment seg-14.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:56.819 INFO [AL-OUT] segment seg-15.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:57.818 INFO [AL-OUT] segment seg-16.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:58.820 INFO [AL-OUT] segment seg-17.ts duration=1.000 session=2 generation=2
+2026-12-02T13:09:59.818 INFO [AL-OUT] segment seg-18.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:00.618 INFO [AL-SES] stats rtp_packets=6586 rtp_lost=0 rtp_invalid=0 ts_packets=46087 sync_errors=0 cc_errors=2 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:10:00.622 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:00.821 INFO [AL-OUT] segment seg-19.ts duration=0.960 session=2 generation=2
+2026-12-02T13:10:01.818 INFO [AL-OUT] #EXT-X-DISCONTINUITY before seg-20.ts session=2 generation=2
+2026-12-02T13:10:01.818 INFO [AL-OUT] segment seg-20.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:02.829 INFO [AL-OUT] segment seg-21.ts duration=1.009 session=2 generation=2
+2026-12-02T13:10:03.818 INFO [AL-OUT] segment seg-22.ts duration=0.990 session=2 generation=2
+2026-12-02T13:10:04.817 INFO [AL-OUT] segment seg-23.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:05.623 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:05.819 INFO [AL-OUT] segment seg-24.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:06.818 INFO [AL-OUT] segment seg-25.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:07.819 INFO [AL-OUT] segment seg-26.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:08.818 INFO [AL-OUT] segment seg-27.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:09.819 INFO [AL-OUT] segment seg-28.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:10.619 INFO [AL-SES] stats rtp_packets=9901 rtp_lost=0 rtp_invalid=0 ts_packets=69292 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:10:10.624 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:10.818 INFO [AL-OUT] segment seg-29.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:11.820 INFO [AL-OUT] segment seg-30.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:12.819 INFO [AL-OUT] segment seg-31.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:13.817 INFO [AL-OUT] segment seg-32.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:14.819 INFO [AL-OUT] segment seg-33.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:15.625 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:15.818 INFO [AL-OUT] segment seg-34.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:16.819 INFO [AL-OUT] segment seg-35.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:17.818 INFO [AL-OUT] segment seg-36.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:18.819 INFO [AL-OUT] segment seg-37.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:19.818 INFO [AL-OUT] segment seg-38.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:20.619 INFO [AL-SES] stats rtp_packets=13225 rtp_lost=0 rtp_invalid=0 ts_packets=92560 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:10:20.626 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:20.820 INFO [AL-OUT] segment seg-39.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:21.819 INFO [AL-OUT] segment seg-40.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:22.817 INFO [AL-OUT] segment seg-41.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:23.819 INFO [AL-OUT] segment seg-42.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:24.818 INFO [AL-OUT] segment seg-43.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:25.626 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:25.819 INFO [AL-OUT] segment seg-44.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:26.818 INFO [AL-OUT] segment seg-45.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:27.820 INFO [AL-OUT] segment seg-46.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:28.818 INFO [AL-OUT] segment seg-47.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:29.820 INFO [AL-OUT] segment seg-48.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:30.621 INFO [AL-SES] stats rtp_packets=16550 rtp_lost=0 rtp_invalid=0 ts_packets=115835 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:10:30.627 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:30.819 INFO [AL-OUT] segment seg-49.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:31.817 INFO [AL-OUT] segment seg-50.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:32.819 INFO [AL-OUT] segment seg-51.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:33.817 INFO [AL-OUT] segment seg-52.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:34.819 INFO [AL-OUT] segment seg-53.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:35.628 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:35.817 INFO [AL-OUT] segment seg-54.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:36.820 INFO [AL-OUT] segment seg-55.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:37.818 INFO [AL-OUT] segment seg-56.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:38.820 INFO [AL-OUT] segment seg-57.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:39.818 INFO [AL-OUT] segment seg-58.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:40.622 INFO [AL-SES] stats rtp_packets=19875 rtp_lost=0 rtp_invalid=0 ts_packets=139110 sync_errors=0 cc_errors=6 dropped_tasks=0 discarded_sections=0 discarded_segments=0 session=2 generation=2
+2026-12-02T13:10:40.628 DEBUG [AL-HEC] keepalive ok headend_session=hs-000005
+2026-12-02T13:10:40.820 INFO [AL-OUT] segment seg-59.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:41.819 INFO [AL-OUT] segment seg-60.ts duration=1.000 session=2 generation=2
+2026-12-02T13:10:41.837 INFO [PAL-WS] control client 9 disconnected
+2026-12-02T13:10:41.838 INFO [AL-API] client 9 disconnected
+--- logs/headend.log ---
+2026-12-02T13:04:59.321 INFO [SRV-HEC] start session_id=hs-000004 service=svc-1 start=1796212790 client=127.0.0.1:5004 ssrc=983117063 start_time=1796212790 offset=258125128
+2026-12-02T13:04:59.321 INFO [SRV-RTP] send session_id=hs-000004 to 127.0.0.1:5004 from offset=258125128 content time 589.999
+2026-12-02T13:05:04.323 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:09.324 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:14.325 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:19.326 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:24.326 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:29.327 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:34.328 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:39.329 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:44.330 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:49.330 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:54.331 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:05:59.332 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:04.332 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:09.333 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:14.334 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:19.335 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:24.336 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:29.336 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:34.337 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:39.338 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:44.338 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:49.339 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:54.339 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:06:59.340 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:04.341 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:09.342 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:14.342 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:19.343 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:24.344 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:29.344 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:34.345 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:39.345 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:44.346 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:49.347 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:54.348 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:07:59.348 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:04.348 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:09.349 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:14.350 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:19.350 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:24.351 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:29.352 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:34.353 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:39.353 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:44.354 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:49.354 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:54.355 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:08:59.356 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:04.356 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:09.357 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:14.358 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:19.359 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:24.359 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:29.360 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:34.360 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:39.361 INFO [SRV-HEC] keepalive session_id=hs-000004
+2026-12-02T13:09:40.617 INFO [SRV-RTP] sender ended session_id=hs-000004 datagrams=93443
+2026-12-02T13:09:40.617 INFO [SRV-HEC] stop session_id=hs-000004
+2026-12-02T13:09:40.618 INFO [SRV-HEC] start session_id=hs-000005 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1355794075 start_time=1796213380 offset=253749992
+2026-12-02T13:09:40.618 INFO [SRV-RTP] send session_id=hs-000005 to 127.0.0.1:5004 from offset=253749992 content time 579.999
+2026-12-02T13:09:45.620 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:09:50.620 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:09:55.621 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:00.622 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:05.623 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:10.624 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:15.625 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:20.625 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:25.626 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:30.627 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:35.627 INFO [SRV-HEC] keepalive session_id=hs-000005
+2026-12-02T13:10:40.628 INFO [SRV-HEC] keepalive session_id=hs-000005
+--- logs/mw_server.log ---
+

@@ -1,0 +1,22 @@
+LOG excerpt of TST-609 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan; system started at 13:11:24 (PRE-2)
+
+== Keys, OSD and first pictures (logs/chromium.log, DIAG marks, local time)
+13:33:07.143 key UP
+13:33:07.144 osd UP
+13:33:09.802 frame /hls/19/index.m3u8
+13:33:25.057 key I
+13:33:25.058 osd I
+13:33:40.969 key E
+13:33:40.971 osd E
+13:33:41.512 key LEFT
+13:33:41.513 osd LEFT
+13:33:41.834 key ENTER
+13:33:41.846 osd ENTER
+13:33:44.183 frame /hls/20/index.m3u8
+
+== play, get_epg and session_state playing (logs/middleware.log)
+2026-12-02T13:33:07.445 INFO [AL-API] recv command id=26 name=play service_id=svc-2 start=live
+2026-12-02T13:33:08.651 INFO [AL-API] send event session_state session=19 state=playing reason=null start=live start_time=1796214787
+2026-12-02T13:33:40.971 INFO [AL-API] recv command id=27 name=get_epg from=1796207620 to=1796222020
+2026-12-02T13:33:41.835 INFO [AL-API] recv command id=28 name=play service_id=svc-2 start=1796214300
+2026-12-02T13:33:43.041 INFO [AL-API] send event session_state session=20 state=playing reason=null start=1796214300 start_time=1796214300

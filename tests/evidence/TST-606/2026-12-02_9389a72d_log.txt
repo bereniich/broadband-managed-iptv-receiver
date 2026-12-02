@@ -1,0 +1,21 @@
+LOG excerpt of TST-606 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan; system started at 13:11:24 (PRE-2)
+
+== Keys and first pictures (logs/chromium.log, DIAG marks, local time)
+13:30:42.050 key 2
+13:30:42.275 key ENTER
+13:30:44.619 frame /hls/17/index.m3u8
+13:30:45.731 key ENTER
+13:30:46.825 key ESC
+13:30:51.629 key ENTER
+13:31:02.186 key UP
+13:31:02.848 key ENTER
+13:31:05.199 frame /hls/18/index.m3u8
+13:31:12.417 key L
+13:31:13.077 key UP
+13:31:14.636 key ESC
+
+== play commands and session_state playing (logs/middleware.log)
+2026-12-02T13:30:42.276 INFO [AL-API] recv command id=23 name=play service_id=svc-2 start=live
+2026-12-02T13:30:43.480 INFO [AL-API] send event session_state session=17 state=playing reason=null start=live start_time=1796214642
+2026-12-02T13:31:02.849 INFO [AL-API] recv command id=24 name=play service_id=svc-1 start=live
+2026-12-02T13:31:04.054 INFO [AL-API] send event session_state session=18 state=playing reason=null start=live start_time=1796214662

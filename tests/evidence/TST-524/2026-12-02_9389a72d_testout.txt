@@ -1,0 +1,22 @@
+TESTOUT of TST-524 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 524 --evidence
+Commit: 9389a72d  Date: 2026-12-02  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: play svc-2 1796212500 -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 1}, 'type': 'response'})
+PASS 1: session_state start = start_time = T = 1796212500 (1796212500 / 1796212500)
+PASS hls_check.py: 0 errors (exit code 0)
+PASS PNG of seg-0.ts written
+     PHOTO to inspect: /tmp/run_mw-10y31y71/tst524-svc-2.png must show the time code 05:00 (T mod 600) +/- 1 s and "Demo Two" (step 2, NFR-04)
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed pending the PHOTO inspection
+
+--- hls_check session 1 ---
+1796212914394 seg-0.ts duration 1.000 size 320916 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame /tmp/run_mw-10y31y71/hls-1/seg-0.png
+1796212914837 seg-1.ts duration 1.000 size 341408 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212915840 seg-2.ts duration 1.000 size 303620 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212916836 seg-3.ts duration 1.000 size 366036 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212917851 seg-4.ts duration 1.000 size 385400 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212918861 seg-5.ts duration 1.000 size 376940 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212919874 seg-6.ts duration 1.000 size 350432 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/1: 160 samples, at most 7 segment files, playlist file seen
+PASS: 13 playlist loads, 7 segments checked, at most 6 listed, 0 discontinuities, discontinuity sequence up to 0, 0 error(s)
