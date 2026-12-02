@@ -1,0 +1,30 @@
+LOG excerpt of TST-615 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan; system started at 13:36:30 (PRE-2)
+
+== Keys and first pictures (logs/chromium.log, DIAG marks, local time)
+13:38:02.681 key 1
+13:38:03.145 key ENTER
+13:38:05.413 frame /hls/6/index.m3u8
+13:38:07.244 key E
+13:38:07.642 key LEFT
+13:38:07.991 key ENTER
+13:38:10.246 frame /hls/7/index.m3u8
+13:38:17.828 key B
+13:38:20.093 frame /hls/8/index.m3u8
+13:38:28.492 key B
+
+== play and session_state playing (logs/middleware.log)
+2026-12-02T13:38:03.146 INFO [AL-API] recv command id=12 name=play service_id=svc-1 start=live
+2026-12-02T13:38:04.351 INFO [AL-API] send event session_state session=6 state=playing reason=null start=live start_time=1796215083
+2026-12-02T13:38:07.992 INFO [AL-API] recv command id=14 name=play service_id=svc-1 start=1796214600
+2026-12-02T13:38:09.194 INFO [AL-API] send event session_state session=7 state=playing reason=null start=1796214600 start_time=1796214600
+2026-12-02T13:38:17.829 INFO [AL-API] recv command id=15 name=play service_id=svc-1 start=live
+2026-12-02T13:38:19.033 INFO [AL-API] send event session_state session=8 state=playing reason=null start=live start_time=1796215097
+
+== /start and /stop of the head-end (logs/headend.log)
+2026-12-02T13:38:03.150 INFO [SRV-HEC] stop session_id=hs-000005
+2026-12-02T13:38:03.150 INFO [SRV-HEC] start session_id=hs-000006 service=svc-1 start=live client=127.0.0.1:5004 ssrc=3054123036 start_time=1796215083 offset=211312564
+2026-12-02T13:38:07.995 INFO [SRV-HEC] stop session_id=hs-000006
+2026-12-02T13:38:07.995 INFO [SRV-HEC] start session_id=hs-000007 service=svc-1 start=1796214600 client=127.0.0.1:5004 ssrc=1276209978 start_time=1796214600 offset=564
+2026-12-02T13:38:17.833 INFO [SRV-HEC] stop session_id=hs-000007
+2026-12-02T13:38:17.833 INFO [SRV-HEC] start session_id=hs-000008 service=svc-1 start=live client=127.0.0.1:5004 ssrc=55112198 start_time=1796215097 offset=217437604
+(no /start after 13:38:17.833: the second B at 13:38:28.492 started nothing)

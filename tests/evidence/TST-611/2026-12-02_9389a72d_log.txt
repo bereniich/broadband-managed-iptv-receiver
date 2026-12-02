@@ -1,0 +1,43 @@
+LOG excerpt of TST-611 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan; system started at 13:11:24 (PRE-2)
+Step 4: P4 (mw_server) stopped with SIGTERM by Ivan's coding agent at 13:35:22, 1 s after the ESC of step 3.
+
+== Keys, OSD, waits and first pictures (logs/chromium.log, DIAG marks, local time)
+13:34:55.622 key B
+13:34:55.623 osd B
+13:34:56.177 wait 
+13:34:57.834 wait 
+13:34:57.884 resume 
+13:34:57.885 frame /hls/21/index.m3u8
+13:35:01.547 key E
+13:35:01.548 osd E
+13:35:10.465 key UP
+13:35:10.466 osd UP
+13:35:11.187 key DOWN
+13:35:11.188 osd DOWN
+13:35:11.721 key LEFT
+13:35:11.721 osd LEFT
+13:35:12.339 key RIGHT
+13:35:12.340 osd RIGHT
+13:35:18.772 wait 
+13:35:18.825 resume 
+13:35:21.439 key ESC
+13:35:21.440 osd ESC
+13:35:31.811 wait 
+13:35:31.823 resume 
+13:35:33.129 key E
+13:35:33.130 osd E
+13:35:35.921 wait 
+13:35:35.940 resume 
+13:35:40.820 wait 
+13:35:42.825 resume 
+13:35:42.869 key ESC
+13:35:42.882 osd ESC
+
+== Middleware log (play, get_epg, mw_status, responses)
+2026-12-02T13:34:55.623 INFO [AL-API] recv command id=29 name=play service_id=svc-2 start=live
+2026-12-02T13:34:56.825 INFO [AL-API] send event session_state session=21 state=playing reason=null start=live start_time=1796214895
+2026-12-02T13:35:01.548 INFO [AL-API] recv command id=30 name=get_epg from=1796207701 to=1796222101
+2026-12-02T13:35:33.130 INFO [AL-API] recv command id=31 name=get_epg from=1796207733 to=1796222133
+2026-12-02T13:35:33.130 INFO [AL-SVC] mw reachable=false
+2026-12-02T13:35:33.130 INFO [AL-API] send event mw_status reachable=false
+2026-12-02T13:35:33.130 INFO [AL-API] send response id=31 ok=false code=MW_UNREACHABLE
