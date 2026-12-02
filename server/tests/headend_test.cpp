@@ -1048,3 +1048,53 @@ TEST(Tst320, HeadEndTakesSessionExpiryAndWatchdogPeriodFromTheConfig) {
     EXPECT_NE(log.find("session_expiry_s=2 watchdog_period_s=1"), std::string::npos) << log;
     EXPECT_NE(log.find("WARN [SRV-HEC] session expired session_id=hs-000001"), std::string::npos) << log;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Issue #83 (HLR-20, checked by the acceptance test TST-625): the RTP sending socket of the head-end is
+// bound to 127.0.0.1, so that no UDP socket of the head-end accepts datagrams from other interfaces. A
+// regression test of TST-625, outside the unit test definitions of Section 5.3.4.
+// ---------------------------------------------------------------------------------------------
+
+TEST(HeadEndSockets, RtpSendingSocketIsBoundTo127001) {
+    srv::HeadEndOptions options;
+    options.wall_clock = fixed_wall_clock(kT);
+    const auto he = start_head_end(options);
+    ASSERT_TRUE(he);
+
+    // An own receiver, so that the source port of the RTP datagrams is known.
+    const int rx = ::socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+    ASSERT_GE(rx, 0);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    ASSERT_EQ(::bind(rx, reinterpret_cast<const sockaddr*>(&addr), sizeof(addr)), 0);
+    socklen_t len = sizeof(addr);
+    ASSERT_EQ(::getsockname(rx, reinterpret_cast<sockaddr*>(&addr), &len), 0);
+    timeval timeout{2, 0};
+    ASSERT_EQ(::setsockopt(rx, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)), 0);
+
+    ASSERT_EQ(he->post("start", start_body("svc-1", "live", ntohs(addr.sin_port), 0xC0DE)).status, 200);
+    uint8_t buf[2048];
+    sockaddr_in from{};
+    socklen_t from_len = sizeof(from);
+    const ssize_t n = ::recvfrom(rx, buf, sizeof(buf), 0, reinterpret_cast<sockaddr*>(&from), &from_len);
+    ::close(rx);
+    ASSERT_GT(n, 0) << "no RTP datagram within 2 s";
+
+    // The kernel's view of the sending socket: /proc/net/udp lists "local_address" as ADDR:PORT in
+    // hexadecimal; 127.0.0.1 is 0100007F in its byte order, 0.0.0.0 is 00000000.
+    char port[8];
+    std::snprintf(port, sizeof(port), "%04X", ntohs(from.sin_port));
+    std::ifstream table("/proc/net/udp");
+    std::string line;
+    std::getline(table, line);  // header
+    std::vector<std::string> locals;
+    while (std::getline(table, line)) {
+        std::istringstream fields(line);
+        std::string slot, local;
+        fields >> slot >> local;
+        if (local.size() > 5 && local.substr(local.size() - 4) == port) locals.push_back(local);
+    }
+    ASSERT_EQ(locals.size(), 1u) << "sending socket with port " << port << " not found exactly once";
+    EXPECT_EQ(locals[0], std::string("0100007F:") + port) << "the RTP sending socket is not bound to 127.0.0.1";
+}
