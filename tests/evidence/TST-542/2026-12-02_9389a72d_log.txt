@@ -1,0 +1,40 @@
+TST-542, 2026-12-02_9389a72d, main 9389a72d (I-5 commit; specification 1.9, timer "Playlist load"), scripts/start.sh --diag (CFG-ALL), development machine (Ubuntu 26.04.1, Wayland, 3072x1920), Chromium snap 158.0.8127.36 in kiosk mode; reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files. T = start of the previous event of svc-1 = 1796210700 (12:25:00 local, T mod 600 = 300, 'Weather Today').
+
+--- logs/middleware.log (excerpt)
+2026-12-02T12:31:28.345 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T12:31:28.345 INFO [AL-API] send event session_state session=1 state=starting reason=null start=live start_time=null
+2026-12-02T12:31:28.347 INFO [AL-HEC] start ok session=1 headend_session=hs-000001 ssrc=703029202 start_time=1796211088
+2026-12-02T12:31:28.347 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=live start_time=1796211088
+2026-12-02T12:31:29.546 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796211088
+2026-12-02T12:31:46.859 INFO [AL-API] recv command id=6 name=play service_id=svc-1 start=1796210700
+2026-12-02T12:31:46.860 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796211088
+2026-12-02T12:31:46.860 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796210700 start_time=null
+2026-12-02T12:31:46.863 INFO [AL-HEC] start ok session=2 headend_session=hs-000002 ssrc=372231649 start_time=1796210700
+2026-12-02T12:31:46.863 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796210700 start_time=1796210700
+2026-12-02T12:31:48.063 INFO [AL-API] send event session_state session=2 state=playing reason=null start=1796210700 start_time=1796210700
+2026-12-02T12:32:33.224 INFO [AL-API] send event session_state session=2 state=stopped reason=null start=1796210700 start_time=1796210700
+
+--- logs/chromium.log (DIAG marks around the ENTER of the EPG, Section 5.1.8)
+DIAG 1796211100862 frag 10
+DIAG 1796211101253 key E
+DIAG 1796211101254 osd E
+DIAG 1796211101862 frag 11
+DIAG 1796211102862 frag 12
+DIAG 1796211102920 key LEFT
+DIAG 1796211102920 osd LEFT
+DIAG 1796211103962 frag 13
+DIAG 1796211104962 frag 14
+DIAG 1796211105862 frag 15
+DIAG 1796211106858 key ENTER
+DIAG 1796211106870 osd ENTER
+DIAG 1796211106872 frag 16
+DIAG 1796211107862 frag 17
+DIAG 1796211109082 wait
+DIAG 1796211109197 frag 0
+DIAG 1796211109197 resume
+DIAG 1796211109197 frame /hls/2/index.m3u8
+DIAG 1796211110280 frag 1
+
+--- tests/tools/hls_check.py --session 2 --png 0 --png 1 (segments 0 and 1; stopped after scripts/stop.sh)
+1796211108584 seg-0.ts duration 1.000 size 219584 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame <out>/seg-0.png
+1796211109928 seg-1.ts duration 1.000 size 339152 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame <out>/seg-1.png

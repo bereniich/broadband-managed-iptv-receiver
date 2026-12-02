@@ -1,0 +1,63 @@
+TST-543, 2026-12-02_9389a72d, main 9389a72d (I-5 commit; specification 1.9, timer "Playlist load", #66), scripts/start.sh --diag (CFG-ALL), development machine (Ubuntu 26.04.1, Wayland, 3072x1920), Chromium snap 158.0.8127.36 in kiosk mode; reference set of E3 copied (films of 1.8), sha256sum -c content/SHA256SUMS OK for all 10 files. svc-1 live started at 12:39:31.314 (now mod 600 = 571), watched across the loop boundary at 12:40:00 until 12:41:04.
+
+--- logs/middleware.log (excerpt: session 1 and the loop boundary)
+2026-12-02T12:39:31.314 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T12:39:31.314 INFO [AL-API] send event session_state session=1 state=starting reason=null start=live start_time=null
+2026-12-02T12:39:31.316 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=live start_time=1796211571
+2026-12-02T12:39:32.515 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796211571
+2026-12-02T12:39:58.516 INFO [AL-OUT] segment seg-26.ts duration=1.000 session=1 generation=1
+2026-12-02T12:39:59.514 INFO [AL-OUT] segment seg-27.ts duration=1.000 session=1 generation=1
+2026-12-02T12:40:00.517 INFO [AL-OUT] segment seg-28.ts duration=0.960 session=1 generation=1
+2026-12-02T12:40:01.514 INFO [AL-OUT] #EXT-X-DISCONTINUITY before seg-29.ts session=1 generation=1
+2026-12-02T12:40:01.514 INFO [AL-OUT] segment seg-29.ts duration=1.000 session=1 generation=1
+2026-12-02T12:40:02.525 INFO [AL-OUT] segment seg-30.ts duration=1.009 session=1 generation=1
+2026-12-02T12:40:03.514 INFO [AL-OUT] segment seg-31.ts duration=0.990 session=1 generation=1
+2026-12-02T12:40:04.513 INFO [AL-OUT] segment seg-32.ts duration=1.000 session=1 generation=1
+2026-12-02T12:41:04.750 INFO [AL-API] send event session_state session=1 state=stopped reason=null start=live start_time=1796211571
+
+--- logs/chromium.log (DIAG marks of session 1, Section 5.1.8: every wait / resume / frame and the frag marks around the boundary)
+DIAG 1796211573532 wait
+DIAG 1796211573739 frame /hls/1/index.m3u8
+DIAG 1796211573741 resume
+DIAG 1796211581501 wait
+DIAG 1796211581546 resume
+DIAG 1796211583443 wait
+DIAG 1796211583526 resume
+DIAG 1796211599029 frag 25
+DIAG 1796211599929 frag 26
+DIAG 1796211600929 frag 27
+DIAG 1796211601929 frag 28
+DIAG 1796211603129 frag 29
+DIAG 1796211604029 frag 30
+DIAG 1796211605029 frag 31
+DIAG 1796211605929 frag 32
+DIAG 1796211606929 frag 33
+
+--- tests/acceptance/log_timing.py t_gap --limit-ms 1000 (session 1, 12:39:30 to its stop)
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_gap,1,2026-12-02T12:39:33.532,2026-12-02T12:39:33.741,209,1000,yes,wait
+t_gap,2,2026-12-02T12:39:41.501,2026-12-02T12:39:41.546,45,1000,yes,wait
+t_gap,3,2026-12-02T12:39:43.443,2026-12-02T12:39:43.526,83,1000,yes,wait
+t_gap,limit check,,,209,1000,3 of 3,required 3: PASS
+
+--- tests/tools/hls_check.py --session 1 --png-after-discontinuity --hls-dir /tmp/m15-hls/1 (summary and segments 26 - 32)
+playlist answers 404: the session has ended
+directory /tmp/m15-hls/1: 9502 samples, at most 8 segment files, playlist file seen
+PASS: 185 playlist loads, 92 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)
+1796211598864 seg-26.ts duration 1.000 size 424316 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796211599878 seg-27.ts duration 1.000 size 340092 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796211600885 seg-28.ts duration 0.960 size 310388 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796211602065 seg-29.ts duration 1.000 after #EXT-X-DISCONTINUITY size 231804 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame <out>/seg-29.png
+1796211602891 seg-30.ts duration 1.009 size 441424 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796211603893 seg-31.ts duration 0.990 size 283504 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796211604907 seg-32.ts duration 1.000 size 360396 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+
+--- t_picture after the boundary run (6 zaps between svc-1 and svc-2, indicative for NFR-01, requested in #66): log_timing.py t_picture --limit-ms 6000
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_picture,1,2026-12-02T12:41:04.445,2026-12-02T12:41:07.095,2650,6000,yes,session=2 key=UP
+t_picture,2,2026-12-02T12:41:16.591,2026-12-02T12:41:19.244,2653,6000,yes,session=3 key=DOWN
+t_picture,3,2026-12-02T12:41:29.170,2026-12-02T12:41:31.810,2640,6000,yes,session=4 key=UP
+t_picture,4,2026-12-02T12:41:43.901,2026-12-02T12:41:46.546,2645,6000,yes,session=5 key=DOWN
+t_picture,5,2026-12-02T12:41:57.547,2026-12-02T12:42:00.191,2644,6000,yes,session=6 key=UP
+t_picture,6,2026-12-02T12:42:11.509,2026-12-02T12:42:14.146,2637,6000,yes,session=7 key=DOWN
+t_picture,limit check,,,2653,6000,6 of 6,required 6: PASS

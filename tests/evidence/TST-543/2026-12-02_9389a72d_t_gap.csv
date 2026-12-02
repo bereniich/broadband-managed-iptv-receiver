@@ -1,0 +1,5 @@
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_gap,1,2026-12-02T12:39:33.532,2026-12-02T12:39:33.741,209,1000,yes,wait
+t_gap,2,2026-12-02T12:39:41.501,2026-12-02T12:39:41.546,45,1000,yes,wait
+t_gap,3,2026-12-02T12:39:43.443,2026-12-02T12:39:43.526,83,1000,yes,wait
+t_gap,limit check,,,209,1000,3 of 3,required 3: PASS
