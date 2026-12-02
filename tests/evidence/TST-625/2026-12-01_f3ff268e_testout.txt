@@ -1,0 +1,18 @@
+TESTOUT of TST-625 step 1 (Section 5.5.2), main f3ff268e, 2026-12-01, demo laptop (E3), system started with scripts/start.sh --diag, Premium One playing
+Command: ss -tulpn (processes of the system only)
+Time: 2026-12-01T20:53:44
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                    
+udp   UNCONN 0      0            0.0.0.0:57146      0.0.0.0:*    users:(("headend",pid=68755,fd=8))        
+udp   UNCONN 0      0          127.0.0.1:5004       0.0.0.0:*    users:(("dtv-middleware",pid=68795,fd=10))
+tcp   LISTEN 0      128        127.0.0.1:8090       0.0.0.0:*    users:(("dtv-middleware",pid=68795,fd=7)) 
+tcp   LISTEN 0      128        127.0.0.1:8081       0.0.0.0:*    users:(("headend",pid=68755,fd=10))       
+tcp   LISTEN 0      128        127.0.0.1:8080       0.0.0.0:*    users:(("mw_server",pid=75480,fd=5))      
+
+TST-625 step 2: page source of http://127.0.0.1:8090/ read in a normal (non-kiosk) Chromium-based window
+(built-in browser of the Claude desktop app, fetch('/') of the page), script tags:
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+-> hls.js loaded from https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js (expected value of step 2).
+
+Finding of step 1: the head-end (P3) has its RTP sending socket bound to 0.0.0.0 (UDP 0.0.0.0:57146, process
+headend), not to 127.0.0.1; all other sockets of the system are bound to 127.0.0.1 (8080, 8081, 8090, UDP 5004).

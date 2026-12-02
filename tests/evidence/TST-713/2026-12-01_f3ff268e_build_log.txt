@@ -1,0 +1,131 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.14.0")  
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found Threads: TRUE  
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/claude-1000/-home-berenic-Documents-softver-u-dtv/4b62af45-ad59-446c-a451-5cd2a87c7fc4/scratchpad/fresh713/build
+[  4%] Building CXX object core/CMakeFiles/dtvcore.dir/headend_client.cpp.o
+[  4%] Building CXX object pal/CMakeFiles/pal_ca.dir/ca/pal_ca.cpp.o
+[  4%] Building CXX object hal/CMakeFiles/hal.dir/demux.cpp.o
+[  4%] Building C object CMakeFiles/mongoose.dir/tmp/claude-1000/-home-berenic-Documents-softver-u-dtv/4b62af45-ad59-446c-a451-5cd2a87c7fc4/scratchpad/fresh713/third_party/mongoose/mongoose.c.o
+[  5%] Linking CXX static library libpal_ca.a
+[  5%] Built target pal_ca
+[  6%] Building CXX object server/package/CMakeFiles/srvpackage.dir/packager.cpp.o
+[  7%] Building CXX object hal/CMakeFiles/hal.dir/descrambler.cpp.o
+[  8%] Building CXX object hal/CMakeFiles/hal.dir/ip_tuner.cpp.o
+[  9%] Linking CXX static library libhal.a
+[  9%] Built target hal
+[ 10%] Building CXX object core/CMakeFiles/dtvcore.dir/hls_packager.cpp.o
+[ 11%] Linking CXX static library libsrvpackage.a
+[ 11%] Built target srvpackage
+[ 12%] Building CXX object hal/CMakeFiles/hal_tests.dir/tests/demux_test.cpp.o
+[ 13%] Building CXX object hal/CMakeFiles/hal_tests.dir/tests/descrambler_test.cpp.o
+[ 14%] Linking C static library libmongoose.a
+[ 14%] Built target mongoose
+[ 15%] Building CXX object hal/CMakeFiles/hal_tests.dir/tests/tuner_test.cpp.o
+[ 16%] Building CXX object core/CMakeFiles/dtvcore.dir/hls_playlist.cpp.o
+[ 17%] Building CXX object core/CMakeFiles/dtvcore.dir/key_manager.cpp.o
+[ 18%] Building CXX object pal/CMakeFiles/pal.dir/pal_clock.cpp.o
+[ 20%] Building CXX object core/CMakeFiles/dtvcore.dir/key_store.cpp.o
+[ 21%] Building CXX object pal/CMakeFiles/pal.dir/pal_event_loop.cpp.o
+[ 22%] Building CXX object core/CMakeFiles/dtvcore.dir/middleware.cpp.o
+[ 23%] Building CXX object core/CMakeFiles/dtvcore.dir/middleware_config.cpp.o
+[ 24%] Building CXX object pal/CMakeFiles/pal.dir/pal_hls_store.cpp.o
+[ 25%] Linking CXX executable ../bin/hal_tests
+[ 25%] Built target hal_tests
+[ 26%] Building CXX object server/common/CMakeFiles/srvcommon.dir/config.cpp.o
+[ 27%] Building CXX object core/CMakeFiles/dtvcore.dir/psi.cpp.o
+[ 28%] Building CXX object pal/CMakeFiles/pal.dir/pal_http_client.cpp.o
+[ 29%] Building CXX object core/CMakeFiles/dtvcore.dir/psi_parser.cpp.o
+[ 30%] Building CXX object server/common/CMakeFiles/srvcommon.dir/http.cpp.o
+[ 31%] Building CXX object pal/CMakeFiles/pal.dir/pal_logger.cpp.o
+[ 32%] Building CXX object core/CMakeFiles/dtvcore.dir/service_manager.cpp.o
+[ 33%] Building CXX object pal/CMakeFiles/pal.dir/pal_mongoose_log.cpp.o
+[ 34%] Building CXX object pal/CMakeFiles/pal.dir/pal_platform.cpp.o
+[ 35%] Building CXX object server/common/CMakeFiles/srvcommon.dir/log.cpp.o
+[ 36%] Building CXX object pal/CMakeFiles/pal.dir/pal_sdk.cpp.o
+[ 37%] Building CXX object server/common/CMakeFiles/srvcommon.dir/services.cpp.o
+[ 38%] Building CXX object core/CMakeFiles/dtvcore.dir/session_controller.cpp.o
+[ 40%] Building CXX object pal/CMakeFiles/pal.dir/pal_ui_server.cpp.o
+[ 41%] Linking CXX static library libpal.a
+[ 41%] Built target pal
+[ 42%] Building CXX object core/CMakeFiles/dtvcore.dir/task_queue.cpp.o
+[ 43%] Building CXX object core/CMakeFiles/dtvcore.dir/ts_packet.cpp.o
+[ 44%] Building CXX object core/CMakeFiles/dtvcore.dir/ui_api.cpp.o
+[ 45%] Linking CXX static library libsrvcommon.a
+[ 46%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/ca_test.cpp.o
+[ 46%] Built target srvcommon
+[ 47%] Building CXX object pal/CMakeFiles/pal_dump.dir/tools/pal_dump.cpp.o
+[ 48%] Building CXX object server/headend/CMakeFiles/srvheadend.dir/archive.cpp.o
+[ 49%] Building CXX object server/headend/CMakeFiles/srvheadend.dir/head_end.cpp.o
+[ 50%] Linking CXX executable ../bin/pal_dump
+[ 50%] Built target pal_dump
+[ 51%] Building CXX object server/mw/CMakeFiles/srvmw.dir/mw_api.cpp.o
+[ 52%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/clock_logger_test.cpp.o
+[ 53%] Linking CXX static library libsrvmw.a
+[ 53%] Built target srvmw
+[ 54%] Building CXX object server/package/CMakeFiles/package_ts.dir/main.cpp.o
+[ 55%] Linking CXX static library libdtvcore.a
+[ 55%] Built target dtvcore
+[ 56%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/hls_store_test.cpp.o
+[ 57%] Linking CXX executable ../../bin/package_ts
+[ 57%] Built target package_ts
+[ 58%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes/fake_demux.cpp.o
+[ 60%] Building CXX object server/headend/CMakeFiles/srvheadend.dir/rtp_sender.cpp.o
+[ 61%] Linking CXX static library libsrvheadend.a
+[ 61%] Built target srvheadend
+[ 62%] Building CXX object main/CMakeFiles/dtv-middleware.dir/main.cpp.o
+[ 63%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes/fake_hls_store.cpp.o
+[ 64%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/http_client_test.cpp.o
+[ 65%] Linking CXX executable ../bin/dtv-middleware
+[ 65%] Built target dtv-middleware
+[ 66%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/platform_test.cpp.o
+[ 67%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/sdk_test.cpp.o
+[ 68%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes/fake_http_client.cpp.o
+[ 69%] Building CXX object pal/CMakeFiles/pal_tests.dir/tests/ui_server_test.cpp.o
+[ 70%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes/reference_d04.cpp.o
+[ 71%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes_platform_test.cpp.o
+[ 72%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/fakes_test.cpp.o
+[ 73%] Building CXX object server/headend/CMakeFiles/headend.dir/main.cpp.o
+[ 74%] Linking CXX executable ../../bin/headend
+[ 74%] Built target headend
+[ 75%] Building CXX object server/mw/CMakeFiles/mw_server.dir/main.cpp.o
+[ 76%] Linking CXX executable ../bin/pal_tests
+[ 76%] Built target pal_tests
+[ 77%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/headend_client_test.cpp.o
+[ 78%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/hls_packager_test.cpp.o
+[ 80%] Linking CXX executable ../../bin/mw_server
+[ 80%] Built target mw_server
+[ 81%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/hls_test.cpp.o
+[ 82%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/key_manager_test.cpp.o
+[ 83%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/key_test.cpp.o
+[ 84%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/middleware_test.cpp.o
+[ 85%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/psi_builder.cpp.o
+[ 86%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/psi_parser_test.cpp.o
+[ 87%] Building CXX object server/tests/CMakeFiles/server_tests.dir/content_test.cpp.o
+[ 88%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/psi_test.cpp.o
+[ 89%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/service_manager_test.cpp.o
+[ 90%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/session_controller_test.cpp.o
+[ 91%] Building CXX object server/tests/CMakeFiles/server_tests.dir/headend_test.cpp.o
+[ 92%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/session_keys_test.cpp.o
+[ 93%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/task_queue_test.cpp.o
+[ 94%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/ts_builder.cpp.o
+[ 95%] Building CXX object core/CMakeFiles/dtvcore_tests.dir/tests/ui_api_test.cpp.o
+[ 96%] Building CXX object server/tests/CMakeFiles/server_tests.dir/mw_test.cpp.o
+[ 97%] Building CXX object server/tests/CMakeFiles/server_tests.dir/package_test.cpp.o
+[ 98%] Linking CXX executable ../bin/dtvcore_tests
+[ 98%] Built target dtvcore_tests
+[100%] Linking CXX executable ../../bin/server_tests
+[100%] Built target server_tests

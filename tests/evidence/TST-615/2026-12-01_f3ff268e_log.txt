@@ -1,0 +1,26 @@
+LOG excerpt of TST-615, main f3ff268e, 2026-12-01, demo laptop (E3), 20:26:00 - 20:26:40
+--- middleware.log (commands, session states)
+2026-12-01T20:26:09.240 INFO [AL-API] recv command id=54 name=play service_id=svc-1 start=live
+2026-12-01T20:26:09.241 INFO [AL-API] send event session_state session=36 state=stopped reason=null start=1796152800 start_time=1796152800
+2026-12-01T20:26:09.241 INFO [AL-API] send event session_state session=37 state=starting reason=null start=live start_time=null
+2026-12-01T20:26:09.245 INFO [AL-API] send event session_state session=37 state=waiting_stream reason=null start=live start_time=1796153169
+2026-12-01T20:26:10.445 INFO [AL-API] send event session_state session=37 state=playing reason=null start=live start_time=1796153169
+2026-12-01T20:26:17.756 INFO [AL-API] recv command id=55 name=play service_id=svc-1 start=1796153147
+2026-12-01T20:26:17.757 INFO [AL-API] send event session_state session=37 state=stopped reason=null start=live start_time=1796153169
+2026-12-01T20:26:17.757 INFO [AL-API] send event session_state session=38 state=starting reason=null start=1796153147 start_time=null
+2026-12-01T20:26:17.760 INFO [AL-API] send event session_state session=38 state=waiting_stream reason=null start=1796153147 start_time=1796153147
+2026-12-01T20:26:18.959 INFO [AL-API] send event session_state session=38 state=playing reason=null start=1796153147 start_time=1796153147
+2026-12-01T20:26:27.968 INFO [AL-API] recv command id=56 name=play service_id=svc-1 start=live
+2026-12-01T20:26:27.969 INFO [AL-API] send event session_state session=38 state=stopped reason=null start=1796153147 start_time=1796153147
+2026-12-01T20:26:27.969 INFO [AL-API] send event session_state session=39 state=starting reason=null start=live start_time=null
+2026-12-01T20:26:27.971 INFO [AL-API] send event session_state session=39 state=waiting_stream reason=null start=live start_time=1796153187
+2026-12-01T20:26:29.170 INFO [AL-API] send event session_state session=39 state=playing reason=null start=live start_time=1796153187
+--- chromium.log (DIAG key / frame marks)
+DIAG 1796153168951 key 1
+DIAG 1796153169239 key ENTER
+DIAG 1796153170653 frame /hls/37/index.m3u8
+DIAG 1796153177255 key LEFT
+DIAG 1796153179155 frame /hls/38/index.m3u8
+DIAG 1796153187967 key B
+DIAG 1796153189366 frame /hls/39/index.m3u8
+DIAG 1796153196016 key B
