@@ -46,6 +46,19 @@ HeadEnd::HeadEnd(ServiceCatalog catalog, std::map<std::string, std::shared_ptr<c
     rng_.seed(options_.seed != 0 ? options_.seed : (uint64_t{std::random_device{}()} << 32) ^ std::random_device{}());
     udp_fd_ = ::socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
     if (udp_fd_ < 0) throw std::runtime_error(std::string("cannot create the UDP socket: ") + std::strerror(errno));
+    // HLR-20 (TST-625, issue #83): the RTP sending socket is bound to 127.0.0.1 with an ephemeral port.
+    // Unbound, the kernel would bind it to 0.0.0.0 at the first sendto, so that it accepted datagrams
+    // from every interface. Every client is on the loopback (D-12; the AL sends client_host 127.0.0.1).
+    sockaddr_in local{};
+    local.sin_family = AF_INET;
+    local.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    local.sin_port = 0;
+    if (::bind(udp_fd_, reinterpret_cast<const sockaddr*>(&local), sizeof(local)) != 0) {
+        const int error = errno;
+        ::close(udp_fd_);
+        udp_fd_ = -1;
+        throw std::runtime_error(std::string("cannot bind the UDP socket to 127.0.0.1: ") + std::strerror(error));
+    }
     if (options_.start_watchdog) {
         watchdog_ = std::thread([this] {
             std::unique_lock<std::mutex> lock(watchdog_mutex_);
