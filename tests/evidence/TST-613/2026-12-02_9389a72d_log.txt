@@ -1,0 +1,78 @@
+LOG excerpt of TST-613 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), executed by Ivan; system started at 13:36:30 (PRE-2)
+Step 3 was repeated at 13:40 because the screenshot of the first attempt (13:37:51) was taken 24 ms after the first picture and shows no time code; TST-615 ran in between (13:38).
+
+== Keys and first pictures (logs/chromium.log, DIAG marks, local time)
+13:36:56.196 key 2
+13:36:56.521 key ENTER
+13:36:58.782 frame /hls/2/index.m3u8
+13:37:03.375 key E
+13:37:03.870 key LEFT
+13:37:04.227 key ENTER
+13:37:06.489 frame /hls/3/index.m3u8
+13:37:26.670 key E
+13:37:27.199 key LEFT
+13:37:27.700 key LEFT
+13:37:27.731 key LEFT
+13:37:27.763 key LEFT
+13:37:27.795 key LEFT
+13:37:27.826 key LEFT
+13:37:27.857 key LEFT
+13:37:27.888 key LEFT
+13:37:27.921 key LEFT
+13:37:27.952 key LEFT
+13:37:27.983 key LEFT
+13:37:28.014 key LEFT
+13:37:28.045 key LEFT
+13:37:28.077 key LEFT
+13:37:28.108 key LEFT
+13:37:28.139 key LEFT
+13:37:28.170 key LEFT
+13:37:28.201 key LEFT
+13:37:28.232 key LEFT
+13:37:28.263 key LEFT
+13:37:28.294 key LEFT
+13:37:28.326 key LEFT
+13:37:28.357 key LEFT
+13:37:28.388 key LEFT
+13:37:28.420 key LEFT
+13:37:28.452 key LEFT
+13:37:28.483 key LEFT
+13:37:28.514 key LEFT
+13:37:28.546 key LEFT
+13:37:28.577 key LEFT
+13:37:28.607 key LEFT
+13:37:28.638 key LEFT
+13:37:28.670 key LEFT
+13:37:28.701 key LEFT
+13:37:29.626 key ENTER
+13:37:44.978 key ESC
+13:37:45.583 key B
+13:37:47.233 key E
+13:37:47.848 frame /hls/4/index.m3u8
+13:37:48.729 key ENTER
+13:37:50.996 frame /hls/5/index.m3u8
+13:40:02.621 key 2
+13:40:02.875 key ENTER
+13:40:05.143 frame /hls/9/index.m3u8
+13:40:07.422 key E
+13:40:08.188 key ENTER
+13:40:10.449 frame /hls/10/index.m3u8
+13:40:13.971 key E
+13:40:14.722 key ENTER
+13:40:16.984 frame /hls/11/index.m3u8
+
+== play and session_state playing (logs/middleware.log)
+2026-12-02T13:36:56.522 INFO [AL-API] recv command id=5 name=play service_id=svc-2 start=live
+2026-12-02T13:36:57.725 INFO [AL-API] send event session_state session=2 state=playing reason=null start=live start_time=1796215016
+2026-12-02T13:37:04.228 INFO [AL-API] recv command id=7 name=play service_id=svc-2 start=1796214600
+2026-12-02T13:37:05.429 INFO [AL-API] send event session_state session=3 state=playing reason=null start=1796214600 start_time=1796214600
+2026-12-02T13:37:45.583 INFO [AL-API] recv command id=9 name=play service_id=svc-2 start=live
+2026-12-02T13:37:46.785 INFO [AL-API] send event session_state session=4 state=playing reason=null start=live start_time=1796215065
+2026-12-02T13:37:48.730 INFO [AL-API] recv command id=11 name=play service_id=svc-2 start=1796214900
+2026-12-02T13:37:49.931 INFO [AL-API] send event session_state session=5 state=playing reason=null start=1796214900 start_time=1796214900
+2026-12-02T13:40:02.875 INFO [AL-API] recv command id=16 name=play service_id=svc-2 start=live
+2026-12-02T13:40:04.083 INFO [AL-API] send event session_state session=9 state=playing reason=null start=live start_time=1796215202
+2026-12-02T13:40:08.189 INFO [AL-API] recv command id=18 name=play service_id=svc-2 start=1796215200
+2026-12-02T13:40:09.391 INFO [AL-API] send event session_state session=10 state=playing reason=null start=1796215200 start_time=1796215200
+2026-12-02T13:40:14.723 INFO [AL-API] recv command id=20 name=play service_id=svc-2 start=1796215200
+2026-12-02T13:40:15.927 INFO [AL-API] send event session_state session=11 state=playing reason=null start=1796215200 start_time=1796215200

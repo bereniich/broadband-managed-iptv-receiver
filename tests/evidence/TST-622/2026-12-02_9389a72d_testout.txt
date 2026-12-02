@@ -1,0 +1,67 @@
+TESTOUT of TST-622 (Section 5.5.2), main 9389a72d (code of I-5), 2026-12-02, demo laptop (E3), system started with scripts/start.sh --diag at 13:36:30; run by Ivan's coding agent
+Head-end base URL http://127.0.0.1:8081/api/v1/stream (Section 3.3). A first attempt of step 1 at 13:51:11 used the path /start without the base URL (HTTP 404 "unknown path", 0 datagrams on 5005) and is not counted; step 1 was run again at 13:51:53, after step 2, which does not affect it (P3 only).
+
+== step 1 13:51:53.176
+start svc-1 T=now-7300 (1796208613):
+{"error":{"code":"OUT_OF_ARCHIVE","message":"start is before the archive window"}} HTTP 400
+start svc-9 live:
+{"error":{"code":"SERVICE_NOT_FOUND","message":"unknown service_id"}} HTTP 404
+rtp_capture 5005 (3 s):
+datagrams=0
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=-
+first_datagram_pids=-
+first_arrival_ms=-
+last_arrival_ms=-
+bitrate_last_10s_mbps=0.000
+ts_sync_errors=0
+ts_bytes=0
+
+
+== step 2: SIGKILL to P2 (dtv-middleware, pid 81700) at 13:51:14.980 (1796215874980), while svc-1 played (head-end session hs-000053)
+The receiver started at once could not bind UDP 5004 (still held by P2 until the kill), so tests/tools/rtp_capture.py --port 5004 --seconds 15 ran from 13:51:21.230 to 13:51:36.270:
+datagrams=2831
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=7
+first_datagram_pids=256
+first_arrival_ms=1796215881255
+last_arrival_ms=1796215889768
+bitrate_last_10s_mbps=3.501
+ts_sync_errors=0
+ts_bytes=3725596
+last datagram 14788 ms after the kill (limit 16 000 ms); no datagram in the following 6.5 s; head-end: last keepalive 13:51:14.731, session expired 13:51:29.771
+
+== step 3: /start svc-3 live, client_port 5005, rtp_capture.py --seconds 5 --out, then /stop
+start svc-3 live: {"session_id":"hs-000054","service_id":"svc-3","start_time":1796215916,"ssrc":12347,"payload_type":33}
+datagrams=1504
+invalid=0
+sequence_gaps=0
+late_or_duplicate=0
+first_datagram_ts_packets=2
+first_datagram_pids=0,4096
+first_arrival_ms=1796215916523
+last_arrival_ms=1796215921235
+bitrate_last_10s_mbps=3.355
+ts_sync_errors=0
+ts_bytes=1976444
+stop hs-000054: {"stopped":true} HTTP 200
+ffprobe -show_entries program=program_num,pmt_pid:stream=id,codec_tag_string:
+program|program_num=1|pmt_pid=4096|stream|index=0|codec_type=video|codec_tag_string=[27][0][0][0]|id=0x100
+stream|index=1|codec_type=audio|codec_tag_string=[15][0][0][0]|id=0x101
+
+stream|index=0|codec_type=video|codec_tag_string=[27][0][0][0]|id=0x100
+stream|index=1|codec_type=audio|codec_tag_string=[15][0][0][0]|id=0x101
+packet scan (PID, payload size class, transport_scrambling_control):
+(0, 'payload>=16', '00') 55
+(17, 'payload>=16', '00') 9
+(256, 'payload<16', '00') 5
+(256, 'payload>=16', '10') 7231
+(257, 'payload<16', '00') 1
+(257, 'payload>=16', '10') 426
+(4096, 'payload>=16', '00') 55
+(8191, 'payload>=16', '00') 2692
+-> every packet of PIDs 256 and 257 with >= 16 payload bytes has '10' (7 231 and 426); PAT, PMT and SDT '00'

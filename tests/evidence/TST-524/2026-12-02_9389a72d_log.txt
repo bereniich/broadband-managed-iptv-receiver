@@ -1,0 +1,49 @@
+--- logs/middleware.log ---
+2026-12-02T13:01:51.732 INFO [PAL-WS] listening on http://127.0.0.1:8090/ webui_dir=webui hls_dir=/tmp/m15-hls
+2026-12-02T13:01:51.732 INFO [AL-MAIN] started with middleware/main/middleware.json
+2026-12-02T13:01:51.733 INFO [AL-SVC] services loaded count=4
+2026-12-02T13:01:51.733 INFO [AL-SVC] mw reachable=true
+2026-12-02T13:01:51.733 INFO [AL-API] send event mw_status reachable=true
+2026-12-02T13:01:51.735 INFO [AL-SVC] service info cached service=svc-2
+2026-12-02T13:01:51.735 INFO [AL-SVC] service info cached service=svc-4
+2026-12-02T13:01:51.735 INFO [AL-SVC] service info cached service=svc-3
+2026-12-02T13:01:51.735 INFO [AL-SVC] service info cached service=svc-1
+2026-12-02T13:01:51.748 INFO [PAL-WS] control client 9 connected
+2026-12-02T13:01:51.748 INFO [AL-API] client 9 connected
+2026-12-02T13:01:51.749 INFO [AL-API] recv command id=1 name=play service_id=svc-2 start=1796212500
+2026-12-02T13:01:51.749 INFO [AL-SES] play service=svc-2 start=1796212500 session=1 generation=1
+2026-12-02T13:01:51.749 DEBUG [AL-API] send response id=1 ok=true
+2026-12-02T13:01:51.749 INFO [AL-SES] state starting session=1 generation=1
+2026-12-02T13:01:51.749 INFO [AL-API] send event session_state session=1 state=starting reason=null start=1796212500 start_time=null
+2026-12-02T13:01:51.749 INFO [HAL-TUN] tuned 127.0.0.1:5004 ssrc=4265261577 SO_RCVBUF requested 1048576 effective 2097152
+2026-12-02T13:01:51.751 INFO [AL-SES] tuner Locked session=1 generation=1
+2026-12-02T13:01:51.751 INFO [AL-PSI] PAT program=1 pmt_pid=4096 session=1 generation=1
+2026-12-02T13:01:51.751 INFO [AL-HEC] start ok session=1 headend_session=hs-000001 ssrc=4265261577 start_time=1796212500
+2026-12-02T13:01:51.751 INFO [AL-SES] state starting -> waiting_stream session=1 generation=1
+2026-12-02T13:01:51.751 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:01:51.851 INFO [AL-PSI] PMT pcr_pid=256 video=256/0x1B audio=257/0x0F session=1 generation=1
+2026-12-02T13:01:51.851 INFO [AL-API] send event stream_info session=1 program=1 pmt_pid=4096 pcr_pid=256 video=256 audio=257
+2026-12-02T13:01:51.951 INFO [AL-DSC] protection clear session=1 generation=1
+2026-12-02T13:01:52.951 INFO [AL-OUT] segment seg-0.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:52.951 INFO [AL-SES] state waiting_stream -> playing session=1 generation=1
+2026-12-02T13:01:52.951 INFO [AL-API] send event session_state session=1 state=playing reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:01:53.950 INFO [AL-OUT] segment seg-1.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:54.951 INFO [AL-OUT] segment seg-2.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:55.950 INFO [AL-OUT] segment seg-3.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:56.752 DEBUG [AL-HEC] keepalive ok headend_session=hs-000001
+2026-12-02T13:01:56.952 INFO [AL-OUT] segment seg-4.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:57.950 INFO [AL-OUT] segment seg-5.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:58.952 INFO [AL-OUT] segment seg-6.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:59.951 INFO [AL-OUT] segment seg-7.ts duration=1.000 session=1 generation=1
+2026-12-02T13:01:59.975 INFO [PAL-WS] control client 9 disconnected
+2026-12-02T13:01:59.975 INFO [AL-API] client 9 disconnected
+--- logs/headend.log ---
+2026-12-02T13:01:51.751 INFO [SRV-HEC] start session_id=hs-000001 service=svc-2 start=1796212500 client=127.0.0.1:5004 ssrc=4265261577 start_time=1796212500 offset=131250132
+2026-12-02T13:01:51.751 INFO [SRV-RTP] send session_id=hs-000001 to 127.0.0.1:5004 from offset=131250132 content time 299.999
+2026-12-02T13:01:56.752 INFO [SRV-HEC] keepalive session_id=hs-000001
+--- logs/mw_server.log ---
+2026-12-02T13:01:51.733 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-02T13:01:51.734 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-02T13:01:51.734 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-02T13:01:51.735 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-02T13:01:51.735 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200

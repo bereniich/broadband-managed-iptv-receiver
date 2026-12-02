@@ -1,0 +1,22 @@
+TESTOUT of TST-159 (Section 5.1.6)
+Command: python3 middleware/core/tests/tst159_portability.py
+Commit: 9389a72d (main)  Date: 2026-12-02  Environment: Ubuntu 24.04.4 LTS, GCC 13.3.0, GoogleTest 1.14.0, FFmpeg 6.1.1-3ubuntu5
+
+Output:
+TST-159 portability check (Section 5.3.2; NFR-09, R3)
+command:     python3 middleware/core/tests/tst159_portability.py
+commit:      9389a72d323faac5440c260deefd0384a8e01109
+environment: Ubuntu 24.04.4 LTS; cmake version 3.28.3; g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; Python 3.12.3
+build dir:   /tmp/tst159-u1q4ais2 (empty at the start)
+TST-159 step 1: PASS cmake configure of middleware/ in the empty build directory
+TST-159 step 1: PASS build of the target dtvcore_tests (0 compiler warning(s))
+TST-159 step 1: PASS dtvcore_tests: 152 of 152 tests passed (exit code 0)
+TST-159 step 2: PASS CMake file API lists dtvcore_tests and dtvcore
+TST-159 step 2: PASS dtvcore_tests depends on targets ['dtvcore'] (expected: dtvcore only)
+TST-159 step 2: PASS dtvcore: STATIC_LIBRARY, depends on targets [], links [] (expected: nothing)
+TST-159 step 2: PASS dtvcore_tests links ['libdtvcore.a', 'libgtest_main.a', 'libgtest.a'] (expected: only dtvcore and GoogleTest)
+TST-159 step 2: PASS dtvcore include directories ['middleware/core/', 'middleware/include/', 'third_party/nlohmann/']
+TST-159 step 2: PASS dtvcore_tests include directories ['middleware/core/', 'middleware/core/tests/', 'middleware/include/', 'third_party/nlohmann/']
+TST-159 step 2: PASS middleware/include/ holds only pal/: ['pal/ca_sdk.hpp', 'pal/platform.hpp']
+TST-159 step 3: PASS search of middleware/core/ (83 files) for the four patterns of TST-159: 0 match(es)
+TST-159 passed

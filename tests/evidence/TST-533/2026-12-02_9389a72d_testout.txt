@@ -1,0 +1,32 @@
+TESTOUT of TST-533 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 533 --evidence
+Commit: 9389a72d  Date: 2026-12-02  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS contract_check.py --spec-examples (the JSON examples of Section 3): checked 13 input(s), 0 error(s)
+     SPECIFICATION.md:1114 (3.5): skipped (not a contract of the receiver)
+PASS contract_check.py --kind he_error on 5 response file(s) of the fake HTTP client: checked 5 input(s), 0 error(s)
+PASS contract_check.py --kind he_keepalive on 1 response file(s) of the fake HTTP client: checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind he_start on 1 response file(s) of the fake HTTP client: checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind he_stop on 1 response file(s) of the fake HTTP client: checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind mw_epg on 1 response file(s) of the fake HTTP client: checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind mw_error on 3 response file(s) of the fake HTTP client: checked 3 input(s), 0 error(s)
+PASS contract_check.py --kind mw_service_info on 4 response file(s) of the fake HTTP client: checked 4 input(s), 0 error(s)
+PASS contract_check.py --kind mw_services on 1 response file(s) of the fake HTTP client: checked 1 input(s), 0 error(s)
+     recorded services: HTTP 200
+     recorded service-svc-1: HTTP 200
+     recorded service-svc-2: HTTP 200
+     recorded service-svc-3: HTTP 200
+     recorded service-svc-4: HTTP 200
+     recorded epg: HTTP 200
+     recorded start: HTTP 200
+     recorded keepalive: HTTP 200
+     recorded stop: HTTP 200
+     recorded stop-again: HTTP 404
+PASS contract_check.py --kind he_error on 1 recorded response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind he_keepalive on 1 recorded response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind he_start on 1 recorded response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind he_stop on 1 recorded response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind mw_epg on 1 recorded response(s): checked 1 input(s), 0 error(s)
+PASS contract_check.py --kind mw_service_info on 4 recorded response(s): checked 4 input(s), 0 error(s)
+PASS contract_check.py --kind mw_services on 1 recorded response(s): checked 1 input(s), 0 error(s)
+Status: passed

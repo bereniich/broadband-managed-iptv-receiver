@@ -1,0 +1,23 @@
+TESTOUT of TST-105 (Section 5.1.6)
+Command: build/bin/dtvcore_tests --gtest_filter='Tst105.*' --gtest_color=no
+Commit: 9389a72d (main)  Date: 2026-12-02  Environment: Ubuntu 24.04.4 LTS, GCC 13.3.0, GoogleTest 1.14.0, FFmpeg 6.1.1-3ubuntu5
+
+Test functions of TST-105:
+[==========] Running 13 tests from 1 test suite.
+[       OK ] Tst105.FakeDemuxSectionAssembly (0 ms)
+[       OK ] Tst105.FakeDemuxFilterLifecycle (0 ms)
+[       OK ] Tst105.TsFiltersAfterKey (0 ms)
+[       OK ] Tst105.PacketsForwardedInOrder (0 ms)
+[ RUN      ] Tst105.DscGenerationCloseAndFailure
+[       OK ] Tst105.DscGenerationCloseAndFailure (0 ms)
+[       OK ] Tst105.SectionFilterCallsAndRepetitions (0 ms)
+[       OK ] Tst105.AltPidStructureFromSections (0 ms)
+[       OK ] Tst105.VersionChangeIgnored (0 ms)
+[       OK ] Tst105.OldGenerationAndCloseDiscard (0 ms)
+[ RUN      ] Tst105.OpenFilterFailure
+[       OK ] Tst105.OpenFilterFailure (0 ms)
+[       OK ] Tst105.ContentFiles (76 ms)
+[       OK ] Tst105.FullFilterOrder (5 ms)
+[       OK ] Tst105.FullFilterOrderContent (156 ms)
+[==========] 13 tests from 1 test suite ran. (239 ms total)
+[  PASSED  ] 13 tests.

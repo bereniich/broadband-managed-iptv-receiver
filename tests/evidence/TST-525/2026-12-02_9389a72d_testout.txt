@@ -1,0 +1,39 @@
+TESTOUT of TST-525 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 525 --evidence
+Commit: 9389a72d  Date: 2026-12-02  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS 1: play svc-3 1796212500 -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 1}, 'type': 'response'})
+PASS 1: key_required no_key, start = T = 1796212500 ({'error': None, 'playing_since': None, 'protected': True, 'reason': 'no_key', 'service_id': 'svc-3', 'session': 1, 'start': 1796212500, 'start_time': 1796212500, 'state': 'key_required'})
+PASS 1: head-end log shows /stop for hs-000002
+PASS 2: set_key svc-3 0011… -> ok
+PASS 2: validating_key, then key_required key_rejected (['starting', 'waiting_stream', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'key_required'])
+     TST-525 measured: key_rejected 201 ms after the first Locked of the attempt (limit 3 000 ms, NFR-03)
+PASS 2: key_required key_rejected at most 3 s after the first RTP data of the attempt (middleware log)
+PASS 1, 2: no segment file and no playlist at any of 25 listings every 50 ms ([])
+     waiting 60 s (step 3)
+PASS 3: set_key svc-3 3A7F… -> ok
+PASS 3: starting ... playing with start = start_time = T (['starting', 'waiting_stream', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'playing'], 1796212500 / 1796212500)
+PASS 3: hls_check.py: 0 errors (exit code 0)
+PASS PNG of seg-0.ts written
+     PHOTO to inspect: /tmp/run_mw-10y31y71/tst525-svc-3.png must show the time code 05:00 (T mod 600) +/- 1 s, not 06:00 (T + 60), and "Premium One"
+PASS 4: play svc-3 live -> {"session": n} ({'id': 4, 'ok': True, 'result': {'session': 2}, 'type': 'response'})
+PASS 4: svc-3 live plays without key_required (['starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS 5: play svc-4 live -> {"session": n} ({'id': 5, 'ok': True, 'result': {'session': 3}, 'type': 'response'})
+PASS 5: set_key svc-4 3A7F… -> ok
+PASS 5: K3 for svc-4 rejected (['starting', 'waiting_stream', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'key_required'])
+PASS 5: set_key svc-4 C04E… -> ok
+PASS 5: K4 for svc-4 accepted, playing (['starting', 'waiting_stream', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'key_required', 'starting', 'waiting_stream', 'validating_key', 'playing'])
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed pending the PHOTO inspection
+
+--- hls_check session 1 ---
+1796212984097 seg-0.ts duration 1.039 size 353064 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame /tmp/run_mw-10y31y71/hls-1/seg-0.png
+1796212985595 seg-1.ts duration 1.961 size 611752 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212986542 seg-2.ts duration 1.000 size 338400 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212987530 seg-3.ts duration 1.000 size 369232 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212988532 seg-4.ts duration 1.000 size 377880 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212989546 seg-5.ts duration 1.000 size 381640 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212990542 seg-6.ts duration 1.000 size 337460 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796212991519 seg-7.ts duration 1.000 size 237632 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/1: 199 samples, at most 8 segment files, playlist file seen
+PASS: 17 playlist loads, 8 segments checked, at most 6 listed, 0 discontinuities, discontinuity sequence up to 0, 0 error(s)
