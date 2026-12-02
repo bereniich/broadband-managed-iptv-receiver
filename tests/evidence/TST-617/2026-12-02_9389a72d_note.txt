@@ -1,0 +1,7 @@
+NOTE of TST-617 (Section 5.1.6), 2026-12-02, main 9389a72d, development machine (not E3), reference set of E3
+(films of specification 1.8) copied, sha256sum -c OK.
+"Premium One" (svc-3, decrypted with K3) in ARCHIVE from 12:45:00, watched for about 30 s before pressing I,
+kiosk mode, laptop speakers.
+Observation: picture and sound without any disturbance: no visible corruption, no stutter, no break of the sound;
+the burned-in time code ran on from the selected time (05:00 -> 05:32).
+Signed: Smilja Krulj, 2026-12-02

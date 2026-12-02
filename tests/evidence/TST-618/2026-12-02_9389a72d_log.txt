@@ -1,0 +1,209 @@
+LOG of TST-618 (Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk), started fresh (no key stored, PRE-2); reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files; screen recorded with the GNOME screen recorder from 13:01:47 to 13:06:30 (the recording is kept locally, not committed; its luma per frame is in ..._recording_luma.csv).
+T = start of the previous event of svc-3 = 1796212500 (12:55:00 local, T mod 600 = 300, "Premium Evening"). Keys appear only masked (KX 0011…, K3 3A7F…, K4 C04E…).
+
+--- logs/middleware.log (excerpt, sessions 2 and 3)
+2026-12-02T13:01:39.832 INFO [AL-API] recv command id=4 name=play service_id=svc-1 start=live
+2026-12-02T13:02:00.183 INFO [AL-API] recv command id=6 name=play service_id=svc-3 start=1796212500
+2026-12-02T13:02:00.185 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796212500 start_time=null
+2026-12-02T13:02:00.189 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:02:00.189 INFO [AL-SES] tuner Locked session=2 generation=2
+2026-12-02T13:02:00.389 INFO [AL-DSC] protection protected key_set=false session=2 generation=2
+2026-12-02T13:02:00.390 INFO [AL-API] send event session_state session=2 state=key_required reason=no_key start=1796212500 start_time=1796212500
+2026-12-02T13:02:26.693 INFO [AL-API] recv command id=7 name=set_key key=0011… service_id=svc-3
+2026-12-02T13:02:26.693 INFO [AL-DSC] key stored service=svc-3 key=0011…
+2026-12-02T13:02:26.693 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796212500 start_time=null
+2026-12-02T13:02:26.694 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:02:26.694 INFO [AL-SES] tuner Locked session=2 generation=3
+2026-12-02T13:02:26.895 INFO [AL-DSC] protection protected key_set=true session=2 generation=3
+2026-12-02T13:02:26.895 INFO [AL-API] send event session_state session=2 state=validating_key reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:02:26.895 INFO [AL-DSC] key rejected service=svc-3 key=0011… session=2 generation=3
+2026-12-02T13:02:26.895 INFO [AL-DSC] key discarded service=svc-3
+2026-12-02T13:02:26.896 INFO [AL-API] send event session_state session=2 state=key_required reason=key_rejected start=1796212500 start_time=1796212500
+2026-12-02T13:04:24.740 INFO [AL-API] recv command id=8 name=set_key key=3A7F… service_id=svc-3
+2026-12-02T13:04:24.740 INFO [AL-DSC] key stored service=svc-3 key=3A7F…
+2026-12-02T13:04:24.740 INFO [AL-API] send event session_state session=2 state=starting reason=null start=1796212500 start_time=null
+2026-12-02T13:04:24.741 INFO [AL-API] send event session_state session=2 state=waiting_stream reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:04:24.741 INFO [AL-SES] tuner Locked session=2 generation=4
+2026-12-02T13:04:24.942 INFO [AL-DSC] protection protected key_set=true session=2 generation=4
+2026-12-02T13:04:24.942 INFO [AL-API] send event session_state session=2 state=validating_key reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:04:25.212 INFO [AL-DSC] key accepted service=svc-3 key=3A7F… session=2 generation=4
+2026-12-02T13:04:25.980 INFO [AL-API] send event session_state session=2 state=playing reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:04:51.500 INFO [AL-API] recv command id=9 name=play service_id=svc-4 start=live
+2026-12-02T13:04:51.502 INFO [AL-API] send event session_state session=2 state=stopped reason=null start=1796212500 start_time=1796212500
+2026-12-02T13:04:51.502 INFO [AL-API] send event session_state session=3 state=starting reason=null start=live start_time=null
+2026-12-02T13:04:51.506 INFO [AL-API] send event session_state session=3 state=waiting_stream reason=null start=live start_time=1796213091
+2026-12-02T13:04:51.506 INFO [AL-SES] tuner Locked session=3 generation=5
+2026-12-02T13:04:51.706 INFO [AL-DSC] protection protected key_set=false session=3 generation=5
+2026-12-02T13:04:51.707 INFO [AL-API] send event session_state session=3 state=key_required reason=no_key start=live start_time=1796213091
+2026-12-02T13:05:35.731 INFO [AL-API] recv command id=10 name=set_key key=3A7F… service_id=svc-4
+2026-12-02T13:05:35.731 INFO [AL-DSC] key stored service=svc-4 key=3A7F…
+2026-12-02T13:05:35.731 INFO [AL-API] send event session_state session=3 state=starting reason=null start=live start_time=null
+2026-12-02T13:05:35.734 INFO [AL-API] send event session_state session=3 state=waiting_stream reason=null start=live start_time=1796213135
+2026-12-02T13:05:35.734 INFO [AL-SES] tuner Locked session=3 generation=6
+2026-12-02T13:05:35.934 INFO [AL-DSC] protection protected key_set=true session=3 generation=6
+2026-12-02T13:05:35.934 INFO [AL-API] send event session_state session=3 state=validating_key reason=null start=live start_time=1796213135
+2026-12-02T13:05:35.934 INFO [AL-DSC] key rejected service=svc-4 key=3A7F… session=3 generation=6
+2026-12-02T13:05:35.934 INFO [AL-DSC] key discarded service=svc-4
+2026-12-02T13:05:35.934 INFO [AL-API] send event session_state session=3 state=key_required reason=key_rejected start=live start_time=1796213135
+2026-12-02T13:06:22.353 INFO [AL-API] recv command id=11 name=set_key key=C04E… service_id=svc-4
+2026-12-02T13:06:22.353 INFO [AL-DSC] key stored service=svc-4 key=C04E…
+2026-12-02T13:06:22.353 INFO [AL-API] send event session_state session=3 state=starting reason=null start=live start_time=null
+2026-12-02T13:06:22.355 INFO [AL-API] send event session_state session=3 state=waiting_stream reason=null start=live start_time=1796213182
+2026-12-02T13:06:22.355 INFO [AL-SES] tuner Locked session=3 generation=7
+2026-12-02T13:06:22.555 INFO [AL-DSC] protection protected key_set=true session=3 generation=7
+2026-12-02T13:06:22.555 INFO [AL-API] send event session_state session=3 state=validating_key reason=null start=live start_time=1796213182
+2026-12-02T13:06:22.871 INFO [AL-DSC] key accepted service=svc-4 key=C04E… session=3 generation=7
+2026-12-02T13:06:23.554 INFO [AL-API] send event session_state session=3 state=playing reason=null start=live start_time=1796213182
+2026-12-02T13:06:39.960 INFO [AL-API] send event session_state session=3 state=stopped reason=null start=live start_time=1796213182
+
+--- tests/acceptance/log_timing.py t_reject --limit-ms 3000
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_reject,1,2026-12-02T13:02:26.694,2026-12-02T13:02:26.896,202,3000,yes,session=2 generation=3
+t_reject,2,2026-12-02T13:05:35.734,2026-12-02T13:05:35.934,200,3000,yes,session=3 generation=6
+t_reject,limit check,,,202,3000,2 of 2,required 2: PASS
+
+--- logs/chromium.log (DIAG key and frame marks)
+DIAG 1796212902263 13:01:42.263 frame /hls/1/index.m3u8
+DIAG 1796212914479 13:01:54.479 key E
+DIAG 1796212915412 13:01:55.412 key DOWN
+DIAG 1796212915670 13:01:55.670 key DOWN
+DIAG 1796212917175 13:01:57.175 key LEFT
+DIAG 1796212920182 13:02:00.182 key ENTER
+DIAG 1796212927246 13:02:07.246 key •
+DIAG 1796212927375 13:02:07.375 key •
+DIAG 1796212927954 13:02:07.954 key •
+DIAG 1796212928067 13:02:08.067 key •
+DIAG 1796212928378 13:02:08.378 key •
+DIAG 1796212928507 13:02:08.507 key •
+DIAG 1796212928818 13:02:08.818 key •
+DIAG 1796212928968 13:02:08.968 key •
+DIAG 1796212929309 13:02:09.309 key •
+DIAG 1796212929484 13:02:09.484 key •
+DIAG 1796212929836 13:02:09.836 key •
+DIAG 1796212930095 13:02:10.095 key •
+DIAG 1796212930405 13:02:10.405 key •
+DIAG 1796212930659 13:02:10.659 key •
+DIAG 1796212930984 13:02:10.984 key •
+DIAG 1796212931269 13:02:11.269 key •
+DIAG 1796212931558 13:02:11.558 key •
+DIAG 1796212931859 13:02:11.859 key •
+DIAG 1796212932194 13:02:12.194 key •
+DIAG 1796212932453 13:02:12.453 key •
+DIAG 1796212932934 13:02:12.934 key •
+DIAG 1796212933147 13:02:13.147 key •
+DIAG 1796212933684 13:02:13.684 key •
+DIAG 1796212933895 13:02:13.895 key •
+DIAG 1796212934285 13:02:14.285 key •
+DIAG 1796212934505 13:02:14.505 key •
+DIAG 1796212935116 13:02:15.116 key •
+DIAG 1796212935318 13:02:15.318 key •
+DIAG 1796212935726 13:02:15.726 key •
+DIAG 1796212935964 13:02:15.964 key •
+DIAG 1796212936362 13:02:16.362 key •
+DIAG 1796212936605 13:02:16.605 key •
+DIAG 1796212946691 13:02:26.691 key ENTER
+DIAG 1796213028087 13:03:48.087 key •
+DIAG 1796213028691 13:03:48.691 key •
+DIAG 1796213029932 13:03:49.932 key •
+DIAG 1796213030708 13:03:50.708 key •
+DIAG 1796213031577 13:03:51.577 key •
+DIAG 1796213033003 13:03:53.003 key •
+DIAG 1796213034265 13:03:54.265 key •
+DIAG 1796213035542 13:03:55.542 key •
+DIAG 1796213036623 13:03:56.623 key •
+DIAG 1796213037636 13:03:57.636 key •
+DIAG 1796213038574 13:03:58.574 key •
+DIAG 1796213039601 13:03:59.601 key •
+DIAG 1796213041183 13:04:01.183 key •
+DIAG 1796213042439 13:04:02.439 key •
+DIAG 1796213043546 13:04:03.546 key •
+DIAG 1796213044482 13:04:04.482 key •
+DIAG 1796213045526 13:04:05.526 key •
+DIAG 1796213046488 13:04:06.488 key •
+DIAG 1796213047528 13:04:07.528 key •
+DIAG 1796213048236 13:04:08.236 key •
+DIAG 1796213049116 13:04:09.116 key •
+DIAG 1796213050201 13:04:10.201 key •
+DIAG 1796213052668 13:04:12.668 key •
+DIAG 1796213053433 13:04:13.433 key •
+DIAG 1796213054257 13:04:14.257 key •
+DIAG 1796213055760 13:04:15.760 key •
+DIAG 1796213057048 13:04:17.048 key •
+DIAG 1796213058326 13:04:18.326 key •
+DIAG 1796213059815 13:04:19.815 key •
+DIAG 1796213061067 13:04:21.067 key •
+DIAG 1796213062334 13:04:22.334 key •
+DIAG 1796213063668 13:04:23.668 key •
+DIAG 1796213064739 13:04:24.739 key ENTER
+DIAG 1796213067109 13:04:27.109 frame /hls/2/index.m3u8
+DIAG 1796213090544 13:04:50.544 key 4
+DIAG 1796213091497 13:04:51.497 key ENTER
+DIAG 1796213101115 13:05:01.115 key •
+DIAG 1796213101652 13:05:01.652 key •
+DIAG 1796213102728 13:05:02.728 key •
+DIAG 1796213103270 13:05:03.270 key •
+DIAG 1796213104036 13:05:04.036 key •
+DIAG 1796213104838 13:05:04.838 key •
+DIAG 1796213106301 13:05:06.301 key •
+DIAG 1796213107682 13:05:07.682 key •
+DIAG 1796213108669 13:05:08.669 key •
+DIAG 1796213109948 13:05:09.948 key •
+DIAG 1796213110660 13:05:10.660 key •
+DIAG 1796213111648 13:05:11.648 key •
+DIAG 1796213112837 13:05:12.837 key •
+DIAG 1796213113478 13:05:13.478 key •
+DIAG 1796213114264 13:05:14.264 key •
+DIAG 1796213114983 13:05:14.983 key •
+DIAG 1796213115997 13:05:15.997 key •
+DIAG 1796213116855 13:05:16.855 key •
+DIAG 1796213117957 13:05:17.957 key •
+DIAG 1796213118691 13:05:18.691 key •
+DIAG 1796213119378 13:05:19.378 key •
+DIAG 1796213119890 13:05:19.890 key •
+DIAG 1796213121529 13:05:21.529 key •
+DIAG 1796213122647 13:05:22.647 key •
+DIAG 1796213123407 13:05:23.407 key •
+DIAG 1796213124488 13:05:24.488 key •
+DIAG 1796213125486 13:05:25.486 key •
+DIAG 1796213126504 13:05:26.504 key •
+DIAG 1796213127114 13:05:27.114 key •
+DIAG 1796213128469 13:05:28.469 key •
+DIAG 1796213129767 13:05:29.767 key •
+DIAG 1796213130460 13:05:30.460 key •
+DIAG 1796213135729 13:05:35.729 key ENTER
+DIAG 1796213144912 13:05:44.912 key •
+DIAG 1796213145666 13:05:45.666 key •
+DIAG 1796213146096 13:05:46.096 key •
+DIAG 1796213147879 13:05:47.879 key •
+DIAG 1796213149053 13:05:49.053 key •
+DIAG 1796213150036 13:05:50.036 key •
+DIAG 1796213151143 13:05:51.143 key •
+DIAG 1796213151928 13:05:51.928 key •
+DIAG 1796213152920 13:05:52.920 key •
+DIAG 1796213153965 13:05:53.965 key •
+DIAG 1796213154663 13:05:54.663 key •
+DIAG 1796213155867 13:05:55.867 key •
+DIAG 1796213156902 13:05:56.902 key •
+DIAG 1796213158226 13:05:58.226 key •
+DIAG 1796213159244 13:05:59.244 key •
+DIAG 1796213160309 13:06:00.309 key •
+DIAG 1796213161343 13:06:01.343 key •
+DIAG 1796213162528 13:06:02.528 key •
+DIAG 1796213163655 13:06:03.655 key •
+DIAG 1796213164782 13:06:04.782 key •
+DIAG 1796213165987 13:06:05.987 key •
+DIAG 1796213167026 13:06:07.026 key •
+DIAG 1796213168096 13:06:08.096 key •
+DIAG 1796213169192 13:06:09.192 key •
+DIAG 1796213170124 13:06:10.124 key •
+DIAG 1796213170940 13:06:10.940 key •
+DIAG 1796213171995 13:06:11.995 key •
+DIAG 1796213172827 13:06:12.827 key •
+DIAG 1796213174021 13:06:14.021 key •
+DIAG 1796213175164 13:06:15.164 key •
+DIAG 1796213176028 13:06:16.028 key •
+DIAG 1796213177063 13:06:17.063 key •
+DIAG 1796213182352 13:06:22.352 key ENTER
+DIAG 1796213184696 13:06:24.696 frame /hls/3/index.m3u8

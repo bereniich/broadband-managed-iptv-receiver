@@ -1,0 +1,63 @@
+{
+ "services": [
+  {
+   "service_id": "svc-1",
+   "number": 1,
+   "name": "Demo One",
+   "protected": false
+  },
+  {
+   "service_id": "svc-2",
+   "number": 2,
+   "name": "Demo Two",
+   "protected": false
+  },
+  {
+   "service_id": "svc-3",
+   "number": 3,
+   "name": "Premium One",
+   "protected": true
+  },
+  {
+   "service_id": "svc-4",
+   "number": 4,
+   "name": "Premium Two",
+   "protected": true
+  },
+  {
+   "service_id": "",
+   "number": 5,
+   "name": "Empty Id",
+   "protected": false
+  },
+  {
+   "service_id": "svc-n0",
+   "number": 0,
+   "name": "Number Zero",
+   "protected": false
+  },
+  {
+   "service_id": "svc-n1000",
+   "number": 1000,
+   "name": "Number Thousand",
+   "protected": false
+  },
+  {
+   "service_id": "svc-dup",
+   "number": 3,
+   "name": "Duplicate Number",
+   "protected": false
+  },
+  {
+   "service_id": "svc-noname",
+   "number": 7,
+   "protected": false
+  },
+  {
+   "service_id": "svc-yes",
+   "number": 8,
+   "name": "Protected Yes",
+   "protected": "yes"
+  }
+ ]
+}

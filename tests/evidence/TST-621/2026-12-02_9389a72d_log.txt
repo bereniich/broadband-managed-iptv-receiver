@@ -1,0 +1,28 @@
+LOG of TST-621 (Section 5.5.2)
+Commit: 9389a72d (main)  Date: 2026-12-02  Executed by: Smilja Krulj
+Environment: development machine (Ubuntu 26.04.1 LTS, Wayland, 3072x1920), not E3; scripts/start.sh --diag (Chromium snap 158, kiosk); reference set of E3 copied, sha256sum -c content/SHA256SUMS OK for all 10 files.
+
+--- step 1: content/services.json vs curl http://127.0.0.1:8080/api/v1/services (13:16:25)
+response: {"services":[{"service_id":"svc-1","number":1,"name":"Demo One","protected":false},{"service_id":"svc-2","number":2,"name":"Demo Two","protected":false},{"service_id":"svc-3","number":3,"name":"Premium One","protected":true},{"service_id":"svc-4","number":4,"name":"Premium Two","protected":true}]}
+svc-1: services.json (1, 'Demo One', False) programs ['News at Nine', 'Weather Today']; GET /services (1, 'Demo One', False) -> equal
+svc-2: services.json (2, 'Demo Two', False) programs ['Science Hour', 'Nature Walk']; GET /services (2, 'Demo Two', False) -> equal
+svc-3: services.json (3, 'Premium One', True) programs ['Premium Morning', 'Premium Evening']; GET /services (3, 'Premium One', True) -> equal
+svc-4: services.json (4, 'Premium Two', True) programs ['Cinema Classic', 'Late Movie']; GET /services (4, 'Premium Two', True) -> equal
+--- GET /api/v1/epg (now +/- 600 s): titles per event start (local time); titles alternate between the two programs of services.json
+svc-1 13:05 Weather Today, 13:10 News at Nine, 13:15 Weather Today, 13:20 News at Nine, 13:25 Weather Today
+svc-2 13:05 Nature Walk, 13:10 Science Hour, 13:15 Nature Walk, 13:20 Science Hour, 13:25 Nature Walk
+svc-3 13:05 Premium Evening, 13:10 Premium Morning, 13:15 Premium Evening, 13:20 Premium Morning, 13:25 Premium Evening
+svc-4 13:05 Late Movie, 13:10 Cinema Classic, 13:15 Late Movie, 13:20 Cinema Classic, 13:25 Late Movie
+
+--- step 1 on screen: EPG opened at 13:16:35 (photo 1): 1 Demo One 13:10 News at Nine, 13:15 Weather Today, 13:20 News at Nine; 2 Demo Two Science Hour / Nature Walk; 3 Premium One Premium Morning / Premium Evening; 4 Premium Two Cinema Classic / Late Movie - the names, numbers and titles of services.json and of GET /services and /epg.
+--- step 2: info dialog (I) at three moments at least 2 min apart, service shown: Demo One
+13:16:42 info 'Weather Today 13:15 - 13:20', burned-in title 'Weather Today' (06:40)  (photo 2)
+13:18:47 info 'Weather Today 13:15 - 13:20', burned-in title 'Weather Today' (08:43)  (photo 3)
+13:20:48 info 'News at Nine 13:20 - 13:25', burned-in title 'News at Nine' (00:45; the program changed at 13:20)  (photo 4)
+
+--- logs/chromium.log (DIAG key marks)
+DIAG 1796213795137 key E
+DIAG 1796213801703 key ESC
+DIAG 1796213802629 key I
+DIAG 1796213927679 key I
+DIAG 1796214048997 key I

@@ -1,0 +1,4 @@
+interval,interval_row,start,end,value_ms,limit_ms,within,detail
+t_reject,1,2026-12-02T13:02:26.694,2026-12-02T13:02:26.896,202,3000,yes,session=2 generation=3
+t_reject,2,2026-12-02T13:05:35.734,2026-12-02T13:05:35.934,200,3000,yes,session=3 generation=6
+t_reject,limit check,,,202,3000,2 of 2,required 2: PASS
