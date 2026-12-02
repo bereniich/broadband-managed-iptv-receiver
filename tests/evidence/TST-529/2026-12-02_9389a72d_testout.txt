@@ -1,0 +1,41 @@
+TESTOUT of TST-529 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 529 --evidence
+Commit: 9389a72d  Date: 2026-12-02  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS precondition: play svc-1 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 6}, 'type': 'response'})
+PASS precondition: svc-1 playing (['starting', 'waiting_stream', 'playing'])
+     P3 suspended for 5003 ms
+PASS 1: no_signal data_lost (['starting', 'waiting_stream', 'playing', 'no_signal'])
+     TST-529 measured: playing again 1 ms after SIGCONT (the first new datagram comes after it; limit 1 000 ms)
+PASS 1: playing of the same session within 1 s after the first new datagram
+PASS 1: no error (['starting', 'waiting_stream', 'playing', 'no_signal', 'playing'])
+PASS 1: new segments listed, the first one after #EXT-X-DISCONTINUITY (1796213058183 seg-5.ts)
+PASS 1: head-end log: skip warning (WARN [SRV-RTP] late by 4.999 s, skipping to content time 254.999 session_id=hs-000001)
+PASS PNG of seg-5.ts written
+     PHOTO to inspect: /tmp/run_mw-10y31y71/tst529-svc-1.png must show the time code 04:15 (now mod 600 at the resume) +/- 2 s and "Demo One"
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed pending the PHOTO inspection
+
+--- hls_check session 6 ---
+1796213047616 seg-0.ts duration 1.000 size 273352 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213048638 seg-1.ts duration 1.000 size 330316 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213049651 seg-2.ts duration 1.000 size 335016 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213050623 seg-3.ts duration 1.000 size 343664 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213051624 seg-4.ts duration 1.000 size 318284 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213058183 seg-5.ts duration 1.000 after #EXT-X-DISCONTINUITY size 326932 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch, frame /tmp/run_mw-10y31y71/hls-6/seg-5.png
+1796213058616 seg-6.ts duration 1.000 size 249288 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213059644 seg-7.ts duration 1.000 size 369420 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213060656 seg-8.ts duration 1.000 size 382016 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213061626 seg-9.ts duration 1.000 size 328248 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213062636 seg-10.ts duration 1.000 size 293468 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213063661 seg-11.ts duration 1.000 size 302116 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213064623 seg-12.ts duration 1.000 size 252296 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213065622 seg-13.ts duration 1.000 size 303996 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213066644 seg-14.ts duration 1.000 size 307944 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213067632 seg-15.ts duration 1.000 size 305500 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213068650 seg-16.ts duration 1.000 size 362276 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213069638 seg-17.ts duration 1.000 size 285760 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213070638 seg-18.ts duration 1.000 size 341596 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+1796213071659 seg-19.ts duration 1.000 size 348364 PIDs 0,256,257,4096; program 1 pmt 4096, video 256 h264 High 1280x720, audio 257 aac LC 48000 Hz 2 ch
+directory /tmp/m15-hls/6: 497 samples, at most 8 segment files, playlist file seen
+PASS: 49 playlist loads, 20 segments checked, at most 6 listed, 1 discontinuities, discontinuity sequence up to 1, 0 error(s)

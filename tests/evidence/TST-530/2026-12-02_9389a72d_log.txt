@@ -1,0 +1,108 @@
+--- logs/middleware.log ---
+2026-12-02T13:04:32.306 INFO [PAL-WS] control client 104 connected
+2026-12-02T13:04:32.306 INFO [AL-API] client 104 connected
+2026-12-02T13:04:32.307 INFO [AL-API] recv command id=1 name=play service_id=svc-1 start=live
+2026-12-02T13:04:32.307 DEBUG [PAL-SDK] descrambler keys cleared
+2026-12-02T13:04:32.307 INFO [PAL-CA] descrambling stopped
+2026-12-02T13:04:32.308 INFO [AL-HEC] stop headend_session=hs-000001
+2026-12-02T13:04:32.308 INFO [AL-SES] state playing -> stopped session=6 generation=7
+2026-12-02T13:04:32.308 INFO [AL-API] send event session_state session=6 state=stopped reason=null start=live start_time=1796213045
+2026-12-02T13:04:32.308 INFO [AL-SES] play service=svc-1 start=live session=7 generation=8
+2026-12-02T13:04:32.308 DEBUG [AL-API] send response id=1 ok=true
+2026-12-02T13:04:32.308 INFO [AL-SES] state starting session=7 generation=8
+2026-12-02T13:04:32.308 INFO [AL-API] send event session_state session=7 state=starting reason=null start=live start_time=null
+2026-12-02T13:04:32.309 INFO [HAL-TUN] tuned 127.0.0.1:5004 ssrc=1390542834 SO_RCVBUF requested 1048576 effective 2097152
+2026-12-02T13:04:32.311 INFO [AL-HEC] stop ok headend_session=hs-000001
+2026-12-02T13:04:32.312 INFO [AL-HEC] start ok session=7 headend_session=hs-000002 ssrc=1390542834 start_time=1796213072
+2026-12-02T13:04:32.312 INFO [AL-SES] state starting -> waiting_stream session=7 generation=8
+2026-12-02T13:04:32.312 INFO [AL-API] send event session_state session=7 state=waiting_stream reason=null start=live start_time=1796213072
+2026-12-02T13:04:32.312 INFO [AL-SES] tuner Locked session=7 generation=8
+2026-12-02T13:04:32.312 INFO [AL-PSI] PAT program=1 pmt_pid=4096 session=7 generation=8
+2026-12-02T13:04:32.412 INFO [AL-PSI] PMT pcr_pid=256 video=256/0x1B audio=257/0x0F session=7 generation=8
+2026-12-02T13:04:32.412 INFO [AL-API] send event stream_info session=7 program=1 pmt_pid=4096 pcr_pid=256 video=256 audio=257
+2026-12-02T13:04:32.512 INFO [AL-DSC] protection clear session=7 generation=8
+2026-12-02T13:04:33.511 INFO [AL-OUT] segment seg-0.ts duration=1.000 session=7 generation=8
+2026-12-02T13:04:33.511 INFO [AL-SES] state waiting_stream -> playing session=7 generation=8
+2026-12-02T13:04:33.511 INFO [AL-API] send event session_state session=7 state=playing reason=null start=live start_time=1796213072
+2026-12-02T13:04:33.512 INFO [PAL-WS] control client 104 disconnected
+2026-12-02T13:04:33.512 INFO [AL-API] client 104 disconnected
+2026-12-02T13:04:33.535 INFO [AL-MAIN] stop signal received
+2026-12-02T13:04:33.535 INFO [AL-MAIN] shutdown requested
+2026-12-02T13:04:33.535 INFO [AL-SES] shutdown session=7 generation=8
+2026-12-02T13:04:33.535 DEBUG [PAL-SDK] descrambler keys cleared
+2026-12-02T13:04:33.535 INFO [PAL-CA] descrambling stopped
+2026-12-02T13:04:33.536 INFO [AL-HEC] stop headend_session=hs-000002
+2026-12-02T13:04:33.536 INFO [AL-SES] state playing -> stopped session=7 generation=8
+2026-12-02T13:04:33.536 INFO [AL-API] send event session_state session=7 state=stopped reason=null start=live start_time=1796213072
+2026-12-02T13:04:33.538 INFO [AL-HEC] stop ok headend_session=hs-000002
+2026-12-02T13:04:33.538 INFO [AL-SES] shutdown: /stop answered
+2026-12-02T13:04:33.538 INFO [AL-MAIN] shutdown complete
+2026-12-02T13:04:33.539 INFO [PAL] platform stopped
+2026-12-02T13:04:33.851 INFO [PAL-WS] listening on http://127.0.0.1:8090/ webui_dir=webui hls_dir=/tmp/m15-hls
+2026-12-02T13:04:33.852 INFO [AL-MAIN] started with middleware/main/middleware.json
+2026-12-02T13:04:33.853 INFO [AL-SVC] services loaded count=4
+2026-12-02T13:04:33.853 INFO [AL-SVC] mw reachable=true
+2026-12-02T13:04:33.853 INFO [AL-API] send event mw_status reachable=true
+2026-12-02T13:04:33.854 INFO [AL-SVC] service info cached service=svc-4
+2026-12-02T13:04:33.854 INFO [AL-SVC] service info cached service=svc-3
+2026-12-02T13:04:33.854 INFO [AL-SVC] service info cached service=svc-2
+2026-12-02T13:04:33.855 INFO [AL-SVC] service info cached service=svc-1
+2026-12-02T13:04:33.867 INFO [PAL-WS] control client 9 connected
+2026-12-02T13:04:33.868 INFO [AL-API] client 9 connected
+2026-12-02T13:04:33.868 INFO [AL-API] recv command id=1 name=play service_id=svc-1 start=live
+2026-12-02T13:04:33.869 INFO [AL-SES] play service=svc-1 start=live session=1 generation=1
+2026-12-02T13:04:33.869 DEBUG [AL-API] send response id=1 ok=true
+2026-12-02T13:04:33.869 INFO [AL-SES] state starting session=1 generation=1
+2026-12-02T13:04:33.869 INFO [AL-API] send event session_state session=1 state=starting reason=null start=live start_time=null
+2026-12-02T13:04:33.869 INFO [HAL-TUN] tuned 127.0.0.1:5004 ssrc=1975803498 SO_RCVBUF requested 1048576 effective 2097152
+2026-12-02T13:04:33.870 INFO [AL-HEC] start ok session=1 headend_session=hs-000003 ssrc=1975803498 start_time=1796213073
+2026-12-02T13:04:33.870 INFO [AL-SES] state starting -> waiting_stream session=1 generation=1
+2026-12-02T13:04:33.870 INFO [AL-API] send event session_state session=1 state=waiting_stream reason=null start=live start_time=1796213073
+2026-12-02T13:04:33.871 INFO [AL-SES] tuner Locked session=1 generation=1
+2026-12-02T13:04:33.871 INFO [AL-PSI] PAT program=1 pmt_pid=4096 session=1 generation=1
+2026-12-02T13:04:33.970 INFO [AL-PSI] PMT pcr_pid=256 video=256/0x1B audio=257/0x0F session=1 generation=1
+2026-12-02T13:04:33.971 INFO [AL-API] send event stream_info session=1 program=1 pmt_pid=4096 pcr_pid=256 video=256 audio=257
+2026-12-02T13:04:34.071 INFO [AL-DSC] protection clear session=1 generation=1
+2026-12-02T13:04:35.076 INFO [AL-OUT] segment seg-0.ts duration=1.000 session=1 generation=1
+2026-12-02T13:04:35.076 INFO [AL-SES] state waiting_stream -> playing session=1 generation=1
+2026-12-02T13:04:35.076 INFO [AL-API] send event session_state session=1 state=playing reason=null start=live start_time=1796213073
+2026-12-02T13:04:36.072 INFO [AL-OUT] segment seg-1.ts duration=1.000 session=1 generation=1
+2026-12-02T13:04:37.071 INFO [AL-OUT] segment seg-2.ts duration=1.000 session=1 generation=1
+2026-12-02T13:04:38.069 INFO [AL-OUT] segment seg-3.ts duration=1.000 session=1 generation=1
+2026-12-02T13:04:38.872 DEBUG [AL-HEC] keepalive ok headend_session=hs-000003
+2026-12-02T13:04:39.176 INFO [AL-OUT] segment seg-4.ts duration=1.106 session=1 generation=1
+2026-12-02T13:04:41.073 INFO [AL-OUT] segment seg-5.ts duration=1.894 session=1 generation=1
+2026-12-02T13:04:41.083 INFO [PAL-WS] control client 9 disconnected
+2026-12-02T13:04:41.083 INFO [AL-API] client 9 disconnected
+2026-12-02T13:04:59.094 INFO [PAL-WS] listening on http://127.0.0.1:8090/ webui_dir=webui hls_dir=/tmp/m15-hls
+2026-12-02T13:04:59.095 INFO [AL-MAIN] started with middleware/main/middleware.json
+2026-12-02T13:04:59.096 INFO [AL-SVC] services loaded count=4
+2026-12-02T13:04:59.096 INFO [AL-SVC] mw reachable=true
+2026-12-02T13:04:59.096 INFO [AL-API] send event mw_status reachable=true
+2026-12-02T13:04:59.097 INFO [AL-SVC] service info cached service=svc-4
+2026-12-02T13:04:59.097 INFO [AL-SVC] service info cached service=svc-3
+2026-12-02T13:04:59.097 INFO [AL-SVC] service info cached service=svc-2
+2026-12-02T13:04:59.098 INFO [AL-SVC] service info cached service=svc-1
+--- logs/headend.log ---
+2026-12-02T13:04:32.311 INFO [SRV-RTP] sender ended session_id=hs-000001 datagrams=7097
+2026-12-02T13:04:32.311 INFO [SRV-HEC] stop session_id=hs-000001
+2026-12-02T13:04:32.311 INFO [SRV-HEC] start session_id=hs-000002 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1390542834 start_time=1796213072 offset=119000052
+2026-12-02T13:04:32.311 INFO [SRV-RTP] send session_id=hs-000002 to 127.0.0.1:5004 from offset=119000052 content time 271.999
+2026-12-02T13:04:33.537 INFO [SRV-RTP] sender ended session_id=hs-000002 datagrams=344
+2026-12-02T13:04:33.537 INFO [SRV-HEC] stop session_id=hs-000002
+2026-12-02T13:04:33.870 INFO [SRV-HEC] start session_id=hs-000003 service=svc-1 start=live client=127.0.0.1:5004 ssrc=1975803498 start_time=1796213073 offset=119437528
+2026-12-02T13:04:33.870 INFO [SRV-RTP] send session_id=hs-000003 to 127.0.0.1:5004 from offset=119437528 content time 272.999
+2026-12-02T13:04:38.872 INFO [SRV-HEC] keepalive session_id=hs-000003
+2026-12-02T13:04:53.995 INFO [SRV-RTP] sender ended session_id=hs-000003 datagrams=6627
+2026-12-02T13:04:53.995 WARN [SRV-HEC] session expired session_id=hs-000003 (no start or keepalive for 15.1 s)
+--- logs/mw_server.log ---
+2026-12-02T13:04:33.852 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-02T13:04:33.854 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-02T13:04:33.854 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-02T13:04:33.854 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-02T13:04:33.854 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200
+2026-12-02T13:04:59.095 INFO [SRV-MW] GET /api/v1/services -> 200
+2026-12-02T13:04:59.097 INFO [SRV-MW] GET /api/v1/services/svc-4 -> 200
+2026-12-02T13:04:59.097 INFO [SRV-MW] GET /api/v1/services/svc-3 -> 200
+2026-12-02T13:04:59.097 INFO [SRV-MW] GET /api/v1/services/svc-2 -> 200
+2026-12-02T13:04:59.097 INFO [SRV-MW] GET /api/v1/services/svc-1 -> 200

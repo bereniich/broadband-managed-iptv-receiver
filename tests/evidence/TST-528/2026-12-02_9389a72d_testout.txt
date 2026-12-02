@@ -1,0 +1,20 @@
+TESTOUT of TST-528 (Section 5.1.6)
+Command: tests/integration/run_mw.py --tests 528 --evidence
+Commit: 9389a72d  Date: 2026-12-02  Environment: Linux; Ubuntu 24.04.4 LTS; ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+
+PASS precondition: play svc-1 live -> {"session": n} ({'id': 1, 'ok': True, 'result': {'session': 4}, 'type': 'response'})
+PASS precondition: svc-1 playing (['starting', 'waiting_stream', 'playing'])
+     P3 stopped with SIGTERM, exit code 0
+     TST-528 measured: no_signal 3012 ms after the stop of P3 (limit 3 000 +/- 500 ms)
+PASS 1: no_signal data_lost 3 s +/- 0.5 s after the last datagram
+     TST-528 measured: error 15004 ms after the last successful keepalive (limit 15 000 +/- 500 ms)
+PASS 2: error HEADEND_UNREACHABLE at the third failed keepalive, 15 s +/- 0.5 s after the last successful one (HEADEND_UNREACHABLE, ['starting', 'waiting_stream', 'playing', 'no_signal', 'error'])
+     failed keepalives logged: 3
+PASS 3: play svc-2 live -> {"session": n} ({'id': 2, 'ok': True, 'result': {'session': 5}, 'type': 'response'})
+PASS 3: svc-2 playing (['starting', 'waiting_stream', 'playing'])
+PASS 3: without restarting P2 (pid 65547)
+     TST-528 measured: P3 restarted in 419 ms (limit 5 000 ms)
+PASS 4: error HEADEND_UNREACHABLE at the first keepalive after the restart (SESSION_NOT_FOUND) (['starting', 'waiting_stream', 'playing', 'error'])
+PASS 4: no /stop sent for hs-000001 (T-28)
+PASS contract_check.py --kind ws (recording of this test): checked 1 input(s), 0 error(s)
+Status: passed
