@@ -3828,8 +3828,8 @@ This section records the **actual result** of every test of Sections 5.3 – 5.6
 |---|---|---|---|---|---|
 | Unit | 101 | 100 | 0 | 1 | 0 |
 | Integration | 23 | 22 | 1 | 0 | 0 |
-| Acceptance | 46 | 3 | 0 | 43 | 0 |
-| **Total** | 170 | 125 | 1 | 44 | 0 |
+| Acceptance | 46 | 4 | 0 | 42 | 0 |
+| **Total** | 170 | 126 | 1 | 43 | 0 |
 
 Requirements verified: 19 of 70 detailed functional requirements, 1 of 17 non-functional requirements.
 
@@ -3970,7 +3970,7 @@ The first column is printed in bold so that it is not taken for the definition o
 | **TST-603** | Acceptance | not executed | — | — | — | — |
 | **TST-604** | Acceptance | not executed | — | — | — | — |
 | **TST-605** | Acceptance | not executed | — | — | — | — |
-| **TST-606** | Acceptance | not executed | — | — | — | — |
+| **TST-606** | Acceptance | passed | 2026-12-01 | f3ff268e | E3 (demo laptop, Ubuntu 24.04.4, film content of 1.8, `sha256sum -c` OK for all 10 files), `scripts/start.sh --diag`, executed by Ivan with step 2 of specification 1.9 (`↑`, #80). 1: "Demo Two" playing, `ENTER` → list "1 Demo One", "2 Demo Two", "3 Premium One", "4 Premium Two", lock symbol on 3 and 4, highlight on 2 (photo 1); 2: `↑`, `ENTER` → "Demo One" plays live, list closed, info dialog "1 Demo One / Weather Today 20:05 – 20:10 / LIVE / Clear" (photo 2); 3: `L`, `↑`, `ESC` → list closed, "Demo One" unchanged, burned-in time code continuing (09:49, 13 s after photo 2) (photo 3). Photo 4 is a control taken before the run, not a step of the definition: with "Demo One" playing, `L`, `↓` highlights 2, so the list is ordered 1 – 4 from the top and `↑` reaches "Demo One" from "Demo Two" (#80) | `tests/evidence/TST-606/2026-12-01_f3ff268e_photo1_list_highlight_2.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo2_up_enter_demo_one.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo3_l_up_esc_unchanged.png`, `tests/evidence/TST-606/2026-12-01_f3ff268e_photo4_control_down_from_1_highlights_2.png` |
 | **TST-607** | Acceptance | not executed | — | — | — | — |
 | **TST-608** | Acceptance | not executed | — | — | — | — |
 | **TST-609** | Acceptance | not executed | — | — | — | — |
